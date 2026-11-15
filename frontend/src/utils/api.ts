@@ -97,6 +97,13 @@ api.interceptors.response.use(
       }
     }
 
+    // Handle network suspension, sleep wake-up (ERR_NETWORK_IO_SUSPENDED, ERR_NETWORK_CHANGED)
+    if (!error.response && originalRequest && (!originalRequest._networkRetry || originalRequest._networkRetry < 2)) {
+      originalRequest._networkRetry = (originalRequest._networkRetry || 0) + 1;
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      return api(originalRequest);
+    }
+
     return Promise.reject(error);
   }
 );
