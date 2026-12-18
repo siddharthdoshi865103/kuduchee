@@ -37,7 +37,11 @@ export const AdminProducts: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<ProductData | null>(null);
   const [productImages, setProductImages] = useState<ProductImageData[]>([]);
+  const [productVariants, setProductVariants] = useState<import('../../../services/catalogService').ProductVariantData[]>([]);
+  const [newVariant, setNewVariant] = useState({ name: '', sku: '', mrp: '', offer_price: '', stock_quantity: '10' });
+  const [savingVariant, setSavingVariant] = useState(false);
   const [uploadingFiles, setUploadingFiles] = useState(false);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
 
   const [formData, setFormData] = useState<{
     category: number;
@@ -66,20 +70,30 @@ export const AdminProducts: React.FC = () => {
   });
   const [submitting, setSubmitting] = useState(false);
 
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
+    Promise.all([
+      catalogService.getCategories(),
+      catalogService.getSubCategories(),
+    ]).then(([cats, subs]) => {
+      setCategories(cats);
+      setSubCategories(subs);
+    }).catch(() => {});
+  }, []);
+
   const loadData = async () => {
     try {
       setLoading(true);
-      const [cats, subs, prods] = await Promise.all([
-        catalogService.getCategories(),
-        catalogService.getSubCategories(),
-        catalogService.getProducts({
-          category: selectedCategory || undefined,
-          sub_category: selectedSubCategory || undefined,
-          search: search || undefined,
-        }),
-      ]);
-      setCategories(cats);
-      setSubCategories(subs);
+      const prods = await catalogService.getProducts({
+        category: selectedCategory || undefined,
+        sub_category: selectedSubCategory || undefined,
+        search: debouncedSearch || undefined,
+        page_size: 500,
+      });
 
       let filtered = prods;
       if (stockFilter === 'low') {
@@ -97,11 +111,13 @@ export const AdminProducts: React.FC = () => {
 
   useEffect(() => {
     loadData();
-  }, [search, selectedCategory, selectedSubCategory, stockFilter]);
+  }, [debouncedSearch, selectedCategory, selectedSubCategory, stockFilter]);
 
   const openCreateModal = () => {
     setEditingProduct(null);
     setProductImages([]);
+    setProductVariants([]);
+    setNewVariant({ name: '', sku: '', mrp: '', offer_price: '', stock_quantity: '10' });
     const firstCatId = categories[0]?.id || 0;
     setFormData({
       category: firstCatId,
@@ -122,6 +138,8 @@ export const AdminProducts: React.FC = () => {
   const openEditModal = (p: ProductData) => {
     setEditingProduct(p);
     setProductImages(p.images || []);
+    setProductVariants(p.variants || []);
+    setNewVariant({ name: '', sku: '', mrp: '', offer_price: '', stock_quantity: '10' });
     setFormData({
       category: p.category,
       sub_category: p.sub_category || '',
@@ -152,6 +170,10 @@ export const AdminProducts: React.FC = () => {
       toast.error('Product name is required');
       return;
     }
+    if (Number(formData.offer_price) > Number(formData.mrp)) {
+      toast.error('Offer price cannot be higher than MRP');
+      return;
+    }
 
     try {
       setSubmitting(true);
@@ -167,16 +189,57 @@ export const AdminProducts: React.FC = () => {
       if (editingProduct) {
         await catalogService.updateProduct(editingProduct.id, payload);
         toast.success('Product updated successfully');
+        setIsModalOpen(false);
       } else {
-        await catalogService.createProduct(payload);
-        toast.success('Product created! You can now upload images for it.');
+        const created = await catalogService.createProduct(payload);
+        toast.success('Product created! You can now upload photos & add variants below.');
+        setEditingProduct(created);
+        setProductImages(created.images || []);
+        setProductVariants(created.variants || []);
       }
-      setIsModalOpen(false);
       loadData();
     } catch (err: any) {
       toast.error(err.response?.data?.detail || 'Operation failed');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleAddVariant = async () => {
+    if (!editingProduct) return;
+    if (!newVariant.name.trim()) {
+      toast.error('Variant name (e.g. Set of 4, Ivory Matte) is required');
+      return;
+    }
+    try {
+      setSavingVariant(true);
+      const created = await catalogService.createVariant({
+        product: editingProduct.id,
+        name: newVariant.name.trim(),
+        sku: newVariant.sku.trim() || undefined,
+        mrp: newVariant.mrp ? Number(newVariant.mrp) : undefined,
+        offer_price: newVariant.offer_price ? Number(newVariant.offer_price) : undefined,
+        stock_quantity: Number(newVariant.stock_quantity) || 0,
+      });
+      setProductVariants((prev) => [...prev, created]);
+      setNewVariant({ name: '', sku: '', mrp: '', offer_price: '', stock_quantity: '10' });
+      toast.success('Variant added');
+      loadData();
+    } catch (err: any) {
+      toast.error(err.response?.data?.sku?.[0] || err.response?.data?.detail || 'Failed to add variant');
+    } finally {
+      setSavingVariant(false);
+    }
+  };
+
+  const handleDeleteVariant = async (variantId: number) => {
+    try {
+      await catalogService.deleteVariant(variantId);
+      setProductVariants((prev) => prev.filter((v) => v.id !== variantId));
+      toast.success('Variant deleted');
+      loadData();
+    } catch {
+      toast.error('Failed to delete variant');
     }
   };
 
@@ -355,8 +418,8 @@ export const AdminProducts: React.FC = () => {
           <p className="text-mid-gray text-sm">No products found matching filters.</p>
         </div>
       ) : (
-        <div className="bg-warm-white rounded-2xl border border-warm-gray/50 shadow-sm overflow-hidden">
-          <table className="w-full text-left text-xs text-charcoal border-collapse">
+        <div className="bg-warm-white rounded-2xl border border-warm-gray/50 shadow-sm overflow-x-auto">
+          <table className="w-full min-w-[780px] text-left text-xs text-charcoal border-collapse">
             <thead>
               <tr className="bg-porcelain/80 border-b border-warm-gray/40 text-[10px] uppercase font-bold text-mid-gray tracking-wider">
                 <th className="py-3 px-4">Image</th>
@@ -660,6 +723,71 @@ export const AdminProducts: React.FC = () => {
                   </div>
                 )}
               </div>
+
+              {/* ─── PRODUCT VARIANTS SECTION ──────────────── */}
+              {editingProduct && (
+                <div className="border border-warm-gray/50 rounded-xl p-4 bg-porcelain/40 space-y-3">
+                  <div>
+                    <span className="font-bold text-charcoal text-xs block">Product Variants (Size / Glaze / Pack)</span>
+                    <p className="text-[10px] text-mid-gray">Optional sizes or finishes with individual pricing &amp; stock.</p>
+                  </div>
+
+                  {productVariants.length > 0 && (
+                    <div className="space-y-1.5">
+                      {productVariants.map((v) => (
+                        <div key={v.id} className="flex items-center justify-between gap-2 bg-white border border-warm-gray/40 rounded-lg px-3 py-2 text-[11px]">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-charcoal">{v.name}</span>
+                            {v.sku && <span className="font-mono text-[10px] text-mid-gray">({v.sku})</span>}
+                            {v.offer_price && <span className="text-brass font-bold">₹{v.offer_price}</span>}
+                            <span className="text-mid-gray">· {v.stock_quantity} in stock</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => v.id && handleDeleteVariant(v.id)}
+                            className="p-1 text-mid-gray hover:text-error cursor-pointer"
+                            title="Delete Variant"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1">
+                    <input
+                      type="text"
+                      placeholder="Variant Name *"
+                      value={newVariant.name}
+                      onChange={(e) => setNewVariant({ ...newVariant, name: e.target.value })}
+                      className="input-field col-span-2 sm:col-span-2"
+                    />
+                    <input
+                      type="number"
+                      placeholder="Offer ₹"
+                      value={newVariant.offer_price}
+                      onChange={(e) => setNewVariant({ ...newVariant, offer_price: e.target.value })}
+                      className="input-field"
+                    />
+                    <input
+                      type="number"
+                      placeholder="Stock"
+                      value={newVariant.stock_quantity}
+                      onChange={(e) => setNewVariant({ ...newVariant, stock_quantity: e.target.value })}
+                      className="input-field"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddVariant}
+                      disabled={savingVariant}
+                      className="bg-charcoal text-white hover:bg-brass hover:text-charcoal rounded-xl px-3 py-2 text-[11px] font-bold transition-all cursor-pointer disabled:opacity-50"
+                    >
+                      {savingVariant ? 'Adding…' : '+ Variant'}
+                    </button>
+                  </div>
+                </div>
+              )}
 
               <div className="flex gap-6 pt-2">
                 <label className="flex items-center gap-2 cursor-pointer">

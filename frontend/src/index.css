@@ -277,6 +277,34 @@ img, .transition-transform {
   transform: translateY(-2px);
 }
 
+.btn-outline {
+  background-color: transparent;
+  color: #2D2D2D;
+  border: 1.5px solid #2D2D2D;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.875rem 1.75rem;
+  border-radius: 0.85rem;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: #2D2D2D;
+  color: #EFE8E2;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(45, 45, 45, 0.2);
+}
+
+.btn-outline:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.btn-soft:active:not(:disabled),
+.btn-terracotta:active:not(:disabled),
+.btn-sage:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .input-field {
   width: 100%;
   background-color: rgba(239, 232, 226, 0.6);

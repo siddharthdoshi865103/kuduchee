@@ -38,7 +38,7 @@ export const AdminReviews: React.FC = () => {
     try {
       setLoading(true);
       // Admin gets all reviews (approved + pending)
-      const res = await api.get('/reviews/');
+      const res = await api.get('/reviews/', { params: { page_size: 200 } });
       const data: ReviewData[] = res.data.results || res.data;
       setReviews(data);
     } catch {

@@ -73,7 +73,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => window.removeEventListener('auth_session_expired', handleSessionExpired);
   }, [fetchProfile]);
 
-  const login = async (username: string, password: string): Promise<User> => {
+  const login = useCallback(async (username: string, password: string): Promise<User> => {
     const response = await api.post('/auth/token/', { username, password });
     const { access, refresh } = response.data;
     localStorage.setItem('access_token', access);
@@ -82,49 +82,49 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const profileRes = await api.get('/auth/profile/');
     setUser(profileRes.data);
     return profileRes.data;
-  };
+  }, []);
 
-  const loginWithGoogle = async (credential: string): Promise<User> => {
+  const loginWithGoogle = useCallback(async (credential: string): Promise<User> => {
     const response = await api.post('/auth/google-login/', { credential });
     const { user: userData, tokens } = response.data;
     localStorage.setItem('access_token', tokens.access);
     localStorage.setItem('refresh_token', tokens.refresh);
     setUser(userData);
     return userData;
-  };
+  }, []);
 
-  const adminSendOTP = async (username: string, password: string) => {
+  const adminSendOTP = useCallback(async (username: string, password: string) => {
     const response = await api.post('/auth/admin-send-otp/', { username, password });
     return response.data;
-  };
+  }, []);
 
-  const adminVerifyOTP = async (userId: number, otpCode: string): Promise<User> => {
+  const adminVerifyOTP = useCallback(async (userId: number, otpCode: string): Promise<User> => {
     const response = await api.post('/auth/admin-verify-otp/', { user_id: userId, otp_code: otpCode });
     const { user: userData, tokens } = response.data;
     localStorage.setItem('access_token', tokens.access);
     localStorage.setItem('refresh_token', tokens.refresh);
     setUser(userData);
     return userData;
-  };
+  }, []);
 
-  const register = async (data: RegisterData): Promise<User> => {
+  const register = useCallback(async (data: RegisterData): Promise<User> => {
     const response = await api.post('/auth/register/', data);
     const { user: userData, tokens } = response.data;
     localStorage.setItem('access_token', tokens.access);
     localStorage.setItem('refresh_token', tokens.refresh);
     setUser(userData);
     return userData;
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
     setUser(null);
-  };
+  }, []);
 
-  const refreshProfile = async () => {
+  const refreshProfile = useCallback(async () => {
     await fetchProfile();
-  };
+  }, [fetchProfile]);
 
   return (
     <AuthContext.Provider

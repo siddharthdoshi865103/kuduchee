@@ -4,6 +4,7 @@ import { catalogService, type ProductData, type CategoryData } from '../../../se
 import { useCart } from '../../../context/CartContext';
 import { useWishlist } from '../../../context/WishlistContext';
 import { SEO } from '../../../components/SEO';
+import { StaggerGrid, StaggerItem } from '../../../components/ui/Motion';
 import {
   Filter,
   Grid,
@@ -152,7 +153,7 @@ export const Shop: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategorySlug = searchParams.get('category') || '';
   const selectedSubCategorySlug = searchParams.get('subcategory') || '';
-  const initialSearch = searchParams.get('search') || '';
+  const initialSearch = searchParams.get('search') || searchParams.get('q') || '';
   const section = searchParams.get('section') || '';
 
   const { addToCart } = useCart();
@@ -164,11 +165,17 @@ export const Shop: React.FC = () => {
 
   // Filters State
   const [searchQuery, setSearchQuery] = useState(initialSearch);
+  const [debouncedSearch, setDebouncedSearch] = useState(initialSearch);
   const [ordering, setOrdering] = useState('-created_at');
   const [viewMode, setViewMode] = useState<'GRID' | 'LIST'>('GRID');
   const [addingId, setAddingId] = useState<number | null>(null);
 
   const theme = SECTION_THEMES[section] || SECTION_THEMES[''];
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(searchQuery), 280);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
 
   useEffect(() => {
     const fetchCatalog = async () => {
@@ -179,7 +186,7 @@ export const Shop: React.FC = () => {
           catalogService.getProducts({
             category__slug: selectedCategorySlug || undefined,
             sub_category__slug: selectedSubCategorySlug || undefined,
-            search: searchQuery || undefined,
+            search: debouncedSearch || undefined,
             ordering: section === 'new-arrivals' ? '-created_at' : (ordering || undefined),
             badge: section === 'best-sellers' ? 'Best Seller' :
                    section === 'new-arrivals' ? 'New Arrival' :
@@ -196,7 +203,7 @@ export const Shop: React.FC = () => {
     };
 
     fetchCatalog();
-  }, [selectedCategorySlug, selectedSubCategorySlug, searchQuery, ordering, section]);
+  }, [selectedCategorySlug, selectedSubCategorySlug, debouncedSearch, ordering, section]);
 
   const handleCategorySelect = (slug: string) => {
     searchParams.delete('subcategory');
@@ -372,7 +379,7 @@ export const Shop: React.FC = () => {
         {/* ─── FACETED CATEGORIES & SUB-CATEGORIES FILTER ─── */}
         <div className="space-y-3">
           <div className="-mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto scrollbar-hide">
-            <div className="flex items-center gap-2 md:flex-wrap pb-1 md:pb-0" style={{ minWidth: 'max-content' }}>
+            <div className="flex items-center gap-2 md:flex-wrap pb-1 md:pb-0 min-w-max md:min-w-0">
               <button
                 onClick={() => handleCategorySelect('')}
                 className={`px-4 md:px-5 py-2 md:py-2.5 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-wider transition-all border whitespace-nowrap cursor-pointer ${
@@ -526,14 +533,14 @@ export const Shop: React.FC = () => {
           </div>
         ) : (
           <div className={theme.gridBg}>
-            <div className={viewMode === 'GRID' ? 'grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 lg:gap-8' : 'space-y-6'}>
-              {products.map((prod, index) => {
+            <StaggerGrid immediate className={viewMode === 'GRID' ? 'grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 lg:gap-8' : 'space-y-6'}>
+              {products.map((prod) => {
                 const inWish = isInWishlist(prod.id);
                 const isAdding = addingId === prod.id;
 
                 if (viewMode === 'LIST') {
                   return (
-                    <div key={prod.id} className={`border rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center gap-6 transition-all ${
+                    <StaggerItem key={prod.id} className={`border rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center gap-6 transition-all ${
                       isExclusive
                         ? 'bg-white/5 border-[#C2B267]/30 hover:border-[#C2B267]/60'
                         : 'bg-warm-white border-warm-gray/50'
@@ -576,17 +583,16 @@ export const Shop: React.FC = () => {
                           <Heart className={`w-4 h-4 ${inWish ? (isExclusive ? 'fill-[#C2B267] text-[#C2B267]' : 'fill-brass text-brass') : ''}`} />
                         </button>
                       </div>
-                    </div>
+                    </StaggerItem>
                   );
                 }
 
                 return (
-                  <div
+                  <StaggerItem
                     key={prod.id}
-                    className={`group border rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between ${theme.cardBorder} ${theme.cardHover} ${
+                    className={`group border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between ${theme.cardBorder} ${theme.cardHover} ${
                       isExclusive ? 'bg-[#0E0D0B]' : 'bg-warm-white'
                     }`}
-                    style={isSpecialSection ? { animationDelay: `${index * 60}ms` } : undefined}
                   >
                     <div className="relative">
                       <div className={`relative aspect-[4/5] overflow-hidden rounded-t-2xl ${isExclusive ? 'bg-[#1A1814]' : 'bg-porcelain'}`}>
@@ -656,15 +662,14 @@ export const Shop: React.FC = () => {
                         <div className={`flex items-center gap-1 text-[9px] ${theme.accentColor}`}>
                           {[...Array(5)].map((_, i) => (
                             <Star key={i} className={`w-2.5 h-2.5 ${
-                              isExclusive ? 'fill-[#C2B267]' :
-                              isBestSeller ? 'fill-amber-500' :
-                              isNewArrivals ? 'fill-emerald-500' :
-                              'fill-brass'
+                              i < Math.round(prod.avg_rating || 5)
+                                ? (isExclusive ? 'fill-[#C2B267]' : isBestSeller ? 'fill-amber-500' : isNewArrivals ? 'fill-emerald-500' : 'fill-brass')
+                                : 'text-warm-gray/60'
                             }`} />
                           ))}
                           <span className={`text-[9px] font-semibold ml-1 ${
                             isExclusive ? 'text-[#D4B892]/40' : 'text-mid-gray/70'
-                          }`}>({prod.reviews_count || 12})</span>
+                          }`}>{prod.reviews_count ? `(${prod.reviews_count})` : 'Studio Craft'}</span>
                         </div>
 
                         <div className="flex items-baseline gap-1.5 pt-0.5">
@@ -675,10 +680,10 @@ export const Shop: React.FC = () => {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGrid>
           </div>
         )}
       </div>

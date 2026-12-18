@@ -6,6 +6,8 @@ import {
 } from '../../../services/catalogService';
 import toast from 'react-hot-toast';
 import { Layers, Plus, Edit2, Trash2, Search, Star, X, ChevronDown, ChevronRight, FolderTree } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { LUXURY_EASE } from '../../../components/ui/Motion';
 
 export const AdminCategories: React.FC = () => {
   const [categories, setCategories] = useState<CategoryData[]>([]);
@@ -35,12 +37,18 @@ export const AdminCategories: React.FC = () => {
   });
 
   const [submitting, setSubmitting] = useState(false);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(t);
+  }, [search]);
 
   const loadData = async () => {
     try {
       setLoading(true);
       const [cats, subs] = await Promise.all([
-        catalogService.getCategories({ search }),
+        catalogService.getCategories({ search: debouncedSearch || undefined }),
         catalogService.getSubCategories(),
       ]);
       setCategories(cats);
@@ -57,7 +65,7 @@ export const AdminCategories: React.FC = () => {
 
   useEffect(() => {
     loadData();
-  }, [search]);
+  }, [debouncedSearch]);
 
   // Category Actions
   const openCreateCatModal = () => {
@@ -240,8 +248,8 @@ export const AdminCategories: React.FC = () => {
             return (
               <div key={cat.id} className="bg-warm-white border border-warm-gray/50 rounded-2xl overflow-hidden shadow-xs transition-all">
                 {/* Main Category Row */}
-                <div className="p-4 flex items-center justify-between gap-4 bg-porcelain/30 hover:bg-porcelain/60 transition-colors">
-                  <div className="flex items-center gap-3">
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-porcelain/30 hover:bg-porcelain/60 transition-colors">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     <button
                       onClick={() => setExpandedCatId(isExpanded ? null : cat.id)}
                       className="p-1 rounded-lg text-mid-gray hover:text-charcoal hover:bg-warm-gray/30 transition-colors cursor-pointer"
@@ -272,7 +280,7 @@ export const AdminCategories: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     <button
                       onClick={() => toggleCatFeatured(cat)}
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
@@ -311,53 +319,63 @@ export const AdminCategories: React.FC = () => {
                 </div>
 
                 {/* SubCategories Drawer */}
-                {isExpanded && (
-                  <div className="border-t border-warm-gray/40 bg-white/70 p-4 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-mid-gray uppercase tracking-wider px-3 pb-1 border-b border-warm-gray/30">
-                      <span className="flex items-center gap-1.5"><FolderTree className="w-3.5 h-3.5 text-brass" /> Sub-Category Name</span>
-                      <span>Actions</span>
-                    </div>
-
-                    {catSubs.length === 0 ? (
-                      <div className="py-4 text-center text-mid-gray text-xs">
-                        No sub-categories created under "{cat.name}" yet.{' '}
-                        <button
-                          onClick={() => openCreateSubModal(cat.id)}
-                          className="text-brass font-bold hover:underline"
-                        >
-                          Create one now
-                        </button>
-                      </div>
-                    ) : (
-                      catSubs.map((sub) => (
-                        <div key={sub.id} className="flex items-center justify-between p-2.5 rounded-xl hover:bg-porcelain/60 transition-colors border border-transparent hover:border-warm-gray/40">
-                          <div className="pl-2">
-                            <span className="font-semibold text-xs text-charcoal">{sub.name}</span>
-                            {sub.description && (
-                              <p className="text-[11px] text-mid-gray font-light">{sub.description}</p>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() => openEditSubModal(sub)}
-                              className="p-1.5 text-mid-gray hover:text-brass transition-colors cursor-pointer"
-                              title="Edit SubCategory"
-                            >
-                              <Edit2 className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              onClick={() => handleDeleteSub(sub.id, sub.name)}
-                              className="p-1.5 text-mid-gray hover:text-error transition-colors cursor-pointer"
-                              title="Delete SubCategory"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                      className="overflow-hidden border-t border-warm-gray/40 bg-white/70"
+                    >
+                      <div className="p-4 space-y-2">
+                        <div className="flex items-center justify-between text-[11px] font-bold text-mid-gray uppercase tracking-wider px-3 pb-1 border-b border-warm-gray/30">
+                          <span className="flex items-center gap-1.5"><FolderTree className="w-3.5 h-3.5 text-brass" /> Sub-Category Name</span>
+                          <span>Actions</span>
                         </div>
-                      ))
-                    )}
-                  </div>
-                )}
+
+                        {catSubs.length === 0 ? (
+                          <div className="py-4 text-center text-mid-gray text-xs">
+                            No sub-categories created under "{cat.name}" yet.{' '}
+                            <button
+                              onClick={() => openCreateSubModal(cat.id)}
+                              className="text-brass font-bold hover:underline cursor-pointer"
+                            >
+                              Create one now
+                            </button>
+                          </div>
+                        ) : (
+                          catSubs.map((sub) => (
+                            <div key={sub.id} className="flex items-center justify-between p-2.5 rounded-xl hover:bg-porcelain/60 transition-colors border border-transparent hover:border-warm-gray/40">
+                              <div className="pl-2">
+                                <span className="font-semibold text-xs text-charcoal">{sub.name}</span>
+                                {sub.description && (
+                                  <p className="text-[11px] text-mid-gray font-light">{sub.description}</p>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  onClick={() => openEditSubModal(sub)}
+                                  className="p-1.5 text-mid-gray hover:text-brass transition-colors cursor-pointer"
+                                  title="Edit SubCategory"
+                                >
+                                  <Edit2 className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  onClick={() => handleDeleteSub(sub.id, sub.name)}
+                                  className="p-1.5 text-mid-gray hover:text-error transition-colors cursor-pointer"
+                                  title="Delete SubCategory"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

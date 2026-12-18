@@ -103,14 +103,14 @@ export const AdminCancellations: React.FC = () => {
   const filteredOrders = orders.filter((ord) => {
     if (filterTab === 'PENDING' && ord.status !== 'CANCEL_REQUESTED') return false;
     if (filterTab === 'PROCESSED' && ord.status !== 'REFUND_PROCESSED' && ord.status !== 'CANCELLED') return false;
-    if (filterTab === 'DECLINED' && !ord.status.includes('PROCESSING') && ord.rejection_reason?.includes('Declined')) return false;
+    if (filterTab === 'DECLINED' && !(ord.rejection_reason || '').toLowerCase().includes('declined')) return false;
 
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       return (
-        ord.order_number.toLowerCase().includes(q) ||
-        ord.customer_username.toLowerCase().includes(q) ||
-        ord.cancellation_reason?.toLowerCase().includes(q)
+        (ord.order_number || '').toLowerCase().includes(q) ||
+        (ord.customer_username || '').toLowerCase().includes(q) ||
+        (ord.cancellation_reason || '').toLowerCase().includes(q)
       );
     }
     return true;
@@ -137,6 +137,7 @@ export const AdminCancellations: React.FC = () => {
           {[
             { key: 'PENDING', label: 'Pending Approval', count: orders.filter((o) => o.status === 'CANCEL_REQUESTED').length },
             { key: 'PROCESSED', label: 'Refund Processed', count: orders.filter((o) => o.status === 'REFUND_PROCESSED' || o.status === 'CANCELLED').length },
+            { key: 'DECLINED', label: 'Declined', count: orders.filter((o) => (o.rejection_reason || '').toLowerCase().includes('declined')).length },
             { key: 'ALL', label: 'All Requests', count: orders.length },
           ].map((tab) => (
             <button
@@ -340,10 +341,11 @@ export const AdminCancellations: React.FC = () => {
                     <button
                       onClick={() => {
                         setSelectedOrder(ord);
+                        setRefundStatusChoice(ord.status === 'CANCELLED' ? 'CANCELLED' : 'REFUND_PROCESSED');
                         setRefundRef(ord.refund_transaction_ref || '');
                         setRefundNotes(ord.refund_notes || '');
                       }}
-                      className="px-3.5 py-1.5 border border-warm-gray/60 rounded-xl text-xs font-semibold text-mid-gray hover:text-charcoal transition-all flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 border border-warm-gray/60 rounded-xl text-xs font-semibold text-mid-gray hover:text-charcoal transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <CreditCard className="w-3.5 h-3.5" />
                       <span>Update Refund Details</span>

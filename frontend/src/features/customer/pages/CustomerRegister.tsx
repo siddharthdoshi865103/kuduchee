@@ -6,6 +6,8 @@ import { useAuth } from '../../../context/AuthContext';
 import { registerSchema, type RegisterFormData } from '../../../utils/schemas';
 import toast from 'react-hot-toast';
 import { Eye, EyeOff, Sparkles, ShieldCheck, ArrowRight, UserPlus } from 'lucide-react';
+import { GoogleSignInButton } from '../../../components/auth/GoogleSignInButton';
+import { PageTransition } from '../../../components/ui/Motion';
 
 export const CustomerRegister: React.FC = () => {
   const { register: authRegister } = useAuth();
@@ -46,7 +48,7 @@ export const CustomerRegister: React.FC = () => {
       {/* Grid Pattern overlay for texture */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.012)_1px,_transparent_1px),_linear-gradient(90deg,_rgba(0,0,0,0.012)_1px,_transparent_1px)] bg-[size:32px_32px] opacity-100 pointer-events-none" />
 
-      <div className="w-full max-w-4xl grid lg:grid-cols-12 gap-0 rounded-[32px] overflow-hidden border border-warm-gray/60 shadow-[0_30px_70px_-15px_rgba(27,24,20,0.15)] bg-warm-white relative z-10 animate-fadeIn">
+      <PageTransition className="w-full max-w-4xl grid lg:grid-cols-12 gap-0 rounded-[32px] overflow-hidden border border-warm-gray/60 shadow-[0_30px_70px_-15px_rgba(27,24,20,0.15)] bg-warm-white relative z-10">
         
         {/* Left Column: Stunning Editorial Porcelain Studio Banner */}
         <div className="hidden lg:flex lg:col-span-5 relative bg-[#1C1A17] text-warm-white p-12 flex-col justify-between overflow-hidden">
@@ -217,6 +219,19 @@ export const CustomerRegister: React.FC = () => {
               </button>
             </form>
 
+            <div className="relative flex py-2 items-center">
+              <div className="flex-grow border-t border-warm-gray/30"></div>
+              <span className="flex-shrink mx-4 text-mid-gray/70 text-[9px] font-bold uppercase tracking-widest">or</span>
+              <div className="flex-grow border-t border-warm-gray/30"></div>
+            </div>
+
+            <div className="flex justify-center">
+              <GoogleSignInButton
+                text="signup_with"
+                onSuccess={() => navigate('/', { replace: true })}
+              />
+            </div>
+
             {/* Bottom Links */}
             <div className="pt-4 border-t border-warm-gray/40 flex items-center justify-between text-xs">
               <span className="text-mid-gray/80 font-light">Already have an account?</span>
@@ -232,7 +247,7 @@ export const CustomerRegister: React.FC = () => {
           </div>
         </div>
 
-      </div>
+      </PageTransition>
     </div>
   );
 };

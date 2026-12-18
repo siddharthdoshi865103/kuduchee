@@ -10,12 +10,11 @@ import { Eye, EyeOff, Lock, ArrowRight, ShieldCheck, FlameKindling } from 'lucid
 const BG_IMAGE = 'https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?w=1600&q=85&auto=format';
 
 export const AdminLogin: React.FC = () => {
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = React.useState(false);
 
   // Clear any stale/expired tokens when the login page loads
-  // This prevents 401 cascade from old tokens auto-refreshing
   React.useEffect(() => {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
@@ -28,6 +27,7 @@ export const AdminLogin: React.FC = () => {
     try {
       const user = await login(data.username, data.password);
       if (!user.is_staff) {
+        logout();
         toast.error('Access denied. This account does not have admin privileges.');
         return;
       }

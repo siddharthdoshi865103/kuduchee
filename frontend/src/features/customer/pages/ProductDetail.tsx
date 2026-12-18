@@ -5,6 +5,8 @@ import { useCart } from '../../../context/CartContext';
 import { useWishlist } from '../../../context/WishlistContext';
 import { SEO } from '../../../components/SEO';
 import { api } from '../../../utils/api';
+import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatedModal, LUXURY_EASE } from '../../../components/ui/Motion';
 import toast from 'react-hot-toast';
 import {
   Star,
@@ -221,11 +223,18 @@ export const ProductDetail: React.FC = () => {
                 {product.badge}
               </span>
             )}
-            <img
-              src={selectedImage || productImages[0] || product.primary_image_url}
-              alt={product.name}
-              className="w-full h-full object-cover transition-all duration-500"
-            />
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={selectedImage || productImages[0] || product.primary_image_url}
+                src={selectedImage || productImages[0] || product.primary_image_url}
+                alt={product.name}
+                initial={{ opacity: 0.4, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.4 }}
+                transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                className="w-full h-full object-cover"
+              />
+            </AnimatePresence>
           </div>
 
           {/* Gallery Thumbnails */}
@@ -405,29 +414,49 @@ export const ProductDetail: React.FC = () => {
                 <span>Craft &amp; Materials</span>
                 {openAccordion === 'details' ? <ChevronUp className="w-4 h-4 text-brass" /> : <ChevronDown className="w-4 h-4 text-mid-gray" />}
               </button>
-              {openAccordion === 'details' && (
-                <div className="py-3 text-mid-gray leading-relaxed font-light space-y-2">
-                  <p>Fired in electric studio kilns at 1280°C for high thermal shock resistance.</p>
-                  <p>Each piece exhibits subtle natural variations in texture and tone — making your item one-of-a-kind.</p>
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {openAccordion === 'details' && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                    className="overflow-hidden"
+                  >
+                    <div className="py-3 text-mid-gray leading-relaxed font-light space-y-2">
+                      <p>Fired in electric studio kilns at 1280°C for high thermal shock resistance.</p>
+                      <p>Each piece exhibits subtle natural variations in texture and tone — making your item one-of-a-kind.</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Care */}
             <div className="pt-3">
               <button
                 onClick={() => setOpenAccordion(openAccordion === 'care' ? null : 'care')}
-                className="w-full flex items-center justify-between font-bold text-charcoal py-2 text-left uppercase tracking-wider"
+                className="w-full flex items-center justify-between font-bold text-charcoal py-2 text-left uppercase tracking-wider cursor-pointer"
               >
                 <span>Care &amp; Maintenance</span>
                 {openAccordion === 'care' ? <ChevronUp className="w-4 h-4 text-brass" /> : <ChevronDown className="w-4 h-4 text-mid-gray" />}
               </button>
-              {openAccordion === 'care' && (
-                <div className="py-3 text-mid-gray leading-relaxed font-light space-y-2">
-                  <p>Dishwasher safe on gentle cycle. Microwave safe except for brass-detailed ranges.</p>
-                  <p>Wash with soft sponge and gentle detergent to preserve glaze luster.</p>
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {openAccordion === 'care' && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                    className="overflow-hidden"
+                  >
+                    <div className="py-3 text-mid-gray leading-relaxed font-light space-y-2">
+                      <p>Dishwasher safe on gentle cycle. Microwave safe except for brass-detailed ranges.</p>
+                      <p>Wash with soft sponge and gentle detergent to preserve glaze luster.</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </div>
@@ -485,59 +514,60 @@ export const ProductDetail: React.FC = () => {
       </section>
 
       {/* Review Modal */}
-      {isReviewModalOpen && (
-        <div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-warm-white border border-warm-gray/60 rounded-2xl w-full max-w-md shadow-2xl p-8 space-y-6">
-            <h3 className="font-brand text-2xl text-charcoal">Write a Customer Review</h3>
-            <form onSubmit={handleAddReview} className="space-y-4">
-              <div>
-                <label className="input-label">Your Rating</label>
-                <div className="flex gap-2 text-brass">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button
-                      key={star}
-                      type="button"
-                      onClick={() => setNewRating(star)}
-                      className="p-1 hover:scale-110 transition-transform"
-                    >
-                      <Star className={`w-6 h-6 ${star <= newRating ? 'fill-current' : 'text-warm-gray'}`} />
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="input-label">Your Review *</label>
-                <textarea
-                  placeholder="Share details of your experience with this studio item…"
-                  rows={4}
-                  value={newComment}
-                  onChange={(e) => setNewComment(e.target.value)}
-                  className="input-field"
-                  required
-                />
-              </div>
-
-              <div className="flex gap-3 pt-2">
+      <AnimatedModal
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        maxWidthClass="max-w-md"
+        contentClassName="bg-warm-white border border-warm-gray/60 rounded-2xl shadow-2xl p-8 space-y-6"
+      >
+        <h3 className="font-brand text-2xl text-charcoal">Write a Customer Review</h3>
+        <form onSubmit={handleAddReview} className="space-y-4">
+          <div>
+            <label className="input-label">Your Rating</label>
+            <div className="flex gap-2 text-brass">
+              {[1, 2, 3, 4, 5].map((star) => (
                 <button
-                  type="submit"
-                  disabled={submittingReview}
-                  className="flex-1 bg-brass text-charcoal rounded-xl py-3 text-xs font-semibold hover:bg-brass-hover transition-all shadow-sm disabled:opacity-50"
-                >
-                  {submittingReview ? 'Submitting…' : 'Submit Review'}
-                </button>
-                <button
+                  key={star}
                   type="button"
-                  onClick={() => setIsReviewModalOpen(false)}
-                  className="px-5 border border-warm-gray/50 rounded-xl text-xs font-medium text-mid-gray hover:border-charcoal transition-colors"
+                  onClick={() => setNewRating(star)}
+                  className="p-1 hover:scale-110 transition-transform cursor-pointer"
                 >
-                  Cancel
+                  <Star className={`w-6 h-6 ${star <= newRating ? 'fill-current' : 'text-warm-gray'}`} />
                 </button>
-              </div>
-            </form>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+
+          <div>
+            <label className="input-label">Your Review *</label>
+            <textarea
+              placeholder="Share details of your experience with this studio item…"
+              rows={4}
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              className="input-field"
+              required
+            />
+          </div>
+
+          <div className="flex gap-3 pt-2">
+            <button
+              type="submit"
+              disabled={submittingReview}
+              className="flex-1 bg-brass text-charcoal rounded-xl py-3 text-xs font-semibold hover:bg-brass-hover transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+            >
+              {submittingReview ? 'Submitting…' : 'Submit Review'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsReviewModalOpen(false)}
+              className="px-5 border border-warm-gray/50 rounded-xl text-xs font-medium text-mid-gray hover:border-charcoal transition-colors cursor-pointer"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </AnimatedModal>
     </div>
   );
 };

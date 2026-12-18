@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -35,9 +36,11 @@ import AdminCancellations from './features/admin/pages/AdminCancellations';
 import AdminSettings from './features/admin/pages/AdminSettings';
 import AdminUsers from './features/admin/pages/AdminUsers';
 import AdminReviews from './features/admin/pages/AdminReviews';
+import AdminInquiries from './features/admin/pages/AdminInquiries';
 
 const App = () => {
   return (
+    <MotionConfig reducedMotion="user">
     <AuthProvider>
       <CartProvider>
         <WishlistProvider>
@@ -75,6 +78,7 @@ const App = () => {
                 <Route path="orders" element={<AdminOrders />} />
                 <Route path="cancellations" element={<AdminCancellations />} />
                 <Route path="reviews" element={<AdminReviews />} />
+                <Route path="inquiries" element={<AdminInquiries />} />
                 <Route path="users" element={<AdminUsers />} />
                 <Route path="settings" element={<AdminSettings />} />
               </Route>
@@ -106,6 +110,7 @@ const App = () => {
         </WishlistProvider>
       </CartProvider>
     </AuthProvider>
+    </MotionConfig>
   );
 };
 

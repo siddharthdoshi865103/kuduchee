@@ -423,6 +423,7 @@ class SiteSettings(models.Model):
     contact_phone = models.CharField(max_length=50, default="9599652190")
     company_legal_name = models.CharField(max_length=150, default="Kaviz Creations Private Limited")
     company_location = models.CharField(max_length=255, default="510 A, Sun West Bank, Ashram Road, Ahmedabad, Gujarat 380009")
+    google_client_id = models.CharField(max_length=255, blank=True, default="")
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

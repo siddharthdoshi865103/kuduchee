@@ -5,6 +5,8 @@ import { siteService, type HeroBannerData, type SiteSettingsData } from '../../.
 import { useCart } from '../../../context/CartContext';
 import { useWishlist } from '../../../context/WishlistContext';
 import { SEO } from '../../../components/SEO';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Reveal, StaggerGrid, StaggerItem, AnimatedModal, LUXURY_EASE } from '../../../components/ui/Motion';
 import toast from 'react-hot-toast';
 import {
   ArrowRight,
@@ -371,24 +373,25 @@ export const Home: React.FC = () => {
         {/* Soft Left Ambient Spotlight */}
         <div className="absolute top-0 left-0 w-2/3 h-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-brass/15 via-transparent to-transparent pointer-events-none z-10" />
 
-        {/* Sliding images background loop */}
-        {heroSlides.map((slide, idx) => (
-          <div
-            key={idx}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              idx === currentSlide ? 'opacity-90 z-0' : 'opacity-0 z-0'
-            }`}
+        {/* Sliding images background loop with smooth Ken Burns */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide}
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 0.9, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.1, ease: LUXURY_EASE }}
+            className="absolute inset-0 z-0"
           >
             <img
-              src={slide.image_url}
-              alt={slide.title}
-              className="w-full h-full object-cover object-center transform scale-100 group-hover:scale-105 transition-transform duration-[10000ms]"
+              src={currentBanner?.image_url}
+              alt={currentBanner?.title}
+              className="w-full h-full object-cover object-center"
             />
-            {/* Elegant luxury vignette overlay */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/60 to-black/30" />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-charcoal/50" />
-          </div>
-        ))}
+          </motion.div>
+        </AnimatePresence>
 
         <div className="relative z-20 max-w-screen-xl mx-auto px-6 md:px-12 lg:px-16 w-full">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -458,14 +461,16 @@ export const Home: React.FC = () => {
                   {/* Product Image */}
                   <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal/50 border border-white/10 shadow-inner">
                     <img
-                      src={currentBanner?.image_url}
+                      src={featuredHeroProduct.primary_image_url || currentBanner?.image_url}
                       alt={featuredHeroProduct.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     
-                    {/* Floating scarcity / psychological overlay badge */}
+                    {/* Floating stock/batch badge */}
                     <span className="absolute bottom-3 left-3 bg-[#B19F53] text-charcoal text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md shadow-lg">
-                      Batch 06: Only {24 - currentSlide * 3} Remaining
+                      {featuredHeroProduct.stock_quantity > 0 && featuredHeroProduct.stock_quantity <= 5
+                        ? `Batch 06 · Only ${featuredHeroProduct.stock_quantity} Left`
+                        : 'Batch 06 · Ready to Ship'}
                     </span>
                   </div>
 
@@ -581,7 +586,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ─── CURATED COLLECTIONS — ASYMMETRIC DESIGNER GRID ─── */}
-      <section className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-8 md:space-y-12">
+      <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-8 md:space-y-12">
         <div className="text-center space-y-2">
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-brass block">Curated for You</span>
           <h2 className="font-brand text-3xl md:text-5xl text-charcoal font-medium">Shop by Collection</h2>
@@ -662,7 +667,7 @@ export const Home: React.FC = () => {
 
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* ─── KUDUCHEE STUDIO MANIFESTO (CINEMATIC PARALLAX SECTION) ─── */}
       <section className="bg-[#FAF8F4] border-y border-warm-gray/25 py-20 lg:py-28">
@@ -721,7 +726,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ─── DYNAMIC CONVERSATIONAL DISCOVERY ASSISTANT ─── */}
-      <section className="max-w-screen-xl mx-auto px-6 md:px-12">
+      <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12">
         <div className="bg-gradient-to-br from-[#F6F3EC] via-white to-[#F6F3EC] border border-warm-gray/30 rounded-3xl p-6 md:p-10 lg:p-12 shadow-sm">
           
           <div className="flex items-center gap-4 border-b border-warm-gray/20 pb-6 mb-6">
@@ -833,7 +838,7 @@ export const Home: React.FC = () => {
           </div>
 
         </div>
-      </section>
+      </Reveal>
 
       {/* ─── FEATURED PRODUCTS CATALOG GRID ─── */}
       <section className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-8 md:space-y-12">
@@ -859,13 +864,13 @@ export const Home: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
+          <StaggerGrid className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
             {featuredProducts.map((prod) => {
               const inWish = isInWishlist(prod.id);
               const isAdding = addingId === prod.id;
 
               return (
-                <div key={prod.id} className="group bg-white border border-warm-gray/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
+                <StaggerItem key={prod.id} className="group bg-white border border-warm-gray/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                   <div className="relative">
                     
                     {/* Image Container */}
@@ -925,9 +930,11 @@ export const Home: React.FC = () => {
 
                       <div className="flex items-center gap-1 text-brass text-[9px] py-0.5">
                         {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-2.5 h-2.5 fill-brass" />
+                          <Star key={i} className={`w-2.5 h-2.5 ${i < Math.round(prod.avg_rating || 5) ? 'fill-brass text-brass' : 'text-warm-gray'}`} />
                         ))}
-                        <span className="text-[9px] text-mid-gray/70 font-semibold ml-1">({prod.reviews_count || 12})</span>
+                        <span className="text-[9px] text-mid-gray/70 font-semibold ml-1">
+                          {prod.reviews_count ? `(${prod.reviews_count})` : 'Studio Craft'}
+                        </span>
                       </div>
 
                       <div className="flex items-baseline gap-1.5 pt-0.5">
@@ -939,10 +946,10 @@ export const Home: React.FC = () => {
                     </div>
 
                   </div>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         )}
       </section>
 
@@ -992,7 +999,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ─── JOIN THE STUDIO CIRCLE (PREMIUM NEWSLETTER) ─── */}
-      <section className="max-w-screen-xl mx-auto px-6 md:px-12 pb-6">
+      <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 pb-6">
         <div className="bg-gradient-to-br from-[#1E1C18] to-[#12100E] text-warm-white border border-brass/20 rounded-3xl p-8 md:p-12 lg:p-16 text-center space-y-6 relative overflow-hidden shadow-2xl">
           <div className="absolute top-0 left-0 w-32 h-32 bg-brass/5 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-32 h-32 bg-brass/5 rounded-full blur-3xl pointer-events-none" />
@@ -1030,7 +1037,7 @@ export const Home: React.FC = () => {
             </p>
           )}
         </div>
-      </section>
+      </Reveal>
 
       {/* ─── SHOP @KUDUCHEE INSTAGRAM FEED ─── */}
       <section className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-6 pb-12 animate-fadeIn">
@@ -1064,12 +1071,15 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ─── USER FEEDBACK MODAL ─── */}
-      {isReviewModalOpen && (
-        <div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-warm-white border border-warm-gray/60 rounded-2xl max-w-md w-full p-8 shadow-2xl space-y-6">
+      <AnimatedModal
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        maxWidthClass="max-w-md"
+        contentClassName="bg-warm-white border border-warm-gray/60 rounded-2xl p-8 shadow-2xl space-y-6"
+      >
             <div className="flex justify-between items-center border-b border-warm-gray/40 pb-4">
               <h3 className="font-brand text-xl text-charcoal">Submit Studio Feedback</h3>
-              <button onClick={() => setIsReviewModalOpen(false)} className="text-mid-gray hover:text-charcoal p-1">
+              <button onClick={() => setIsReviewModalOpen(false)} className="text-mid-gray hover:text-charcoal p-1 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -1083,7 +1093,7 @@ export const Home: React.FC = () => {
                       key={star}
                       type="button"
                       onClick={() => setNewRating(star)}
-                      className="p-1 hover:scale-125 transition-transform"
+                      className="p-1 hover:scale-125 transition-transform cursor-pointer"
                     >
                       <Star className={`w-5 h-5 ${star <= newRating ? 'fill-brass text-brass' : 'text-warm-gray'}`} />
                     </button>
@@ -1130,14 +1140,12 @@ export const Home: React.FC = () => {
               <button
                 type="submit"
                 disabled={submittingReview}
-                className="w-full btn-primary py-3 flex items-center justify-center gap-2"
+                className="w-full btn-primary py-3 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{submittingReview ? 'Submitting…' : 'Submit Feedback'}</span>
               </button>
             </form>
-          </div>
-        </div>
-      )}
+      </AnimatedModal>
 
       {/* ─── SEO-RICH CONTENT FOR GOOGLE INDEXING ─── */}
       <section className="bg-porcelain/30 border-t border-warm-gray/30 py-16 px-6 md:px-12" aria-label="About Kuduchee Studio">

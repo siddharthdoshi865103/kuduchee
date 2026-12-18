@@ -91,50 +91,89 @@ class RegisterView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
+import re
 import requests
 class GoogleLoginView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
         token = request.data.get('credential')
-        if not token:
-            return Response({'detail': 'Google credential token is required.'}, status=status.HTTP_400_BAD_REQUEST)
-        
+        access_token = request.data.get('access_token')
+        if not token and not access_token:
+            return Response({'detail': 'Google credential or access token is required.'}, status=status.HTTP_400_BAD_REQUEST)
+
         try:
-            # Verify the token via Google's tokeninfo API
-            res = requests.get(f'https://oauth2.googleapis.com/tokeninfo?id_token={token}', timeout=10)
-            if res.status_code != 200:
-                return Response({'detail': 'Invalid Google credential token.'}, status=status.HTTP_400_BAD_REQUEST)
-            
-            data = res.json()
-            
-            # Check email verification status
-            if not data.get('email_verified'):
+            if token:
+                # Verify ID token via Google's tokeninfo endpoint
+                res = requests.get(
+                    'https://oauth2.googleapis.com/tokeninfo',
+                    params={'id_token': token},
+                    timeout=10,
+                )
+                if res.status_code != 200:
+                    return Response({'detail': 'Invalid or expired Google credential token.'}, status=status.HTTP_400_BAD_REQUEST)
+                data = res.json()
+
+                # Verify audience against configured client ID if available
+                site_obj = SiteSettings.objects.filter(id=1).first()
+                expected_client_id = (
+                    (site_obj.google_client_id if site_obj and site_obj.google_client_id else '')
+                    or getattr(django_settings, 'GOOGLE_CLIENT_ID', '')
+                ).strip()
+                if expected_client_id and data.get('aud') and data.get('aud') != expected_client_id:
+                    return Response({'detail': 'Google token audience mismatch.'}, status=status.HTTP_400_BAD_REQUEST)
+            else:
+                # Fallback verification for OAuth2 access_token flow
+                res = requests.get(
+                    'https://www.googleapis.com/oauth2/v3/userinfo',
+                    headers={'Authorization': f'Bearer {access_token}'},
+                    timeout=10,
+                )
+                if res.status_code != 200:
+                    return Response({'detail': 'Invalid or expired Google access token.'}, status=status.HTTP_400_BAD_REQUEST)
+                data = res.json()
+
+            # Check email verification status safely (tokeninfo returns "true" string or True bool)
+            if str(data.get('email_verified', '')).lower() != 'true':
                 return Response({'detail': 'Google email is not verified.'}, status=status.HTTP_400_BAD_REQUEST)
-            
-            email = data.get('email')
-            first_name = data.get('given_name', '')
-            last_name = data.get('family_name', '')
-            
-            # Find existing user or create a new one
-            try:
-                user = User.objects.get(email=email)
-            except User.DoesNotExist:
-                # Generate a unique username
-                base_username = email.split('@')[0]
-                username = base_username
+
+            email = (data.get('email') or '').strip()
+            if not email:
+                return Response({'detail': 'Google account email not provided.'}, status=status.HTTP_400_BAD_REQUEST)
+
+            first_name = data.get('given_name', '') or ''
+            last_name = data.get('family_name', '') or ''
+
+            # Find existing user (case-insensitive) or create a new one
+            user = User.objects.filter(email__iexact=email).first()
+            if user is None:
+                raw_base = re.sub(r'[^a-zA-Z0-9_.-]', '', email.split('@')[0]) or 'kuduchee_user'
+                username = raw_base[:140]
                 counter = 1
                 while User.objects.filter(username=username).exists():
-                    username = f"{base_username}{counter}"
+                    username = f"{raw_base[:135]}{counter}"
                     counter += 1
-                
+
                 user = User.objects.create_user(
                     username=username,
                     email=email,
-                    first_name=first_name,
-                    last_name=last_name,
+                    first_name=first_name[:150],
+                    last_name=last_name[:150],
                 )
-                
+            else:
+                # Fill missing names from Google profile without overwriting existing custom names
+                updated = False
+                if not user.first_name and first_name:
+                    user.first_name = first_name[:150]
+                    updated = True
+                if not user.last_name and last_name:
+                    user.last_name = last_name[:150]
+                    updated = True
+                if updated:
+                    user.save()
+
+            Profile.objects.get_or_create(user=user)
+
             refresh = RefreshToken.for_user(user)
             return Response({
                 'user': UserSerializer(user).data,
@@ -143,7 +182,7 @@ class GoogleLoginView(APIView):
                     'refresh': str(refresh),
                 }
             }, status=status.HTTP_200_OK)
-            
+
         except requests.RequestException:
             return Response({'detail': 'Failed to connect to Google verification service.'}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
@@ -841,19 +880,21 @@ class AdminUserInfoView(APIView):
 
     def get(self, request):
         from django.contrib.auth.models import User
-        users = User.objects.all().order_by('-date_joined')
+        users = User.objects.select_related('profile').prefetch_related('addresses', 'orders').order_by('-date_joined')
         data = []
         for u in users:
-            orders = Order.objects.filter(user=u)
-            total_spent = orders.filter(status='DELIVERED').aggregate(Sum('total_amount'))['total_amount__sum'] or 0
-            
-            # Try to get phone number
+            user_orders = list(u.orders.all())
+            total_spent = sum(
+                o.total_amount for o in user_orders
+                if o.status not in ('REJECTED', 'CANCELLED', 'REFUND_PROCESSED')
+            )
+
             phone_number = None
             if hasattr(u, 'profile') and u.profile:
                 phone_number = u.profile.phone_number
 
-            # Try to get default address
-            default_address = Address.objects.filter(user=u, is_default=True).first()
+            addresses = list(u.addresses.all())
+            default_address = next((a for a in addresses if a.is_default), None) or (addresses[0] if addresses else None)
             address_str = None
             if default_address:
                 address_str = f"{default_address.street_address}, {default_address.city}, {default_address.state} - {default_address.postal_code}"
@@ -867,11 +908,21 @@ class AdminUserInfoView(APIView):
                 'phone_number': phone_number,
                 'is_staff': u.is_staff,
                 'date_joined': u.date_joined.strftime('%Y-%m-%d %H:%M'),
-                'total_orders': orders.count(),
+                'total_orders': len(user_orders),
                 'total_spent': float(total_spent),
                 'default_address': address_str,
             })
         return Response(data)
+
+
+class ContactInquiryViewSet(viewsets.ModelViewSet):
+    """Admin management for customer contact inquiries."""
+    queryset = ContactInquiry.objects.all().order_by('-created_at')
+    serializer_class = ContactInquirySerializer
+    permission_classes = [IsAdminUser]
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    filterset_fields = ['is_resolved']
+    search_fields = ['name', 'email', 'phone', 'message']
 
 
 class ContactInquiryView(APIView):

@@ -28,6 +28,7 @@ from .views import (
     SiteSettingsView,
     AdminUserInfoView,
     ContactInquiryView,
+    ContactInquiryViewSet,
 )
 
 router = DefaultRouter()
@@ -42,6 +43,7 @@ router.register(r'wishlist', WishlistItemViewSet, basename='wishlist')
 router.register(r'cart', CartItemViewSet, basename='cart')
 router.register(r'orders', OrderViewSet, basename='order')
 router.register(r'reviews', ReviewViewSet, basename='review')
+router.register(r'inquiries', ContactInquiryViewSet, basename='inquiry')
 
 urlpatterns = [
     # JWT auth

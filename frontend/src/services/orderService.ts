@@ -93,8 +93,8 @@ export const orderService = {
     return res.data;
   },
 
-  async getOrders(): Promise<OrderData[]> {
-    const res = await api.get('/orders/');
+  async getOrders(params?: { page_size?: number }): Promise<OrderData[]> {
+    const res = await api.get('/orders/', { params: { page_size: 200, ...params } });
     return res.data.results || res.data;
   },
 

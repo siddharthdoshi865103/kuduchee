@@ -22,7 +22,18 @@ export interface SiteSettingsData {
   contact_phone: string;
   company_legal_name: string;
   company_location: string;
+  google_client_id?: string;
   updated_at?: string;
+}
+
+export interface ContactInquiryData {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  is_resolved: boolean;
+  created_at: string;
 }
 
 export const siteService = {
@@ -63,5 +74,19 @@ export const siteService = {
   }): Promise<{ detail: string }> {
     const res = await api.post('/contact/', inquiry);
     return res.data;
+  },
+
+  async getInquiries(params?: { is_resolved?: boolean; search?: string }): Promise<ContactInquiryData[]> {
+    const res = await api.get('/inquiries/', { params: { page_size: 200, ...params } });
+    return res.data.results || res.data;
+  },
+
+  async updateInquiry(id: number, data: Partial<ContactInquiryData>): Promise<ContactInquiryData> {
+    const res = await api.patch(`/inquiries/${id}/`, data);
+    return res.data;
+  },
+
+  async deleteInquiry(id: number): Promise<void> {
+    await api.delete(`/inquiries/${id}/`);
   },
 };

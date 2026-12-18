@@ -12,6 +12,21 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { StaggerGrid, StaggerItem, LUXURY_EASE } from '../../../components/ui/Motion';
+
+const formatLocalDate = (date: Date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
+const toOrderLocalDate = (isoStr: string) => {
+  const parsed = new Date(isoStr);
+  if (Number.isNaN(parsed.getTime())) return isoStr.split('T')[0];
+  return formatLocalDate(parsed);
+};
 
 export const AdminDashboard: React.FC = () => {
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
@@ -85,19 +100,19 @@ export const AdminDashboard: React.FC = () => {
     },
   ];
 
-  // Calculate past 7 days sales data points
+  // Calculate past 7 days sales data points in local timezone
   const getTrendData = () => {
     const trendPoints: { dateLabel: string; displayDate: string; amount: number }[] = [];
     for (let i = 6; i >= 0; i--) {
       const d = new Date();
       d.setDate(d.getDate() - i);
-      const dateStr = d.toISOString().split('T')[0];
+      const dateStr = formatLocalDate(d);
       const displayStr = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 
       // Sum orders placed on this date that are not rejected or cancelled
       const dayTotal = allOrders
         .filter((ord) => {
-          const ordDate = ord.created_at.split('T')[0];
+          const ordDate = toOrderLocalDate(ord.created_at);
           return ordDate === dateStr && ord.status !== 'REJECTED' && ord.status !== 'CANCELLED';
         })
         .reduce((sum, ord) => sum + Number(ord.total_amount), 0);
@@ -168,13 +183,13 @@ export const AdminDashboard: React.FC = () => {
       </div>
 
       {/* Analytics Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+      <StaggerGrid immediate className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <div
+            <StaggerItem
               key={stat.name}
-              className="bg-white border border-warm-gray/50 rounded-2xl p-5 shadow-xs hover:border-brass/40 transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white border border-warm-gray/50 rounded-2xl p-5 shadow-xs hover:border-brass/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group"
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray/70">
@@ -191,7 +206,7 @@ export const AdminDashboard: React.FC = () => {
                 <div className="text-2xl md:text-3xl font-extrabold text-charcoal tracking-tight group-hover:text-brass transition-colors">
                   {loading ? '…' : stat.value}
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-brass/10 text-brass flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-brass/10 text-brass flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                   <Icon className="w-4.5 h-4.5" />
                 </div>
               </div>
@@ -199,10 +214,10 @@ export const AdminDashboard: React.FC = () => {
               <span className="text-[10px] text-mid-gray/60 mt-3 pt-3 border-t border-warm-gray/30 block font-light">
                 {stat.subtitle}
               </span>
-            </div>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerGrid>
 
       {/* Dynamic Graph & Low Stock Grid */}
       <div className="grid lg:grid-cols-12 gap-6 lg:gap-8">
@@ -224,10 +239,10 @@ export const AdminDashboard: React.FC = () => {
             ) : (
               <div className="relative pt-4">
                 {/* SVG Trend Line */}
-                <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full h-auto overflow-visible">
+                <svg viewBox={`0 0 ${chartWidth} ${chartHeight + 18}`} className="w-full h-auto overflow-visible">
                   <defs>
                     <linearGradient id="chart-glow" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#B19F53" stopOpacity="0.18" />
+                      <stop offset="0%" stopColor="#B19F53" stopOpacity="0.22" />
                       <stop offset="100%" stopColor="#B19F53" stopOpacity="0.0" />
                     </linearGradient>
                   </defs>
@@ -237,25 +252,70 @@ export const AdminDashboard: React.FC = () => {
                   <line x1={paddingX} y1={chartHeight / 2} x2={chartWidth - paddingX} y2={chartHeight / 2} stroke="#EBE7DF" strokeDasharray="3,3" />
                   <line x1={paddingX} y1={chartHeight - paddingY} x2={chartWidth - paddingX} y2={chartHeight - paddingY} stroke="#EBE7DF" />
 
+                  {/* Hover Guide Line */}
+                  {hoveredIndex !== null && points[hoveredIndex] && (
+                    <line
+                      x1={points[hoveredIndex].x}
+                      y1={paddingY}
+                      x2={points[hoveredIndex].x}
+                      y2={chartHeight - paddingY}
+                      stroke="#C2B280"
+                      strokeDasharray="3,3"
+                      strokeOpacity="0.6"
+                    />
+                  )}
+
                   {/* Area fill */}
-                  {fillD && <path d={fillD} fill="url(#chart-glow)" />}
+                  {fillD && (
+                    <motion.path
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.6 }}
+                      d={fillD}
+                      fill="url(#chart-glow)"
+                    />
+                  )}
 
                   {/* Curve Path */}
-                  {pathD && <path d={pathD} fill="none" stroke="#B19F53" strokeWidth="2.5" strokeLinecap="round" />}
+                  {pathD && (
+                    <motion.path
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.9, ease: LUXURY_EASE }}
+                      d={pathD}
+                      fill="none"
+                      stroke="#B19F53"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                  )}
 
-                  {/* Nodes */}
+                  {/* Nodes & X-Axis Labels */}
                   {points.map((p, idx) => (
-                    <g key={idx} className="cursor-pointer">
+                    <g
+                      key={idx}
+                      className="cursor-pointer"
+                      onMouseEnter={() => setHoveredIndex(idx)}
+                      onMouseLeave={() => setHoveredIndex(null)}
+                    >
+                      <circle cx={p.x} cy={p.y} r={14} fill="transparent" />
                       <circle
                         cx={p.x}
                         cy={p.y}
-                        r={hoveredIndex === idx ? 6 : 4}
+                        r={hoveredIndex === idx ? 6.5 : 4}
                         fill={hoveredIndex === idx ? '#B19F53' : '#FFFFFF'}
                         stroke="#B19F53"
-                        strokeWidth="2"
-                        onMouseEnter={() => setHoveredIndex(idx)}
-                        onMouseLeave={() => setHoveredIndex(null)}
+                        strokeWidth="2.2"
+                        className="transition-all duration-150"
                       />
+                      <text
+                        x={p.x}
+                        y={chartHeight - 2}
+                        textAnchor="middle"
+                        className="text-[9px] fill-[#767067] font-medium select-none"
+                      >
+                        {p.displayDate}
+                      </text>
                     </g>
                   ))}
                 </svg>

@@ -5,6 +5,8 @@ import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { AuthRedirectModal } from './AuthRedirectModal';
 import { siteService, type SiteSettingsData } from '../../services/siteService';
+import { motion, AnimatePresence } from 'framer-motion';
+import { LUXURY_EASE } from '../ui/Motion';
 import {
   ShoppingBag,
   Heart,
@@ -191,38 +193,44 @@ export const StorefrontLayout: React.FC = () => {
                 </Link>
               )}
 
-              {profileDropdownOpen && isAuthenticated && (
-                <div
-                  className="absolute right-0 mt-3 w-52 bg-warm-white border border-warm-gray/60 rounded-2xl shadow-2xl py-2 z-50 text-xs animate-fadeIn"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <div className="px-4 py-3 border-b border-warm-gray/30">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-full bg-charcoal text-warm-white border border-brass/35 flex items-center justify-center font-bold text-sm shrink-0">
-                        {user?.username?.[0]?.toUpperCase()}
-                      </div>
-                      <div className="min-w-0">
-                        <span className="font-bold text-charcoal block truncate">{user?.username}</span>
-                        <span className="text-[10px] text-mid-gray block truncate">{user?.email}</span>
+              <AnimatePresence>
+                {profileDropdownOpen && isAuthenticated && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                    transition={{ duration: 0.2, ease: LUXURY_EASE }}
+                    className="absolute right-0 mt-3 w-52 bg-warm-white border border-warm-gray/60 rounded-2xl shadow-2xl py-2 z-50 text-xs"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="px-4 py-3 border-b border-warm-gray/30">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 rounded-full bg-charcoal text-warm-white border border-brass/35 flex items-center justify-center font-bold text-sm shrink-0">
+                          {user?.username?.[0]?.toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          <span className="font-bold text-charcoal block truncate">{user?.username}</span>
+                          <span className="text-[10px] text-mid-gray block truncate">{user?.email}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <Link to="/orders" onClick={() => setProfileDropdownOpen(false)}
-                    className="flex items-center gap-2 px-4 py-2.5 hover:bg-porcelain text-charcoal font-medium transition-colors">
-                    My Orders &amp; Track
-                  </Link>
-                  <Link to="/profile" onClick={() => setProfileDropdownOpen(false)}
-                    className="flex items-center gap-2 px-4 py-2.5 hover:bg-porcelain text-charcoal font-medium transition-colors">
-                    Account Profile
-                  </Link>
-                  <button
-                    onClick={() => { setProfileDropdownOpen(false); logout(); navigate('/'); }}
-                    className="w-full text-left px-4 py-2.5 hover:bg-error/10 text-error font-medium border-t border-warm-gray/30 mt-1 transition-colors"
-                  >
-                    Sign Out
-                  </button>
-                </div>
-              )}
+                    <Link to="/orders" onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2 px-4 py-2.5 hover:bg-porcelain text-charcoal font-medium transition-colors">
+                      My Orders &amp; Track
+                    </Link>
+                    <Link to="/profile" onClick={() => setProfileDropdownOpen(false)}
+                      className="flex items-center gap-2 px-4 py-2.5 hover:bg-porcelain text-charcoal font-medium transition-colors">
+                      Account Profile
+                    </Link>
+                    <button
+                      onClick={() => { setProfileDropdownOpen(false); logout(); navigate('/'); }}
+                      className="w-full text-left px-4 py-2.5 hover:bg-error/10 text-error font-medium border-t border-warm-gray/30 mt-1 transition-colors cursor-pointer"
+                    >
+                      Sign Out
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
           </div>
@@ -232,7 +240,14 @@ export const StorefrontLayout: React.FC = () => {
 
       {/* ─── MAIN PAGE OUTLET ─── */}
       <main className="flex-1 pb-32 md:pb-0 bg-warm-white">
-        <Outlet />
+        <motion.div
+          key={`${location.pathname}${location.search}`}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: LUXURY_EASE }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       {/* ─── FLOATING WHATSAPP SUPPORT BUTTON ─── */}

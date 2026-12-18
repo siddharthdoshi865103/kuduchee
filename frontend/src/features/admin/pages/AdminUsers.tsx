@@ -12,6 +12,7 @@ import {
   ClipboardList,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { StaggerGrid, StaggerItem } from '../../../components/ui/Motion';
 
 interface UserInfoData {
   id: number;
@@ -126,9 +127,9 @@ export const AdminUsers: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <StaggerGrid immediate className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredUsers.map((u) => (
-            <div
+            <StaggerItem
               key={u.id}
               className={`bg-warm-white border rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between ${
                 u.is_staff ? 'border-brass/50 bg-gradient-to-br from-warm-white to-[#F9F6EE]' : 'border-warm-gray/50'
@@ -143,7 +144,7 @@ export const AdminUsers: React.FC = () => {
                         ? 'bg-brass/25 border-brass/50 text-[#17150F]'
                         : 'bg-porcelain border-warm-gray/50 text-charcoal'
                     }`}>
-                      {u.username[0].toUpperCase()}
+                      {u.username?.[0]?.toUpperCase() || 'U'}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
@@ -212,9 +213,9 @@ export const AdminUsers: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       )}
     </div>
   );

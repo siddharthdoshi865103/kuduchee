@@ -86,8 +86,8 @@ export interface CreateProductPayload {
 
 export const catalogService = {
   // ─── Categories ─────────────────────────────────────────────────────────────
-  async getCategories(params?: { is_featured?: boolean; search?: string }) {
-    const res = await api.get('/categories/', { params });
+  async getCategories(params?: { is_featured?: boolean; search?: string; page_size?: number }) {
+    const res = await api.get('/categories/', { params: { page_size: 200, ...params } });
     return res.data.results || res.data;
   },
 
@@ -97,7 +97,7 @@ export const catalogService = {
   },
 
   async updateCategory(id: number, data: Partial<CategoryData>) {
-    const res = await api.put(`/categories/${id}/`, data);
+    const res = await api.patch(`/categories/${id}/`, data);
     return res.data;
   },
 
@@ -106,8 +106,8 @@ export const catalogService = {
   },
 
   // ─── SubCategories ──────────────────────────────────────────────────────────
-  async getSubCategories(params?: { category?: number; is_active?: boolean; search?: string }) {
-    const res = await api.get('/sub-categories/', { params });
+  async getSubCategories(params?: { category?: number; is_active?: boolean; search?: string; page_size?: number }) {
+    const res = await api.get('/sub-categories/', { params: { page_size: 200, ...params } });
     return res.data.results || res.data;
   },
 
@@ -136,8 +136,9 @@ export const catalogService = {
     badge?: string;
     search?: string;
     ordering?: string;
+    page_size?: number;
   }) {
-    const res = await api.get('/products/', { params });
+    const res = await api.get('/products/', { params: { page_size: 200, ...params } });
     return res.data.results || res.data;
   },
 
@@ -164,6 +165,11 @@ export const catalogService = {
   // ─── Variants & Images ──────────────────────────────────────────────────────
   async createVariant(variant: ProductVariantData) {
     const res = await api.post('/variants/', variant);
+    return res.data;
+  },
+
+  async updateVariant(id: number, variant: Partial<ProductVariantData>) {
+    const res = await api.patch(`/variants/${id}/`, variant);
     return res.data;
   },
 

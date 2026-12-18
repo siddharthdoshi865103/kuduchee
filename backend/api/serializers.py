@@ -210,13 +210,13 @@ class ProductSerializer(serializers.ModelSerializer):
         return url
 
     def get_reviews_count(self, obj):
-        return obj.reviews.filter(is_approved=True).count()
+        return sum(1 for r in obj.reviews.all() if r.is_approved)
 
     def get_avg_rating(self, obj):
-        reviews = obj.reviews.filter(is_approved=True)
-        if not reviews:
+        approved = [r.rating for r in obj.reviews.all() if r.is_approved]
+        if not approved:
             return 5.0
-        return round(sum(r.rating for r in reviews) / len(reviews), 1)
+        return round(sum(approved) / len(approved), 1)
 
 
 # ─── E-Commerce Serializers ────────────────────────────────────────────────────
@@ -304,13 +304,20 @@ class SiteSettingsSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'ticker_text', 'brand_quote', 'brand_author',
             'contact_email', 'contact_phone', 'company_legal_name',
-            'company_location', 'updated_at'
+            'company_location', 'google_client_id', 'updated_at'
         ]
         read_only_fields = ['id', 'updated_at']
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if not data.get('google_client_id'):
+            from django.conf import settings as django_settings
+            data['google_client_id'] = getattr(django_settings, 'GOOGLE_CLIENT_ID', '') or ''
+        return data
 
 
 class ContactInquirySerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactInquiry
-        fields = ['id', 'name', 'email', 'phone', 'message', 'created_at']
+        fields = ['id', 'name', 'email', 'phone', 'message', 'is_resolved', 'created_at']
         read_only_fields = ['id', 'created_at']

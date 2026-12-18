@@ -6,63 +6,15 @@ import { useAuth } from '../../../context/AuthContext';
 import { loginSchema, type LoginFormData } from '../../../utils/schemas';
 import toast from 'react-hot-toast';
 import { Eye, EyeOff, Sparkles, ShieldCheck, ArrowRight, LogIn } from 'lucide-react';
-
-declare global {
-  interface Window {
-    google: any;
-  }
-}
+import { GoogleSignInButton } from '../../../components/auth/GoogleSignInButton';
+import { PageTransition } from '../../../components/ui/Motion';
 
 export const CustomerLogin: React.FC = () => {
-  const { login, loginWithGoogle } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [showPassword, setShowPassword] = React.useState(false);
   const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/';
-
-  const handleGoogleLoginSuccess = async (response: any) => {
-    try {
-      await loginWithGoogle(response.credential);
-      toast.success('Welcome back to Kuduchee!');
-      navigate(from, { replace: true });
-    } catch (err: any) {
-      toast.error(err.response?.data?.detail || 'Google authentication failed.');
-    }
-  };
-
-  React.useEffect(() => {
-    const initializeGoogleSignIn = () => {
-      if (window.google) {
-        const client_id = import.meta.env.VITE_GOOGLE_CLIENT_ID || 'your-google-client-id-here.apps.googleusercontent.com';
-        window.google.accounts.id.initialize({
-          client_id: client_id,
-          callback: handleGoogleLoginSuccess,
-        });
-        window.google.accounts.id.renderButton(
-          document.getElementById('google-signin-button'),
-          { 
-            theme: 'outline', 
-            size: 'large', 
-            width: '320', 
-            shape: 'rectangular',
-            text: 'signin_with' 
-          }
-        );
-      }
-    };
-
-    if (window.google) {
-      initializeGoogleSignIn();
-    } else {
-      const interval = setInterval(() => {
-        if (window.google) {
-          initializeGoogleSignIn();
-          clearInterval(interval);
-        }
-      }, 500);
-      return () => clearInterval(interval);
-    }
-  }, [loginWithGoogle, from]);
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -88,7 +40,7 @@ export const CustomerLogin: React.FC = () => {
       {/* Grid Pattern overlay for texture */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.012)_1px,_transparent_1px),_linear-gradient(90deg,_rgba(0,0,0,0.012)_1px,_transparent_1px)] bg-[size:32px_32px] opacity-100 pointer-events-none" />
 
-      <div className="w-full max-w-4xl grid lg:grid-cols-12 gap-0 rounded-[32px] overflow-hidden border border-warm-gray/60 shadow-[0_30px_70px_-15px_rgba(27,24,20,0.15)] bg-warm-white relative z-10 animate-fadeIn">
+      <PageTransition className="w-full max-w-4xl grid lg:grid-cols-12 gap-0 rounded-[32px] overflow-hidden border border-warm-gray/60 shadow-[0_30px_70px_-15px_rgba(27,24,20,0.15)] bg-warm-white relative z-10">
         
         {/* Left Column: Stunning Editorial Porcelain Studio Banner */}
         <div className="hidden lg:flex lg:col-span-5 relative bg-[#1C1A17] text-warm-white p-12 flex-col justify-between overflow-hidden">
@@ -224,7 +176,10 @@ export const CustomerLogin: React.FC = () => {
             </div>
 
             <div className="flex justify-center">
-              <div id="google-signin-button" className="w-full max-w-[320px] rounded-xl overflow-hidden hover:shadow-2xs transition-shadow"></div>
+              <GoogleSignInButton
+                text="signin_with"
+                onSuccess={() => navigate(from, { replace: true })}
+              />
             </div>
 
             {/* Bottom Links */}
@@ -242,7 +197,7 @@ export const CustomerLogin: React.FC = () => {
           </div>
         </div>
 
-      </div>
+      </PageTransition>
     </div>
   );
 };

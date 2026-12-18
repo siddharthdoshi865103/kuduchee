@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { orderService, type PaymentSettingsData } from '../../../services/orderService';
 import { siteService, type HeroBannerData, type SiteSettingsData } from '../../../services/siteService';
 import toast from 'react-hot-toast';
-import { CreditCard, Save, Image as ImageIcon, Plus, Trash2, Edit2, Type } from 'lucide-react';
+import { CreditCard, Save, Image as ImageIcon, Plus, Trash2, Edit2, Type, ShieldCheck } from 'lucide-react';
 
 export const AdminSettings: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'PAYMENTS' | 'HERO' | 'TICKER'>('PAYMENTS');
+  const [activeTab, setActiveTab] = useState<'PAYMENTS' | 'HERO' | 'TICKER' | 'INTEGRATIONS'>('PAYMENTS');
 
   // Payment Settings State
   const [paymentSettings, setPaymentSettings] = useState<PaymentSettingsData>({
@@ -29,6 +29,7 @@ export const AdminSettings: React.FC = () => {
     contact_phone: '9599652190',
     company_legal_name: 'Kaviz Creations Private Limited',
     company_location: '510 A, Sun West Bank, Ashram Road, Ahmedabad, Gujarat 380009',
+    google_client_id: '',
   });
 
   // New/Edit Hero Slide Form State
@@ -151,10 +152,10 @@ export const AdminSettings: React.FC = () => {
       </div>
 
       {/* Tab Navigation Header */}
-      <div className="flex border-b border-warm-gray/40 gap-4">
+      <div className="flex border-b border-warm-gray/40 gap-4 md:gap-6 overflow-x-auto scrollbar-hide">
         <button
           onClick={() => setActiveTab('PAYMENTS')}
-          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 ${
+          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer ${
             activeTab === 'PAYMENTS'
               ? 'border-brass text-brass'
               : 'border-transparent text-mid-gray hover:text-charcoal'
@@ -166,7 +167,7 @@ export const AdminSettings: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('HERO')}
-          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 ${
+          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer ${
             activeTab === 'HERO'
               ? 'border-brass text-brass'
               : 'border-transparent text-mid-gray hover:text-charcoal'
@@ -178,14 +179,26 @@ export const AdminSettings: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('TICKER')}
-          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 ${
+          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer ${
             activeTab === 'TICKER'
               ? 'border-brass text-brass'
               : 'border-transparent text-mid-gray hover:text-charcoal'
           }`}
         >
           <Type className="w-4 h-4" />
-          <span>Ticker &amp; Brand Quotes</span>
+          <span>Ticker &amp; Store Identity</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('INTEGRATIONS')}
+          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer ${
+            activeTab === 'INTEGRATIONS'
+              ? 'border-brass text-brass'
+              : 'border-transparent text-mid-gray hover:text-charcoal'
+          }`}
+        >
+          <ShieldCheck className="w-4 h-4" />
+          <span>Google Login OAuth</span>
         </button>
       </div>
 
@@ -234,14 +247,25 @@ export const AdminSettings: React.FC = () => {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="input-label">Direct UPI QR Code Image URL</label>
-                    <input
-                      type="url"
-                      value={paymentSettings.qr_code_url}
-                      onChange={(e) => setPaymentSettings({ ...paymentSettings, qr_code_url: e.target.value })}
-                      className="input-field font-mono"
-                    />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                    <div>
+                      <label className="input-label">Direct UPI QR Code Image URL</label>
+                      <input
+                        type="url"
+                        value={paymentSettings.qr_code_url}
+                        onChange={(e) => setPaymentSettings({ ...paymentSettings, qr_code_url: e.target.value })}
+                        className="input-field font-mono"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between bg-porcelain/50 px-4 py-2.5 rounded-xl border border-warm-gray/40">
+                      <span className="font-semibold text-charcoal">Enable UPI QR Checkout</span>
+                      <input
+                        type="checkbox"
+                        checked={paymentSettings.is_qr_enabled}
+                        onChange={(e) => setPaymentSettings({ ...paymentSettings, is_qr_enabled: e.target.checked })}
+                        className="accent-brass w-4 h-4 rounded cursor-pointer"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -402,6 +426,38 @@ export const AdminSettings: React.FC = () => {
                     />
                   </div>
 
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                    <div>
+                      <label className="input-label">Accent Badge</label>
+                      <input
+                        type="text"
+                        placeholder="Handcrafted Batch 06"
+                        value={editingBanner.accent_badge || ''}
+                        onChange={(e) => setEditingBanner({ ...editingBanner, accent_badge: e.target.value })}
+                        className="input-field"
+                      />
+                    </div>
+                    <div>
+                      <label className="input-label">Display Order</label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={editingBanner.order ?? 0}
+                        onChange={(e) => setEditingBanner({ ...editingBanner, order: Number(e.target.value) })}
+                        className="input-field"
+                      />
+                    </div>
+                    <label className="flex items-center gap-2 cursor-pointer pb-2">
+                      <input
+                        type="checkbox"
+                        checked={editingBanner.is_active ?? true}
+                        onChange={(e) => setEditingBanner({ ...editingBanner, is_active: e.target.checked })}
+                        className="accent-brass w-4 h-4 rounded"
+                      />
+                      <span className="font-semibold text-charcoal">Slide Active</span>
+                    </label>
+                  </div>
+
                   <div className="flex gap-3 pt-2">
                     <button type="submit" disabled={saving} className="bg-brass text-charcoal px-6 py-2.5 rounded-xl font-bold uppercase tracking-wider text-[11px] hover:bg-brass-hover transition-all">
                       {saving ? 'Saving…' : 'Save Hero Slide'}
@@ -422,7 +478,12 @@ export const AdminSettings: React.FC = () => {
                         <img src={slide.image_url} alt="" className="w-full h-full object-cover" />
                       </div>
                       <div className="truncate">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-brass block">{slide.tagline}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-brass">{slide.tagline}</span>
+                          {!slide.is_active && (
+                            <span className="text-[9px] bg-zinc-200 text-zinc-700 px-1.5 py-0.5 rounded font-bold uppercase">Hidden</span>
+                          )}
+                        </div>
                         <h4 className="font-brand text-base text-charcoal truncate">{slide.title}</h4>
                         <p className="text-xs text-mid-gray line-clamp-1 font-light">{slide.quote}</p>
                       </div>
@@ -485,7 +546,7 @@ export const AdminSettings: React.FC = () => {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="input-label">Support Email</label>
                     <input
@@ -505,11 +566,103 @@ export const AdminSettings: React.FC = () => {
                     />
                   </div>
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="input-label">Brand Author / Signature</label>
+                    <input
+                      type="text"
+                      value={siteSettings.brand_author}
+                      onChange={(e) => setSiteSettings({ ...siteSettings, brand_author: e.target.value })}
+                      className="input-field"
+                    />
+                  </div>
+                  <div>
+                    <label className="input-label">Legal Company Name</label>
+                    <input
+                      type="text"
+                      value={siteSettings.company_legal_name}
+                      onChange={(e) => setSiteSettings({ ...siteSettings, company_legal_name: e.target.value })}
+                      className="input-field"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="input-label">Studio Address / Location</label>
+                  <input
+                    type="text"
+                    value={siteSettings.company_location}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, company_location: e.target.value })}
+                    className="input-field"
+                  />
+                </div>
               </div>
 
-              <button type="submit" disabled={saving} className="btn-soft flex items-center justify-center gap-2">
+              <button type="submit" disabled={saving} className="btn-soft flex items-center justify-center gap-2 cursor-pointer">
                 <Save className="w-4 h-4" />
-                <span>{saving ? 'Saving…' : 'Save Ticker &amp; Quote Settings'}</span>
+                <span>{saving ? 'Saving…' : 'Save Store Identity &amp; Ticker'}</span>
+              </button>
+            </form>
+          )}
+
+          {/* TAB 4: GOOGLE OAUTH INTEGRATIONS */}
+          {activeTab === 'INTEGRATIONS' && (
+            <form onSubmit={handleSaveSiteSettings} className="bg-warm-white border border-warm-gray/50 rounded-2xl p-8 shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-warm-gray/40 pb-4">
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="w-5 h-5 text-brass" />
+                  <div>
+                    <h3 className="text-base font-bold text-charcoal">Google Sign-In OAuth 2.0</h3>
+                    <p className="text-[11px] text-mid-gray">Allow customers to sign in and register with one click via Google</p>
+                  </div>
+                </div>
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
+                    siteSettings.google_client_id && siteSettings.google_client_id.endsWith('.apps.googleusercontent.com')
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-amber-50 text-amber-700 border-amber-200'
+                  }`}
+                >
+                  {siteSettings.google_client_id && siteSettings.google_client_id.endsWith('.apps.googleusercontent.com')
+                    ? 'Active'
+                    : 'Needs Client ID'}
+                </span>
+              </div>
+
+              <div className="space-y-4 text-xs">
+                <div>
+                  <label className="input-label">Google OAuth Web Client ID</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 1234567890-abcdefg.apps.googleusercontent.com"
+                    value={siteSettings.google_client_id || ''}
+                    onChange={(e) => setSiteSettings({ ...siteSettings, google_client_id: e.target.value })}
+                    className="input-field font-mono"
+                  />
+                  <p className="text-[11px] text-mid-gray mt-2 leading-relaxed">
+                    Create an OAuth 2.0 Web Client ID in{' '}
+                    <a
+                      href="https://console.cloud.google.com/apis/credentials"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brass font-semibold underline"
+                    >
+                      Google Cloud Console
+                    </a>{' '}
+                    and add these Authorized JavaScript Origins:
+                  </p>
+                  <div className="mt-2 bg-porcelain/60 border border-warm-gray/40 rounded-xl p-3 font-mono text-[11px] text-charcoal space-y-1">
+                    <div>https://kuduchee.in</div>
+                    <div>https://www.kuduchee.in</div>
+                    <div>http://localhost:5173</div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" disabled={saving} className="btn-soft flex items-center justify-center gap-2 cursor-pointer">
+                <Save className="w-4 h-4" />
+                <span>{saving ? 'Saving…' : 'Save Google OAuth Client ID'}</span>
               </button>
             </form>
           )}

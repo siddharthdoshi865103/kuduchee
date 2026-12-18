@@ -10,7 +10,22 @@ import {
   Search,
   X,
   AlertCircle,
+  Copy,
 } from 'lucide-react';
+import { AnimatedModal, StaggerGrid, StaggerItem } from '../../../components/ui/Motion';
+
+const ORDER_STATUS_BADGE: Record<string, string> = {
+  PENDING_VERIFICATION: 'bg-amber-50 text-amber-800 border-amber-200',
+  APPROVED: 'bg-blue-50 text-blue-800 border-blue-200',
+  PROCESSING: 'bg-purple-50 text-purple-800 border-purple-200',
+  SHIPPED: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+  OUT_FOR_DELIVERY: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+  DELIVERED: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  CANCEL_REQUESTED: 'bg-amber-100 text-amber-900 border-amber-300',
+  CANCELLED: 'bg-zinc-100 text-zinc-700 border-zinc-300',
+  REFUND_PROCESSED: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+  REJECTED: 'bg-rose-50 text-rose-700 border-rose-200',
+};
 
 export const AdminOrders: React.FC = () => {
   const [orders, setOrders] = useState<OrderData[]>([]);
@@ -36,6 +51,7 @@ export const AdminOrders: React.FC = () => {
 
   // Proof Image Preview Modal State
   const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
+  const [approvingId, setApprovingId] = useState<number | null>(null);
 
   const loadOrders = async () => {
     try {
@@ -50,9 +66,10 @@ export const AdminOrders: React.FC = () => {
         const q = search.toLowerCase();
         filtered = filtered.filter(
           (o) =>
-            o.order_number.toLowerCase().includes(q) ||
-            o.customer_username.toLowerCase().includes(q) ||
-            o.utr_number.toLowerCase().includes(q)
+            (o.order_number || '').toLowerCase().includes(q) ||
+            (o.customer_username || '').toLowerCase().includes(q) ||
+            (o.customer_email || '').toLowerCase().includes(q) ||
+            (o.utr_number || '').toLowerCase().includes(q)
         );
       }
 
@@ -70,11 +87,14 @@ export const AdminOrders: React.FC = () => {
 
   const handleApprove = async (orderId: number) => {
     try {
+      setApprovingId(orderId);
       await orderService.approveOrder(orderId);
       toast.success('Order & Payment Approved!');
       loadOrders();
     } catch {
       toast.error('Failed to approve order');
+    } finally {
+      setApprovingId(null);
     }
   };
 
@@ -171,6 +191,9 @@ export const AdminOrders: React.FC = () => {
             <option value="SHIPPED">Shipped</option>
             <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
             <option value="DELIVERED">Delivered</option>
+            <option value="CANCEL_REQUESTED">Cancel Requested</option>
+            <option value="REFUND_PROCESSED">Refund Processed</option>
+            <option value="CANCELLED">Cancelled</option>
             <option value="REJECTED">Rejected</option>
           </select>
         </div>
@@ -191,9 +214,9 @@ export const AdminOrders: React.FC = () => {
           <p className="text-[13px] text-mid-gray font-light">Customer orders will appear here for payment verification.</p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <StaggerGrid immediate className="space-y-4">
           {orders.map((ord) => (
-            <div key={ord.id} className="bg-warm-white border border-warm-gray/50 rounded-2xl p-6 shadow-sm space-y-4">
+            <StaggerItem key={ord.id} className="bg-warm-white border border-warm-gray/50 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-warm-gray/30 pb-4">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray block">Order Number</span>
@@ -202,17 +225,17 @@ export const AdminOrders: React.FC = () => {
 
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray block">Customer</span>
-                  <span className="font-semibold text-charcoal text-xs">{ord.customer_username} ({ord.customer_email})</span>
+                  <span className="font-semibold text-charcoal text-xs">{ord.customer_username || 'Guest'} ({ord.customer_email || 'No email'})</span>
                 </div>
 
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray block">Total Amount</span>
-                  <span className="font-bold text-charcoal text-base">₹{ord.total_amount}</span>
+                  <span className="font-bold text-charcoal text-base">₹{Number(ord.total_amount).toLocaleString('en-IN')}</span>
                 </div>
 
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brass/15 text-brass border border-brass/30">
-                    {ord.status.replace('_', ' ')}
+                  <span className={`inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${ORDER_STATUS_BADGE[ord.status] || 'bg-brass/15 text-brass border-brass/30'}`}>
+                    {ord.status.replace(/_/g, ' ')}
                   </span>
                 </div>
               </div>
@@ -223,7 +246,20 @@ export const AdminOrders: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray block mb-1">Payment Method &amp; UTR</span>
                   <span className="font-semibold text-charcoal block">{ord.payment_method}</span>
                   {ord.utr_number ? (
-                    <span className="font-mono text-brass font-bold text-sm block mt-0.5">UTR: {ord.utr_number}</span>
+                    <div className="flex items-center gap-2 mt-0.5">
+                      <span className="font-mono text-brass font-bold text-sm">UTR: {ord.utr_number}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(ord.utr_number);
+                          toast.success('UTR copied to clipboard');
+                        }}
+                        className="p-1 text-mid-gray hover:text-brass cursor-pointer"
+                        title="Copy UTR"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   ) : (
                     <span className="text-mid-gray italic">No UTR submitted</span>
                   )}
@@ -288,41 +324,47 @@ export const AdminOrders: React.FC = () => {
                     <>
                       <button
                         onClick={() => handleApprove(ord.id)}
-                        className="bg-success text-white px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-success/90 transition-all flex items-center gap-1"
+                        disabled={approvingId === ord.id}
+                        className="bg-emerald-700 text-white px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-emerald-800 transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Approve Payment
+                        <CheckCircle2 className="w-3.5 h-3.5" /> {approvingId === ord.id ? 'Approving…' : 'Approve Payment'}
                       </button>
                       <button
                         onClick={() => openRejectModal(ord)}
-                        className="bg-error text-white px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-error/90 transition-all flex items-center gap-1"
+                        className="bg-error text-white px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-error/90 transition-all flex items-center gap-1 cursor-pointer"
                       >
                         <XCircle className="w-3.5 h-3.5" /> Reject Payment
                       </button>
                     </>
                   )}
 
-                  {ord.status !== 'REJECTED' && ord.status !== 'CANCELLED' && (
+                  {ord.status !== 'REJECTED' && ord.status !== 'CANCELLED' && ord.status !== 'REFUND_PROCESSED' && (
                     <button
                       onClick={() => openDeliveryModal(ord)}
-                      className="bg-charcoal text-warm-white px-4 py-2 rounded-xl text-[11px] font-semibold uppercase tracking-wider hover:bg-brass hover:text-charcoal transition-all flex items-center gap-1.5"
+                      className="bg-charcoal text-warm-white px-4 py-2 rounded-xl text-[11px] font-semibold uppercase tracking-wider hover:bg-brass hover:text-charcoal transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <Truck className="w-3.5 h-3.5" /> Update Delivery / Tracking
                     </button>
                   )}
                 </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       )}
 
       {/* ─── REJECTION MODAL WITH REASON ─── */}
-      {isRejectModalOpen && selectedOrder && (
-        <div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-warm-white border border-warm-gray/60 rounded-2xl w-full max-w-md shadow-2xl p-8 space-y-6">
+      <AnimatedModal
+        isOpen={Boolean(isRejectModalOpen && selectedOrder)}
+        onClose={() => setIsRejectModalOpen(false)}
+        maxWidthClass="max-w-md"
+        contentClassName="bg-warm-white border border-warm-gray/60 rounded-2xl shadow-2xl p-8 space-y-6"
+      >
+        {selectedOrder && (
+          <>
             <div className="flex items-center justify-between border-b border-warm-gray/40 pb-4">
               <h3 className="font-brand text-xl text-charcoal">Reject Order #{selectedOrder.order_number}</h3>
-              <button onClick={() => setIsRejectModalOpen(false)} className="text-mid-gray hover:text-charcoal p-1">
+              <button onClick={() => setIsRejectModalOpen(false)} className="text-mid-gray hover:text-charcoal p-1 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -345,30 +387,35 @@ export const AdminOrders: React.FC = () => {
                 <button
                   type="submit"
                   disabled={rejecting}
-                  className="flex-1 bg-error text-white rounded-xl py-3 text-xs font-semibold hover:bg-error/90 transition-all shadow-sm disabled:opacity-50"
+                  className="flex-1 bg-error text-white rounded-xl py-3 text-xs font-semibold hover:bg-error/90 transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {rejecting ? 'Rejecting…' : 'Confirm Rejection'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsRejectModalOpen(false)}
-                  className="px-5 border border-warm-gray/50 rounded-xl text-xs font-medium text-mid-gray hover:border-charcoal transition-colors"
+                  className="px-5 border border-warm-gray/50 rounded-xl text-xs font-medium text-mid-gray hover:border-charcoal transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AnimatedModal>
 
       {/* ─── DELIVERY STATUS & TRACKING MODAL ─── */}
-      {isDeliveryModalOpen && selectedOrder && (
-        <div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-warm-white border border-warm-gray/60 rounded-2xl w-full max-w-lg shadow-2xl p-8 space-y-6">
+      <AnimatedModal
+        isOpen={Boolean(isDeliveryModalOpen && selectedOrder)}
+        onClose={() => setIsDeliveryModalOpen(false)}
+        maxWidthClass="max-w-lg"
+        contentClassName="bg-warm-white border border-warm-gray/60 rounded-2xl shadow-2xl p-8 space-y-6"
+      >
+        {selectedOrder && (
+          <>
             <div className="flex items-center justify-between border-b border-warm-gray/40 pb-4">
               <h3 className="font-brand text-xl text-charcoal">Delivery &amp; Tracking #{selectedOrder.order_number}</h3>
-              <button onClick={() => setIsDeliveryModalOpen(false)} className="text-mid-gray hover:text-charcoal p-1">
+              <button onClick={() => setIsDeliveryModalOpen(false)} className="text-mid-gray hover:text-charcoal p-1 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -427,30 +474,35 @@ export const AdminOrders: React.FC = () => {
                 <button
                   type="submit"
                   disabled={updatingDelivery}
-                  className="flex-1 bg-brass text-charcoal rounded-xl py-3 text-xs font-semibold hover:bg-brass-hover transition-all shadow-sm disabled:opacity-50"
+                  className="flex-1 bg-brass text-charcoal rounded-xl py-3 text-xs font-semibold hover:bg-brass-hover transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {updatingDelivery ? 'Saving…' : 'Update Delivery Details'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsDeliveryModalOpen(false)}
-                  className="px-5 border border-warm-gray/50 rounded-xl text-xs font-medium text-mid-gray hover:border-charcoal transition-colors"
+                  className="px-5 border border-warm-gray/50 rounded-xl text-xs font-medium text-mid-gray hover:border-charcoal transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AnimatedModal>
 
       {/* ─── PAYMENT PROOF PREVIEW MODAL ─── */}
-      {previewImageUrl && (
-        <div className="fixed inset-0 z-50 bg-charcoal/80 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-warm-white border border-warm-gray/60 rounded-2xl max-w-xl w-full p-6 space-y-4 text-center">
+      <AnimatedModal
+        isOpen={Boolean(previewImageUrl)}
+        onClose={() => setPreviewImageUrl(null)}
+        maxWidthClass="max-w-xl"
+        contentClassName="bg-warm-white border border-warm-gray/60 rounded-2xl p-6 space-y-4 text-center shadow-2xl"
+      >
+        {previewImageUrl && (
+          <>
             <div className="flex justify-between items-center border-b border-warm-gray/40 pb-3">
               <h4 className="font-brand text-lg text-charcoal">Payment Screenshot Proof</h4>
-              <button onClick={() => setPreviewImageUrl(null)} className="text-mid-gray hover:text-charcoal p-1">
+              <button onClick={() => setPreviewImageUrl(null)} className="text-mid-gray hover:text-charcoal p-1 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -462,9 +514,9 @@ export const AdminOrders: React.FC = () => {
                 <ExternalLink className="w-4 h-4" /> Open Full Image
               </a>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AnimatedModal>
     </div>
   );
 };
