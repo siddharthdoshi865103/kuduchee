@@ -165,6 +165,31 @@ export const AdminOrders: React.FC = () => {
         </div>
       </div>
 
+      {/* Quick Status Filter Pills */}
+      <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-1">
+        {[
+          { key: '', label: 'All Orders' },
+          { key: 'PENDING_VERIFICATION', label: 'Pending UTR' },
+          { key: 'APPROVED', label: 'Approved' },
+          { key: 'PROCESSING', label: 'Processing' },
+          { key: 'SHIPPED', label: 'Shipped' },
+          { key: 'DELIVERED', label: 'Delivered' },
+        ].map((pill) => (
+          <button
+            key={pill.key || 'all'}
+            type="button"
+            onClick={() => setStatusFilter(pill.key)}
+            className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
+              statusFilter === pill.key
+                ? 'bg-brass text-charcoal border-brass shadow-xs'
+                : 'bg-white text-mid-gray border-warm-gray/50 hover:border-brass hover:text-charcoal'
+            }`}
+          >
+            {pill.label}
+          </button>
+        ))}
+      </div>
+
       {/* Toolbar / Filters */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-warm-white p-4 rounded-2xl border border-warm-gray/50 shadow-sm">
         <div className="flex flex-wrap items-center gap-3 flex-1">

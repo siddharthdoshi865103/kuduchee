@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { catalogService, type ProductData } from '../../../services/catalogService';
+import { catalogService, type ProductData, type CategoryData } from '../../../services/catalogService';
 import { siteService, type HeroBannerData, type SiteSettingsData } from '../../../services/siteService';
 import { useCart } from '../../../context/CartContext';
 import { useWishlist } from '../../../context/WishlistContext';
@@ -31,6 +31,7 @@ export const Home: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const [featuredProducts, setFeaturedProducts] = useState<ProductData[]>([]);
+  const [categories, setCategories] = useState<CategoryData[]>([]);
   const [loading, setLoading] = useState(true);
   const [addingId, setAddingId] = useState<number | null>(null);
 
@@ -132,10 +133,11 @@ export const Home: React.FC = () => {
     const loadData = async () => {
       try {
         setLoading(true);
-        const [banners, settings, prods] = await Promise.all([
+        const [banners, settings, prods, cats] = await Promise.all([
           siteService.getHeroBanners(),
           siteService.getSiteSettings(),
           catalogService.getProducts({ is_featured: true }),
+          catalogService.getCategories({ is_featured: true }),
         ]);
 
         if (banners && banners.length >= 1) {
@@ -146,6 +148,7 @@ export const Home: React.FC = () => {
 
         setSiteSettings(settings);
         setFeaturedProducts(prods.slice(0, 8));
+        setCategories((cats || []).filter((c: CategoryData) => (c.product_count ?? 0) > 0).slice(0, 6));
 
         // Set initial match result
         if (prods.length > 0) {
@@ -669,6 +672,49 @@ export const Home: React.FC = () => {
         </div>
       </Reveal>
 
+      {/* ─── SHOP BY CATEGORY HORIZONTAL SHOWCASE ─── */}
+      {categories.length > 0 && (
+        <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-6">
+          <div className="flex items-end justify-between border-b border-warm-gray/30 pb-3">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-brass block">Artisanal Series</span>
+              <h2 className="font-brand text-2xl md:text-4xl text-charcoal font-medium">Browse by Category</h2>
+            </div>
+            <Link to="/shop" className="text-xs font-bold uppercase tracking-wider text-brass hover:underline flex items-center gap-1.5">
+              <span>All Categories</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <StaggerGrid className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {categories.map((cat) => (
+              <StaggerItem key={cat.id}>
+                <Link
+                  to={`/shop?category=${cat.slug}`}
+                  className="group block bg-white border border-warm-gray/40 hover:border-brass/60 rounded-2xl p-3 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-center space-y-2.5"
+                >
+                  <div className="aspect-square rounded-xl overflow-hidden bg-porcelain border border-warm-gray/20">
+                    <img
+                      src={cat.image_url || 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=500&q=80'}
+                      alt={cat.name}
+                      className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-brand text-sm text-charcoal group-hover:text-brass transition-colors line-clamp-1 font-medium">
+                      {cat.name}
+                    </h3>
+                    <span className="text-[10px] text-mid-gray/75 font-medium block">
+                      {cat.product_count} {cat.product_count === 1 ? 'Piece' : 'Pieces'}
+                    </span>
+                  </div>
+                </Link>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </Reveal>
+      )}
+
       {/* ─── KUDUCHEE STUDIO MANIFESTO (CINEMATIC PARALLAX SECTION) ─── */}
       <section className="bg-[#FAF8F4] border-y border-warm-gray/25 py-20 lg:py-28">
         <div className="max-w-screen-xl mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-12 items-center">
@@ -937,10 +983,15 @@ export const Home: React.FC = () => {
                         </span>
                       </div>
 
-                      <div className="flex items-baseline gap-1.5 pt-0.5">
+                      <div className="flex items-baseline gap-1.5 pt-0.5 flex-wrap">
                         <span className="text-sm md:text-base font-extrabold text-charcoal">₹{prod.offer_price}</span>
-                        {prod.mrp !== prod.offer_price && (
-                          <span className="text-[10px] md:text-xs text-mid-gray/60 line-through">₹{prod.mrp}</span>
+                        {Number(prod.mrp) > Number(prod.offer_price) && (
+                          <>
+                            <span className="text-[10px] md:text-xs text-mid-gray/60 line-through">₹{prod.mrp}</span>
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-500/10 px-1.5 py-0.5 rounded ml-auto">
+                              {Math.round(((Number(prod.mrp) - Number(prod.offer_price)) / Number(prod.mrp)) * 100)}% Off
+                            </span>
+                          </>
                         )}
                       </div>
                     </div>

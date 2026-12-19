@@ -350,6 +350,28 @@ export const AdminProducts: React.FC = () => {
         </button>
       </div>
 
+      {/* Quick Inventory Filter Pills */}
+      <div className="flex flex-wrap items-center gap-2">
+        {[
+          { key: 'all', label: 'All Inventory' },
+          { key: 'low', label: 'Low Stock (<= 5)' },
+          { key: 'out', label: 'Out of Stock' },
+        ].map((pill) => (
+          <button
+            key={pill.key}
+            type="button"
+            onClick={() => setStockFilter(pill.key as any)}
+            className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+              stockFilter === pill.key
+                ? 'bg-charcoal text-warm-white border-charcoal shadow-xs'
+                : 'bg-white text-mid-gray border-warm-gray/50 hover:border-brass hover:text-charcoal'
+            }`}
+          >
+            {pill.label}
+          </button>
+        ))}
+      </div>
+
       {/* Toolbar / Filters */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-warm-white p-4 rounded-2xl border border-warm-gray/50 shadow-sm">
         <div className="flex flex-wrap items-center gap-3 flex-1">
@@ -438,9 +460,9 @@ export const AdminProducts: React.FC = () => {
                 return (
                   <tr key={p.id} className="hover:bg-porcelain/40 transition-colors">
                     <td className="py-3 px-4">
-                      <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-warm-gray/40 bg-porcelain">
+                      <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-warm-gray/40 bg-porcelain group">
                         {p.primary_image_url ? (
-                          <img src={p.primary_image_url} alt={p.name} className="w-full h-full object-cover" />
+                          <img src={p.primary_image_url} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-mid-gray"><ImageIcon className="w-5 h-5" /></div>
                         )}
@@ -468,7 +490,12 @@ export const AdminProducts: React.FC = () => {
                     <td className="py-3 px-4">
                       <div className="font-semibold text-charcoal">₹{Number(p.offer_price).toLocaleString('en-IN')}</div>
                       {Number(p.mrp) > Number(p.offer_price) && (
-                        <div className="text-[10px] text-mid-gray line-through">₹{Number(p.mrp).toLocaleString('en-IN')}</div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] text-mid-gray line-through">₹{Number(p.mrp).toLocaleString('en-IN')}</span>
+                          <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1 rounded">
+                            -{Math.round(((Number(p.mrp) - Number(p.offer_price)) / Number(p.mrp)) * 100)}%
+                          </span>
+                        </div>
                       )}
                     </td>
                     <td className="py-3 px-4">

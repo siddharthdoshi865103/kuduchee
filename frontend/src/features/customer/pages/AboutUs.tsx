@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, ArrowRight, Compass, Feather } from 'lucide-react';
 import { SEO } from '../../../components/SEO';
+import { Reveal, StaggerGrid, StaggerItem } from '../../../components/ui/Motion';
 
 export const AboutUs: React.FC = () => {
   return (
@@ -137,49 +138,49 @@ export const AboutUs: React.FC = () => {
           <h2 className="font-brand text-3xl md:text-5xl text-charcoal">The Kuduchee DNA</h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs">
+        <StaggerGrid className="grid md:grid-cols-3 gap-6">
+          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
             <h3 className="font-brand text-xl text-brass">Thoughtful</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Every product begins with human behavior before aesthetics. Design influences emotion and completes the ritual of eating.
             </p>
-          </div>
+          </StaggerItem>
 
-          <div className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs">
+          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
             <h3 className="font-brand text-xl text-brass">Rooted</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Every collection draws inspiration from India's diverse culture, regional crafts, serving rituals, and natural landscapes.
             </p>
-          </div>
+          </StaggerItem>
 
-          <div className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs">
+          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
             <h3 className="font-brand text-xl text-brass">Contemporary</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Tradition is always reinterpreted for modern lifestyles, clean organic silhouettes, and modern homes.
             </p>
-          </div>
+          </StaggerItem>
 
-          <div className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs">
+          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
             <h3 className="font-brand text-xl text-brass">Honest</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Natural materials, 1280°C kiln-fired porcelain, lead-free non-toxic glazes, and honest craftsmanship define every piece.
             </p>
-          </div>
+          </StaggerItem>
 
-          <div className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs">
+          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
             <h3 className="font-brand text-xl text-brass">Curious</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Every new collection explores new stories, forms, and sensory experiences around the home and table.
             </p>
-          </div>
+          </StaggerItem>
 
-          <div className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs">
+          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
             <h3 className="font-brand text-xl text-brass">Warm</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Every design is created to bring people closer together, making every gathering feel warmer and every home more alive.
             </p>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGrid>
       </section>
 
       {/* ─── COLLECTION STORIES & STRATEGY ─── */}
@@ -218,7 +219,7 @@ export const AboutUs: React.FC = () => {
       </section>
 
       {/* ─── BRAND MANIFESTO & CTA ─── */}
-      <section className="max-w-screen-xl mx-auto px-6 md:px-12 text-center space-y-8 py-10">
+      <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 text-center space-y-8 py-10">
         <div className="max-w-3xl mx-auto space-y-4">
           <span className="text-label block">Brand Manifesto &amp; Promise</span>
           <h2 className="font-brand text-3xl md:text-5xl text-charcoal">
@@ -235,7 +236,7 @@ export const AboutUs: React.FC = () => {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-      </section>
+      </Reveal>
 
     </div>
   );

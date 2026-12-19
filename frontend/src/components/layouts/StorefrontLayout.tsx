@@ -30,7 +30,17 @@ export const StorefrontLayout: React.FC = () => {
   const location = useLocation();
 
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [headerSearchQuery, setHeaderSearchQuery] = useState('');
   const [siteSettings, setSiteSettings] = useState<SiteSettingsData | null>(null);
+
+  const handleHeaderSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = headerSearchQuery.trim();
+    setSearchOpen(false);
+    setHeaderSearchQuery('');
+    navigate(q ? `/shop?search=${encodeURIComponent(q)}` : '/shop');
+  };
 
   useEffect(() => {
     siteService.getSiteSettings().then(setSiteSettings).catch(() => {});
@@ -77,6 +87,17 @@ export const StorefrontLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-warm-white flex flex-col font-space text-charcoal selection:bg-brass selection:text-charcoal relative">
+
+      {/* ─── TOP ANNOUNCEMENT TICKER BAR (Synced from Admin Settings) ─── */}
+      <div className="bg-[#1A1814] text-warm-white/90 border-b border-brass/25 py-2 px-4 text-center relative z-50">
+        <p className="text-[10px] md:text-[11px] font-medium tracking-[0.16em] uppercase flex items-center justify-center gap-2 truncate">
+          <Sparkles className="w-3 h-3 text-brass shrink-0" />
+          <span className="truncate">
+            {siteSettings?.ticker_text ||
+              '100% Damage Replacement Guarantee · Handcrafted in Small Batches · 1280°C High-Fired Porcelain · Lead-Free & Food Safe'}
+          </span>
+        </p>
+      </div>
 
       {/* ─── 3 FLOATING ISLANDS NAVBAR ─── */}
       <header className="sticky top-0 z-40 w-full px-3 md:px-8 py-3 md:py-4 pointer-events-none transition-all duration-300 font-space bg-warm-white/80 backdrop-blur-md border-b border-warm-gray/30">
@@ -140,10 +161,19 @@ export const StorefrontLayout: React.FC = () => {
             {/* 3. Right Island: Actions (Search, Wishlist, Cart, Sign In / Profile) */}
             <div className="pointer-events-auto shrink-0 bg-warm-white/95 backdrop-blur-xl border border-warm-gray/60 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-full px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-1.5 md:gap-2.5 transition-all duration-300 hover:shadow-[0_12px_40px_rgb(0,0,0,0.18)] hover:border-brass/60 hover:-translate-y-0.5">
 
-            {/* Search */}
-            <Link to="/shop" className="p-2 text-charcoal/80 hover:text-brass hover:bg-charcoal/5 rounded-full transition-all" title="Search catalog">
+            {/* Search Toggle */}
+            <button
+              type="button"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              className={`p-2 rounded-full transition-all cursor-pointer ${
+                searchOpen
+                  ? 'bg-brass text-charcoal'
+                  : 'text-charcoal/80 hover:text-brass hover:bg-charcoal/5'
+              }`}
+              title="Search catalog"
+            >
               <Search className="w-4 h-4 md:w-5 md:h-5" />
-            </Link>
+            </button>
 
             {/* Wishlist Counter (Desktop only) */}
             <Link to="/wishlist" className="hidden md:flex relative p-2 text-charcoal/80 hover:text-brass hover:bg-charcoal/5 rounded-full transition-all" title="Saved Wishlist">
@@ -236,6 +266,36 @@ export const StorefrontLayout: React.FC = () => {
           </div>
 
         </div>
+
+        {/* Animated Quick-Search Bar */}
+        <AnimatePresence>
+          {searchOpen && (
+            <motion.form
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: LUXURY_EASE }}
+              onSubmit={handleHeaderSearch}
+              className="pointer-events-auto max-w-2xl mx-auto mt-3 bg-warm-white/95 backdrop-blur-xl border border-brass/40 rounded-full px-4 py-2 shadow-xl flex items-center gap-3"
+            >
+              <Search className="w-4 h-4 text-brass shrink-0" />
+              <input
+                type="text"
+                autoFocus
+                value={headerSearchQuery}
+                onChange={(e) => setHeaderSearchQuery(e.target.value)}
+                placeholder="Search dinner sets, porcelain bowls, mugs, vases…"
+                className="flex-1 bg-transparent text-xs md:text-sm text-charcoal placeholder:text-mid-gray/60 focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="px-4 py-1.5 bg-charcoal hover:bg-brass text-warm-white hover:text-charcoal text-[10px] font-bold uppercase tracking-widest rounded-full transition-colors cursor-pointer"
+              >
+                Search
+              </button>
+            </motion.form>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* ─── MAIN PAGE OUTLET ─── */}
@@ -332,7 +392,11 @@ export const StorefrontLayout: React.FC = () => {
               >
                 {/* Active top indicator bar */}
                 {active && (
-                  <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] bg-brass rounded-b-full" />
+                  <motion.span
+                    layoutId="mobile-store-active-tab"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[3px] bg-brass rounded-b-full"
+                  />
                 )}
 
                 {/* Icon with badge */}

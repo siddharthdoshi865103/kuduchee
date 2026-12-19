@@ -23,16 +23,31 @@ export const AdminLayout: React.FC = () => {
     );
   }
 
-  const navItems = [
-    { label: 'Dashboard',               path: '/admin/dashboard',     faIcon: 'fa-solid fa-chart-line' },
-    { label: 'Products',                path: '/admin/products',      faIcon: 'fa-solid fa-box' },
-    { label: 'Categories',              path: '/admin/categories',    faIcon: 'fa-solid fa-folder-tree' },
-    { label: 'Orders Workflow',         path: '/admin/orders',        faIcon: 'fa-solid fa-receipt' },
-    { label: 'Cancellations & Refunds', path: '/admin/cancellations', faIcon: 'fa-solid fa-rotate-left' },
-    { label: 'Reviews',                 path: '/admin/reviews',       faIcon: 'fa-solid fa-star' },
-    { label: 'Customer Inquiries',      path: '/admin/inquiries',     faIcon: 'fa-solid fa-envelope-open-text' },
-    { label: 'User Accounts',           path: '/admin/users',         faIcon: 'fa-solid fa-users' },
-    { label: 'Hero & Store Settings',   path: '/admin/settings',      faIcon: 'fa-solid fa-sliders' },
+  const navGroups = [
+    {
+      title: 'Overview & Catalog',
+      items: [
+        { label: 'Dashboard',  path: '/admin/dashboard',  faIcon: 'fa-solid fa-chart-line' },
+        { label: 'Products',   path: '/admin/products',   faIcon: 'fa-solid fa-box' },
+        { label: 'Categories', path: '/admin/categories', faIcon: 'fa-solid fa-folder-tree' },
+      ],
+    },
+    {
+      title: 'Orders & Support',
+      items: [
+        { label: 'Orders Workflow',         path: '/admin/orders',        faIcon: 'fa-solid fa-receipt' },
+        { label: 'Cancellations & Refunds', path: '/admin/cancellations', faIcon: 'fa-solid fa-rotate-left' },
+        { label: 'Reviews',                 path: '/admin/reviews',       faIcon: 'fa-solid fa-star' },
+        { label: 'Customer Inquiries',      path: '/admin/inquiries',     faIcon: 'fa-solid fa-envelope-open-text' },
+      ],
+    },
+    {
+      title: 'Brand & Access',
+      items: [
+        { label: 'User Accounts',         path: '/admin/users',    faIcon: 'fa-solid fa-users' },
+        { label: 'Hero & Store Settings', path: '/admin/settings', faIcon: 'fa-solid fa-sliders' },
+      ],
+    },
   ];
 
   const mobileTabItems = [
@@ -55,36 +70,43 @@ export const AdminLayout: React.FC = () => {
       </div>
 
       {/* Nav Links */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto scrollbar-hide">
-        {navItems.map((item) => {
-          const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
-          return (
-            <Link
-              key={item.path}
-              to={item.path}
-              onClick={() => setSidebarOpen(false)}
-              className={`group flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-colors relative overflow-hidden ${
-                isActive
-                  ? 'text-charcoal font-bold'
-                  : 'text-charcoal/60 hover:text-charcoal hover:bg-charcoal/5'
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="admin-nav-active-pill"
-                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  className="absolute inset-0 bg-brass rounded-xl shadow-sm z-0"
-                />
-              )}
-              {isActive && (
-                <span className="relative z-10 w-[3px] h-5 bg-charcoal/35 rounded-r-full -ml-4 mr-1" />
-              )}
-              <i className={`${item.faIcon} relative z-10 w-4 shrink-0 text-center text-[12px] ${isActive ? 'text-charcoal' : 'text-charcoal/40 group-hover:text-charcoal'}`} />
-              <span className="relative z-10">{item.label}</span>
-              {isActive && <span className="relative z-10 ml-auto w-1.5 h-1.5 rounded-full bg-charcoal/25" />}
-            </Link>
-          );
-        })}
+      <nav className="flex-1 px-3 py-4 space-y-4 overflow-y-auto scrollbar-hide">
+        {navGroups.map((group) => (
+          <div key={group.title} className="space-y-1">
+            <span className="px-4 text-[9px] font-bold uppercase tracking-[0.22em] text-mid-gray/60 block pb-0.5">
+              {group.title}
+            </span>
+            {group.items.map((item) => {
+              const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setSidebarOpen(false)}
+                  className={`group flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-colors relative overflow-hidden ${
+                    isActive
+                      ? 'text-charcoal font-bold'
+                      : 'text-charcoal/65 hover:text-charcoal hover:bg-charcoal/5'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="admin-nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 bg-brass rounded-xl shadow-sm z-0"
+                    />
+                  )}
+                  {isActive && (
+                    <span className="relative z-10 w-[3px] h-5 bg-charcoal/35 rounded-r-full -ml-4 mr-1" />
+                  )}
+                  <i className={`${item.faIcon} relative z-10 w-4 shrink-0 text-center text-[12px] ${isActive ? 'text-charcoal' : 'text-charcoal/40 group-hover:text-charcoal'}`} />
+                  <span className="relative z-10">{item.label}</span>
+                  {isActive && <span className="relative z-10 ml-auto w-1.5 h-1.5 rounded-full bg-charcoal/25" />}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
 
         {/* Divider */}
         <div className="pt-3 border-t border-warm-gray/30 mt-3 space-y-0.5">

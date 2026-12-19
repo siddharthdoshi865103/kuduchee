@@ -5,7 +5,6 @@ import {
   TrendingUp,
   ClipboardList,
   Clock,
-  XCircle,
   ArrowUpRight,
   Package,
   ShoppingBag,
@@ -32,6 +31,7 @@ export const AdminDashboard: React.FC = () => {
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [recentOrders, setRecentOrders] = useState<OrderData[]>([]);
   const [allOrders, setAllOrders] = useState<OrderData[]>([]);
+  const [totalProductsCount, setTotalProductsCount] = useState(0);
   const [lowStockProducts, setLowStockProducts] = useState<ProductData[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -45,12 +45,13 @@ export const AdminDashboard: React.FC = () => {
         const [anData, ordData, prodData] = await Promise.all([
           orderService.getAnalytics(),
           orderService.getOrders(),
-          catalogService.getProducts(),
+          catalogService.getProducts({ page_size: 500 }),
         ]);
         setAnalytics(anData);
         setAllOrders(ordData);
         setRecentOrders(ordData.slice(0, 5));
-        
+        setTotalProductsCount((prodData || []).length);
+
         // Low stock products: active and stock <= 5
         setLowStockProducts((prodData || []).filter((p: ProductData) => p.is_active && Number(p.stock_quantity) <= 5));
       } catch {
@@ -70,7 +71,9 @@ export const AdminDashboard: React.FC = () => {
       icon: TrendingUp,
       badge: 'Approved',
       badgeColor: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
+      accentBar: 'bg-emerald-500',
       subtitle: 'Verified customer sales',
+      to: '/admin/orders',
     },
     {
       name: 'Total Orders',
@@ -78,7 +81,9 @@ export const AdminDashboard: React.FC = () => {
       icon: ClipboardList,
       badge: 'Lifetime',
       badgeColor: 'bg-indigo-500/10 text-indigo-700 border-indigo-500/20',
+      accentBar: 'bg-indigo-500',
       subtitle: 'Customer checkouts',
+      to: '/admin/orders',
     },
     {
       name: 'Pending Verification',
@@ -88,15 +93,21 @@ export const AdminDashboard: React.FC = () => {
       badgeColor: analytics?.pending_verification
         ? 'bg-amber-500/15 text-amber-800 border-amber-500/30'
         : 'bg-zinc-100 text-zinc-600 border-zinc-200',
+      accentBar: 'bg-amber-500',
       subtitle: 'Awaiting UTR check',
+      to: '/admin/orders',
     },
     {
-      name: 'Rejected Orders',
-      value: analytics?.rejected || 0,
-      icon: XCircle,
-      badge: 'Failed UTR',
-      badgeColor: 'bg-rose-500/10 text-rose-700 border-rose-500/20',
-      subtitle: 'Payment unverified',
+      name: 'Active Catalog Items',
+      value: totalProductsCount || 0,
+      icon: Package,
+      badge: lowStockProducts.length > 0 ? `${lowStockProducts.length} Low` : 'Stock OK',
+      badgeColor: lowStockProducts.length > 0
+        ? 'bg-rose-500/10 text-rose-700 border-rose-500/20'
+        : 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
+      accentBar: 'bg-brass',
+      subtitle: `${analytics?.rejected || 0} rejected orders`,
+      to: '/admin/products',
     },
   ];
 
@@ -156,29 +167,38 @@ export const AdminDashboard: React.FC = () => {
 
   return (
     <div className="space-y-6 md:space-y-8 animate-fadeIn font-sans pb-12 text-charcoal">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-warm-gray/30 pb-5">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-brass block mb-1">
-            Studio Overview &amp; Control
-          </span>
-          <h1 className="font-brand text-2xl md:text-3xl text-charcoal font-medium">Executive Dashboard</h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link
-            to="/admin/products"
-            className="px-4 py-2 bg-charcoal text-warm-white rounded-xl text-xs font-semibold hover:bg-brass hover:text-charcoal transition-all flex items-center gap-2 shadow-sm"
-          >
-            <Package className="w-3.5 h-3.5" />
-            <span>Manage Products</span>
-          </Link>
-          <Link
-            to="/admin/orders"
-            className="px-4 py-2 bg-brass text-charcoal rounded-xl text-xs font-bold hover:bg-brass-hover transition-all flex items-center gap-2 shadow-sm"
-          >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            <span>Order Queue</span>
-          </Link>
+      {/* Executive Hero Banner */}
+      <div className="bg-gradient-to-br from-[#1C1A17] via-[#26221C] to-[#14120F] text-warm-white rounded-3xl p-6 md:p-8 shadow-xl border border-brass/25 relative overflow-hidden">
+        <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brass/10 blur-3xl pointer-events-none" />
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-brass">
+              <Sparkles className="w-3.5 h-3.5" />
+              Studio Overview &amp; Control
+            </span>
+            <h1 className="font-brand text-2xl md:text-4xl text-warm-white font-normal">
+              Executive Studio Dashboard
+            </h1>
+            <p className="text-xs text-warm-white/65 font-light max-w-xl">
+              Monitor live storefront orders, kiln batch stock health, customer inquiries, and category performance in real time.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/admin/products"
+              className="px-4 py-2.5 bg-white/10 border border-white/15 text-warm-white rounded-xl text-xs font-semibold hover:bg-white hover:text-charcoal transition-all flex items-center gap-2 backdrop-blur-sm"
+            >
+              <Package className="w-3.5 h-3.5 text-brass" />
+              <span>Manage Products</span>
+            </Link>
+            <Link
+              to="/admin/orders"
+              className="px-4 py-2.5 bg-brass text-charcoal rounded-xl text-xs font-bold hover:bg-brass-hover transition-all flex items-center gap-2 shadow-lg shadow-brass/20"
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>Order Queue</span>
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -187,33 +207,37 @@ export const AdminDashboard: React.FC = () => {
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <StaggerItem
-              key={stat.name}
-              className="bg-white border border-warm-gray/50 rounded-2xl p-5 shadow-xs hover:border-brass/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray/70">
-                  {stat.name}
-                </span>
-                <span
-                  className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${stat.badgeColor}`}
-                >
-                  {stat.badge}
-                </span>
-              </div>
-
-              <div className="flex items-baseline justify-between pt-1">
-                <div className="text-2xl md:text-3xl font-extrabold text-charcoal tracking-tight group-hover:text-brass transition-colors">
-                  {loading ? '…' : stat.value}
+            <StaggerItem key={stat.name}>
+              <Link
+                to={stat.to}
+                className="bg-white border border-warm-gray/50 rounded-2xl p-5 shadow-xs hover:border-brass/60 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden h-full"
+              >
+                <span className={`absolute top-0 left-0 right-0 h-[3px] ${stat.accentBar} opacity-80`} />
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray/75">
+                    {stat.name}
+                  </span>
+                  <span
+                    className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${stat.badgeColor}`}
+                  >
+                    {stat.badge}
+                  </span>
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-brass/10 text-brass flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                  <Icon className="w-4.5 h-4.5" />
-                </div>
-              </div>
 
-              <span className="text-[10px] text-mid-gray/60 mt-3 pt-3 border-t border-warm-gray/30 block font-light">
-                {stat.subtitle}
-              </span>
+                <div className="flex items-baseline justify-between pt-1">
+                  <div className="text-2xl md:text-3xl font-extrabold text-charcoal tracking-tight group-hover:text-brass transition-colors">
+                    {loading ? '…' : stat.value}
+                  </div>
+                  <div className="w-9 h-9 rounded-xl bg-brass/10 text-brass flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <Icon className="w-4.5 h-4.5" />
+                  </div>
+                </div>
+
+                <div className="text-[10px] text-mid-gray/65 mt-3 pt-3 border-t border-warm-gray/30 flex items-center justify-between font-light">
+                  <span>{stat.subtitle}</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-brass transition-opacity" />
+                </div>
+              </Link>
             </StaggerItem>
           );
         })}
@@ -495,6 +519,44 @@ export const AdminDashboard: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Category Catalog Distribution */}
+      {analytics?.categories && analytics.categories.length > 0 && (
+        <div className="bg-white border border-warm-gray/50 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-warm-gray/30 pb-3">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-brass block">Assortment Mix</span>
+              <h3 className="text-base font-bold text-charcoal">Catalog Distribution by Category</h3>
+            </div>
+            <Link to="/admin/categories" className="text-xs font-bold uppercase tracking-wider text-brass hover:underline flex items-center gap-1">
+              <span>Manage Categories</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+            {analytics.categories.map((cat) => {
+              const maxProd = Math.max(1, ...analytics.categories.map((c) => c.prod_count));
+              const pct = Math.round((cat.prod_count / maxProd) * 100);
+              return (
+                <div key={cat.name} className="bg-porcelain/40 border border-warm-gray/30 rounded-xl p-3.5 space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-charcoal truncate pr-2">{cat.name}</span>
+                    <span className="font-mono font-bold text-brass shrink-0">{cat.prod_count} items</span>
+                  </div>
+                  <div className="w-full h-1.5 bg-warm-gray/30 rounded-full overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${pct}%` }}
+                      transition={{ duration: 0.7, ease: LUXURY_EASE }}
+                      className="h-full bg-brass rounded-full"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
