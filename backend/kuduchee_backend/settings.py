@@ -112,6 +112,8 @@ if os.environ.get('DATABASE_URL'):
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+FILE_UPLOAD_PERMISSIONS = 0o644
+FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o755
 
 # ─── Cache ───────────────────────────────────────────────────────────────────
 # Database-backed cache works reliably across multi-process Gunicorn on AWS & local dev

@@ -162,11 +162,13 @@ class Product(models.Model):
         primary = self.images.filter(is_primary=True).first()
         if not primary:
             primary = self.images.first()
-        if primary:
-            new_url = primary.image_src
-            if new_url and self.primary_image_url != new_url:
-                Product.objects.filter(pk=self.pk).update(primary_image_url=new_url)
-                self.primary_image_url = new_url
+        new_url = primary.image_src if primary else ''
+        if primary and new_url and self.primary_image_url != new_url:
+            Product.objects.filter(pk=self.pk).update(primary_image_url=new_url)
+            self.primary_image_url = new_url
+        elif not primary and self.primary_image_url.startswith('/media/'):
+            Product.objects.filter(pk=self.pk).update(primary_image_url='')
+            self.primary_image_url = ''
 
 
 class ProductVariant(models.Model):
@@ -208,55 +210,69 @@ class ProductImage(models.Model):
         return self.image_url or ''
 
     def _convert_to_webp(self):
-        """Convert the uploaded image to WebP format using Pillow. Replace in-place."""
+        """Convert any uploaded image to resized, optimized WebP before saving to disk."""
         try:
-            from PIL import Image as PilImage
+            from PIL import Image as PilImage, ImageOps
         except ImportError:
-            return  # Pillow not installed — skip conversion
-
-        if not self.image or not self.image.name:
             return
 
-        # Already WebP — skip
-        if self.image.name.lower().endswith('.webp'):
+        if not self.image or not getattr(self.image, 'file', None):
             return
 
         try:
             self.image.seek(0)
             img = PilImage.open(self.image)
-            img = img.convert('RGBA') if img.mode in ('RGBA', 'LA') else img.convert('RGB')
+            img = ImageOps.exif_transpose(img)
+            if img.format == 'WEBP' and max(img.size) <= 1600:
+                self.image.seek(0)
+                return
+
+            if max(img.size) > 1600:
+                img.thumbnail((1600, 1600), PilImage.Resampling.LANCZOS)
+
+            if img.mode in ('RGBA', 'LA', 'P'):
+                img = img.convert('RGBA')
+            else:
+                img = img.convert('RGB')
 
             output = BytesIO()
-            img.save(output, format='WEBP', quality=85, method=6)
+            img.save(output, format='WEBP', quality=84, method=6)
             output.seek(0)
 
-            # Build new filename with .webp extension
             old_name = Path(self.image.name).stem
             new_name = f"{old_name}.webp"
-
             self.image.save(new_name, ContentFile(output.read()), save=False)
         except Exception as e:
             print(f"[ProductImage] WebP conversion failed: {e}")
 
     def save(self, *args, **kwargs):
-        # If this is set as primary, unset others for the same product
         if self.is_primary:
             ProductImage.objects.filter(
                 product=self.product, is_primary=True
             ).exclude(pk=self.pk).update(is_primary=False)
 
-        is_new = self.pk is None
+        # Convert newly uploaded un-committed file to real WebP before writing to storage
+        if self.image and not getattr(self.image, '_committed', True):
+            self._convert_to_webp()
+
         super().save(*args, **kwargs)
 
-        # Convert to WebP after first save (so we have a pk for the path)
-        if is_new and self.image and self.image.name and not self.image.name.endswith('.webp'):
-            self._convert_to_webp()
-            # Save again only to persist the converted file
-            ProductImage.objects.filter(pk=self.pk).update(image=self.image.name)
-
-        # Sync product primary_image_url
         try:
             self.product.sync_primary_image()
+        except Exception:
+            pass
+
+    def delete(self, *args, **kwargs):
+        product = self.product
+        file_field = self.image
+        super().delete(*args, **kwargs)
+        if file_field:
+            try:
+                file_field.delete(save=False)
+            except Exception:
+                pass
+        try:
+            product.sync_primary_image()
         except Exception:
             pass
 

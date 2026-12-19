@@ -244,9 +244,8 @@ export const ProductDetail: React.FC = () => {
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(src)}
-                  className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
-                    (selectedImage || productImages[0]) === src ? 'border-brass ring-2 ring-brass/20' : 'border-warm-gray/50 opacity-70 hover:opacity-100'
-                  }`}
+                  className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${(selectedImage || productImages[0]) === src ? 'border-brass ring-2 ring-brass/20' : 'border-warm-gray/50 opacity-70 hover:opacity-100'
+                    }`}
                 >
                   <img src={src} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
                 </button>
@@ -299,11 +298,10 @@ export const ProductDetail: React.FC = () => {
                   <button
                     key={v.id}
                     onClick={() => setSelectedVariant(v)}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                      selectedVariant?.id === v.id
+                    className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${selectedVariant?.id === v.id
                         ? 'bg-brass text-charcoal shadow-sm'
                         : 'bg-warm-white border border-warm-gray/50 text-mid-gray hover:text-charcoal'
-                    }`}
+                      }`}
                   >
                     {v.name}
                   </button>
@@ -352,11 +350,10 @@ export const ProductDetail: React.FC = () => {
               <span className="text-[11px] text-mid-gray">qty</span>
               <button
                 onClick={() => toggleWishlist(product.id)}
-                className={`ml-auto p-3 rounded-xl border transition-all ${
-                  inWish
+                className={`ml-auto p-3 rounded-xl border transition-all ${inWish
                     ? 'bg-brass/20 text-brass border-brass/40'
                     : 'border-warm-gray/60 text-mid-gray hover:text-brass'
-                }`}
+                  }`}
                 title="Save to Wishlist"
               >
                 <Heart className={`w-5 h-5 ${inWish ? 'fill-brass' : ''}`} />

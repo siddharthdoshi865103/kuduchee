@@ -25,6 +25,7 @@ server {
     location /media/ {
         alias /home/ubuntu/kuduchee/backend/media/;
         expires 30d;
+        add_header Access-Control-Allow-Origin "*" always;
         add_header Cache-Control "public, max-age=2592000, immutable";
     }
 

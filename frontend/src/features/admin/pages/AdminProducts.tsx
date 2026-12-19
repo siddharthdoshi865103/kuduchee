@@ -258,9 +258,9 @@ export const AdminProducts: React.FC = () => {
       toast.success('Images uploaded successfully from device!', { id: 'img-upload' });
 
       // Refresh product list and update modal images
-      const updatedProductList = await catalogService.getProducts();
-      setProducts(updatedProductList);
-      const freshProd = updatedProductList.find((p: ProductData) => p.id === editingProduct.id);
+      await loadData();
+      const freshList = await catalogService.getProducts({ page_size: 500 });
+      const freshProd = freshList.find((p: ProductData) => p.id === editingProduct.id);
       if (freshProd) {
         setProductImages(freshProd.images || []);
         setFormData((prev) => ({ ...prev, primary_image_url: freshProd.primary_image_url }));
@@ -279,7 +279,7 @@ export const AdminProducts: React.FC = () => {
       toast.success('Primary image updated');
       loadData();
       if (editingProduct) {
-        const freshList = await catalogService.getProducts();
+        const freshList = await catalogService.getProducts({ page_size: 500 });
         const freshProd = freshList.find((p: ProductData) => p.id === editingProduct.id);
         if (freshProd) {
           setProductImages(freshProd.images || []);

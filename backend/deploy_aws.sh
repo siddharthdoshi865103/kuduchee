@@ -47,10 +47,11 @@ python manage.py migrate --noinput
 python manage.py createcachetable || true
 python manage.py collectstatic --noinput
 
-# Ensure media directory exists and has correct permissions
+# Ensure media directory exists and Nginx (www-data) can traverse & read files
 mkdir -p "${BACKEND_DIR}/media"
-sudo chown -R ubuntu:www-data "${BACKEND_DIR}/media"
-sudo chmod -R 775 "${BACKEND_DIR}/media"
+chmod o+x /home/ubuntu
+sudo chown -R ubuntu:www-data "${BACKEND_DIR}/media" "${BACKEND_DIR}/staticfiles"
+sudo chmod -R 755 "${BACKEND_DIR}/media" "${BACKEND_DIR}/staticfiles"
 
 # 5. Setup Gunicorn Systemd Service
 echo "🔧 Configuring Systemd Service (${SERVICE_NAME})..."
