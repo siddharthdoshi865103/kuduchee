@@ -32,8 +32,11 @@
 @layer base {
   :root {
     --color-charcoal: #2D2D2D;
+    --color-obsidian: #181613;
     --color-warm-white: #EFE8E2;
     --color-porcelain: #EFE8E2;
+    --color-canvas: #FAF7F3;
+    --color-card: #FDFBF8;
     --color-brass: #C2B280;
     --color-brass-hover: #B2A270;
     --color-terracotta: #D69151;
@@ -48,12 +51,40 @@
     --font-secondary: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   html, body {
-    background-color: var(--color-warm-white);
+    background-color: var(--color-canvas);
     color: var(--color-charcoal);
     font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  /* Custom Luxury Warm-Brass Scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EFE8E2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(194, 178, 128, 0.55);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(194, 178, 128, 0.85);
   }
 
   /* Primary Display Font: Ashford */
@@ -139,41 +170,56 @@
   to { opacity: 1; transform: scale(1); }
 }
 
-.animate-fadeIn { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.animate-fadeUp { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-fadeIn { animation: fadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-fadeUp { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-float { animation: float 4.5s ease-in-out infinite; }
 .animate-pulseGlow { animation: pulseGlow 3s infinite; }
 .animate-progressFill { animation: progressFill 6.5s linear forwards; }
-.animate-slideInRight { animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.animate-scaleIn { animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slideInRight { animation: slideInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-scaleIn { animation: scaleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-/* Smooth GPU-Accelerated Transitions */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@keyframes shimmerSweep {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
-img, .transition-transform {
-  will-change: transform;
-  backface-visibility: hidden;
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(216, 206, 196, 0.25) 25%, rgba(194, 178, 128, 0.22) 50%, rgba(216, 206, 196, 0.25) 75%);
+  background-size: 200% 100%;
+  animation: shimmerSweep 1.6s ease-in-out infinite;
 }
 
-/* Smooth page transitions */
-.transition-all { transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+/* Smooth GPU-Friendly Transitions without blanket VRAM layer bloat */
+.transition-all { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+.card-luxury {
+  background-color: #FDFBF8;
+  border: 1px solid rgba(216, 206, 196, 0.65);
+  box-shadow: 0 2px 12px -4px rgba(45, 45, 45, 0.05);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.card-luxury:hover {
+  transform: translateY(-3px);
+  border-color: rgba(194, 178, 128, 0.65);
+  box-shadow: 0 18px 38px -12px rgba(45, 45, 45, 0.12);
+}
 
 /* Rich Glassmorphism & Card Utilities */
 .glass-card {
-  background: rgba(239, 232, 226, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(216, 206, 196, 0.6);
+  background: rgba(253, 251, 248, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(216, 206, 196, 0.65);
 }
 
 .glass-dark {
-  background: rgba(45, 45, 45, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(194, 178, 128, 0.3);
+  background: rgba(24, 22, 19, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(194, 178, 128, 0.28);
 }
 
 .shadow-brass-glow {
@@ -214,7 +260,7 @@ img, .transition-transform {
   letter-spacing: 0.1em;
   padding: 0.875rem 1.75rem;
   border-radius: 0.85rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.28s ease;
 }
 
 .btn-primary:hover {
@@ -232,7 +278,7 @@ img, .transition-transform {
   letter-spacing: 0.1em;
   padding: 0.875rem 1.75rem;
   border-radius: 0.85rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.28s ease;
 }
 
 .btn-terracotta:hover {
@@ -250,7 +296,7 @@ img, .transition-transform {
   letter-spacing: 0.1em;
   padding: 0.875rem 1.75rem;
   border-radius: 0.85rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.28s ease;
 }
 
 .btn-sage:hover {
@@ -268,7 +314,7 @@ img, .transition-transform {
   letter-spacing: 0.1em;
   padding: 0.875rem 1.75rem;
   border-radius: 0.85rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease, box-shadow 0.28s ease;
 }
 
 .btn-soft:hover {
@@ -287,7 +333,7 @@ img, .transition-transform {
   letter-spacing: 0.1em;
   padding: 0.875rem 1.75rem;
   border-radius: 0.85rem;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, color 0.22s ease, box-shadow 0.28s ease;
 }
 
 .btn-outline:hover:not(:disabled) {

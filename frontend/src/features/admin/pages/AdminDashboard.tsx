@@ -166,7 +166,7 @@ export const AdminDashboard: React.FC = () => {
   const fillD = pathD ? `${pathD} L ${points[points.length - 1].x} ${chartHeight - paddingY} L ${points[0].x} ${chartHeight - paddingY} Z` : '';
 
   return (
-    <div className="space-y-6 md:space-y-8 animate-fadeIn font-sans pb-12 text-charcoal">
+    <div className="space-y-6 md:space-y-8 font-sans pb-12 text-charcoal">
       {/* Executive Hero Banner */}
       <div className="bg-gradient-to-br from-[#1C1A17] via-[#26221C] to-[#14120F] text-warm-white rounded-3xl p-6 md:p-8 shadow-xl border border-brass/25 relative overflow-hidden">
         <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brass/10 blur-3xl pointer-events-none" />
@@ -210,7 +210,7 @@ export const AdminDashboard: React.FC = () => {
             <StaggerItem key={stat.name}>
               <Link
                 to={stat.to}
-                className="bg-white border border-warm-gray/50 rounded-2xl p-5 shadow-xs hover:border-brass/60 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden h-full"
+                className="card-luxury rounded-2xl p-5 flex flex-col justify-between group relative overflow-hidden h-full"
               >
                 <span className={`absolute top-0 left-0 right-0 h-[3px] ${stat.accentBar} opacity-80`} />
                 <div className="flex items-center justify-between mb-3">
@@ -246,7 +246,7 @@ export const AdminDashboard: React.FC = () => {
       {/* Dynamic Graph & Low Stock Grid */}
       <div className="grid lg:grid-cols-12 gap-6 lg:gap-8">
         {/* Weekly Revenue trend */}
-        <div className="lg:col-span-8 bg-white border border-warm-gray/50 rounded-2xl p-6 shadow-xs flex flex-col justify-between min-h-[300px]">
+        <div className="lg:col-span-8 bg-[#FDFBF8] border border-warm-gray/55 rounded-2xl p-6 shadow-xs flex flex-col justify-between min-h-[300px]">
           <div>
             <div className="flex items-center justify-between border-b border-warm-gray/25 pb-3">
               <div>

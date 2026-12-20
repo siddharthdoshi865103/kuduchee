@@ -268,7 +268,7 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div className="animate-fadeIn space-y-16 md:space-y-24 font-sans bg-[#FDFCFA] text-charcoal">
+    <div className="space-y-16 md:space-y-24 font-sans bg-[#FAF7F3] text-charcoal">
       <SEO
         title="Kuduchee (Kudu Chee) — Handcrafted Porcelain & Ceramic Tableware | Anil Panda"
         description="Kuduchee (Kudu Chee) by Anil Panda & Kaviz Creations Private Limited — Premium 1280°C high-fired porcelain dinnerware, ceramic dinner sets, serving bowls & artisan mugs. Shop at kuduchee.in"
@@ -376,19 +376,20 @@ export const Home: React.FC = () => {
         {/* Soft Left Ambient Spotlight */}
         <div className="absolute top-0 left-0 w-2/3 h-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-brass/15 via-transparent to-transparent pointer-events-none z-10" />
 
-        {/* Sliding images background loop with smooth Ken Burns */}
-        <AnimatePresence mode="wait">
+        {/* Sliding images background loop with seamless crossfade (no black gap) */}
+        <AnimatePresence initial={false}>
           <motion.div
             key={currentSlide}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 0.9, scale: 1 }}
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 0.92, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.1, ease: LUXURY_EASE }}
+            transition={{ duration: 0.85, ease: LUXURY_EASE }}
             className="absolute inset-0 z-0"
           >
             <img
               src={currentBanner?.image_url}
               alt={currentBanner?.title}
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/60 to-black/30" />
@@ -400,7 +401,13 @@ export const Home: React.FC = () => {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Content Column */}
-            <div key={currentSlide} className="lg:col-span-8 space-y-6 md:space-y-8 animate-fadeUp">
+            <motion.div
+              key={currentSlide}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: LUXURY_EASE }}
+              className="lg:col-span-8 space-y-6 md:space-y-8"
+            >
               
               <div className="inline-flex items-center gap-2">
                 <span className="text-[10px] uppercase tracking-[0.25em] font-extrabold text-brass bg-brass/15 border border-brass/30 px-3.5 py-1 rounded-full backdrop-blur-md">
@@ -434,17 +441,23 @@ export const Home: React.FC = () => {
 
               {/* Status Indicator */}
               <div className="hidden sm:flex items-center gap-3 text-[10px] text-warm-white/60 tracking-widest uppercase font-bold pt-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-brass animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-brass" />
                 <span>KILN STATUS: ACTIVE BATCH 06</span>
                 <span className="w-1 h-1 rounded-full bg-white/30" />
                 <span>FREE PAN-INDIA DELIVERY</span>
               </div>
 
-            </div>
+            </motion.div>
 
             {/* Right Column — Editorial Featured Product Card */}
             {featuredHeroProduct && (
-              <div key={`hero-product-${currentSlide}`} className="hidden lg:block lg:col-span-4 animate-fadeUp delay-100">
+              <motion.div
+                key={`hero-product-${currentSlide}`}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
+                className="hidden lg:block lg:col-span-4"
+              >
                 <div className="bg-[#1C1A17]/85 border border-white/15 rounded-3xl p-5 shadow-[0_25px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl space-y-4 text-warm-white relative overflow-hidden group">
                   
                   {/* Glossy shine element */}
@@ -507,7 +520,7 @@ export const Home: React.FC = () => {
                   </div>
 
                 </div>
-              </div>
+              </motion.div>
             )}
 
           </div>
@@ -697,7 +710,9 @@ export const Home: React.FC = () => {
                     <img
                       src={cat.image_url || 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=500&q=80'}
                       alt={cat.name}
-                      className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
                   <div>
@@ -902,10 +917,10 @@ export const Home: React.FC = () => {
         {loading ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 lg:gap-8">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="bg-warm-white border border-warm-gray/45 rounded-2xl p-4 animate-pulse">
-                <div className="aspect-[4/5] w-full rounded-xl bg-warm-gray/30 mb-4" />
-                <div className="h-4 w-3/4 rounded bg-warm-gray/20 mb-2.5" />
-                <div className="h-3.5 w-1/3 rounded bg-warm-gray/20" />
+              <div key={n} className="bg-[#FDFBF8] border border-warm-gray/45 rounded-2xl p-4">
+                <div className="aspect-[4/5] w-full rounded-xl skeleton-shimmer mb-4" />
+                <div className="h-4 w-3/4 rounded skeleton-shimmer mb-2.5" />
+                <div className="h-3.5 w-1/3 rounded skeleton-shimmer" />
               </div>
             ))}
           </div>
@@ -916,7 +931,7 @@ export const Home: React.FC = () => {
               const isAdding = addingId === prod.id;
 
               return (
-                <StaggerItem key={prod.id} className="group bg-white border border-warm-gray/40 rounded-2xl overflow-hidden shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <StaggerItem key={prod.id} className="group card-luxury rounded-2xl overflow-hidden flex flex-col justify-between">
                   <div className="relative">
                     
                     {/* Image Container */}
@@ -962,7 +977,9 @@ export const Home: React.FC = () => {
                         <img
                           src={prod.primary_image_url || 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80'}
                           alt={prod.name}
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                         />
                       </Link>
                     </div>

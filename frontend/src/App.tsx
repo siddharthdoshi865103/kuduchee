@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
@@ -10,33 +11,48 @@ import { ProtectedRoute } from './components/guards/ProtectedRoute';
 import { StorefrontLayout } from './components/layouts/StorefrontLayout';
 import { AdminLayout } from './components/layouts/AdminLayout';
 
-// Customer Pages
+// Eager Landing Page for Instant First Paint; Lazy Load Remaining Pages
 import Home from './features/customer/pages/Home';
-import Shop from './features/customer/pages/Shop';
-import ProductDetail from './features/customer/pages/ProductDetail';
-import Wishlist from './features/customer/pages/Wishlist';
-import Cart from './features/customer/pages/Cart';
-import Checkout from './features/customer/pages/Checkout';
-import OrderSuccess from './features/customer/pages/OrderSuccess';
-import OrderHistory from './features/customer/pages/OrderHistory';
-import Profile from './features/customer/pages/Profile';
-import CustomerLogin from './features/customer/pages/CustomerLogin';
-import CustomerRegister from './features/customer/pages/CustomerRegister';
-import AboutUs from './features/customer/pages/AboutUs';
-import ContactUs from './features/customer/pages/ContactUs';
+const Shop = lazy(() => import('./features/customer/pages/Shop'));
+const ProductDetail = lazy(() => import('./features/customer/pages/ProductDetail'));
+const Wishlist = lazy(() => import('./features/customer/pages/Wishlist'));
+const Cart = lazy(() => import('./features/customer/pages/Cart'));
+const Checkout = lazy(() => import('./features/customer/pages/Checkout'));
+const OrderSuccess = lazy(() => import('./features/customer/pages/OrderSuccess'));
+const OrderHistory = lazy(() => import('./features/customer/pages/OrderHistory'));
+const Profile = lazy(() => import('./features/customer/pages/Profile'));
+const CustomerLogin = lazy(() => import('./features/customer/pages/CustomerLogin'));
+const CustomerRegister = lazy(() => import('./features/customer/pages/CustomerRegister'));
+const AboutUs = lazy(() => import('./features/customer/pages/AboutUs'));
+const ContactUs = lazy(() => import('./features/customer/pages/ContactUs'));
 
-// Admin Pages
-import AdminLogin from './features/admin/pages/AdminLogin';
-import AdminRegister from './features/admin/pages/AdminRegister';
-import AdminDashboard from './features/admin/pages/AdminDashboard';
-import AdminProducts from './features/admin/pages/AdminProducts';
-import AdminCategories from './features/admin/pages/AdminCategories';
-import AdminOrders from './features/admin/pages/AdminOrders';
-import AdminCancellations from './features/admin/pages/AdminCancellations';
-import AdminSettings from './features/admin/pages/AdminSettings';
-import AdminUsers from './features/admin/pages/AdminUsers';
-import AdminReviews from './features/admin/pages/AdminReviews';
-import AdminInquiries from './features/admin/pages/AdminInquiries';
+// Lazy Admin Pages
+const AdminLogin = lazy(() => import('./features/admin/pages/AdminLogin'));
+const AdminRegister = lazy(() => import('./features/admin/pages/AdminRegister'));
+const AdminDashboard = lazy(() => import('./features/admin/pages/AdminDashboard'));
+const AdminProducts = lazy(() => import('./features/admin/pages/AdminProducts'));
+const AdminCategories = lazy(() => import('./features/admin/pages/AdminCategories'));
+const AdminOrders = lazy(() => import('./features/admin/pages/AdminOrders'));
+const AdminCancellations = lazy(() => import('./features/admin/pages/AdminCancellations'));
+const AdminSettings = lazy(() => import('./features/admin/pages/AdminSettings'));
+const AdminUsers = lazy(() => import('./features/admin/pages/AdminUsers'));
+const AdminReviews = lazy(() => import('./features/admin/pages/AdminReviews'));
+const AdminInquiries = lazy(() => import('./features/admin/pages/AdminInquiries'));
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname]);
+  return null;
+};
+
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 bg-[#FAF7F3] text-charcoal">
+    <div className="w-8 h-8 border-2 border-brass border-t-transparent rounded-full animate-spin" />
+    <span className="text-[10px] uppercase tracking-[0.25em] text-mid-gray font-bold">Loading Kuduchee Studio</span>
+  </div>
+);
 
 const App = () => {
   return (
@@ -45,65 +61,69 @@ const App = () => {
       <CartProvider>
         <WishlistProvider>
           <BrowserRouter>
-            <Routes>
-              {/* Customer Storefront Routes */}
-              <Route path="/" element={<StorefrontLayout />}>
-                <Route index element={<Home />} />
-                <Route path="shop" element={<Shop />} />
-                <Route path="about" element={<AboutUs />} />
-                <Route path="contact" element={<ContactUs />} />
-                <Route path="product/:slug" element={<ProductDetail />} />
-                <Route path="login" element={<CustomerLogin />} />
-                <Route path="register" element={<CustomerRegister />} />
+            <ScrollToTop />
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                {/* Customer Storefront Routes */}
+                <Route path="/" element={<StorefrontLayout />}>
+                  <Route index element={<Home />} />
+                  <Route path="shop" element={<Shop />} />
+                  <Route path="about" element={<AboutUs />} />
+                  <Route path="contact" element={<ContactUs />} />
+                  <Route path="product/:slug" element={<ProductDetail />} />
+                  <Route path="login" element={<CustomerLogin />} />
+                  <Route path="register" element={<CustomerRegister />} />
 
-                {/* Customer routes */}
-                <Route path="cart" element={<Cart />} />
-                <Route path="wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
-                <Route path="checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-                <Route path="order-success/:order_id" element={<ProtectedRoute><OrderSuccess /></ProtectedRoute>} />
-                <Route path="orders" element={<ProtectedRoute><OrderHistory /></ProtectedRoute>} />
-                <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-              </Route>
+                  {/* Customer routes */}
+                  <Route path="cart" element={<Cart />} />
+                  <Route path="wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
+                  <Route path="checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+                  <Route path="order-success/:order_id" element={<ProtectedRoute><OrderSuccess /></ProtectedRoute>} />
+                  <Route path="orders" element={<ProtectedRoute><OrderHistory /></ProtectedRoute>} />
+                  <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+                </Route>
 
-              {/* Admin Login & Register */}
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin/register" element={<AdminRegister />} />
+                {/* Admin Login & Register */}
+                <Route path="/admin/login" element={<AdminLogin />} />
+                <Route path="/admin/register" element={<AdminRegister />} />
 
-              {/* Protected Admin Routes */}
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<Navigate to="/admin/dashboard" replace />} />
-                <Route path="dashboard" element={<AdminDashboard />} />
-                <Route path="products" element={<AdminProducts />} />
-                <Route path="categories" element={<AdminCategories />} />
-                <Route path="orders" element={<AdminOrders />} />
-                <Route path="cancellations" element={<AdminCancellations />} />
-                <Route path="reviews" element={<AdminReviews />} />
-                <Route path="inquiries" element={<AdminInquiries />} />
-                <Route path="users" element={<AdminUsers />} />
-                <Route path="settings" element={<AdminSettings />} />
-              </Route>
+                {/* Protected Admin Routes */}
+                <Route path="/admin" element={<AdminLayout />}>
+                  <Route index element={<Navigate to="/admin/dashboard" replace />} />
+                  <Route path="dashboard" element={<AdminDashboard />} />
+                  <Route path="products" element={<AdminProducts />} />
+                  <Route path="categories" element={<AdminCategories />} />
+                  <Route path="orders" element={<AdminOrders />} />
+                  <Route path="cancellations" element={<AdminCancellations />} />
+                  <Route path="reviews" element={<AdminReviews />} />
+                  <Route path="inquiries" element={<AdminInquiries />} />
+                  <Route path="users" element={<AdminUsers />} />
+                  <Route path="settings" element={<AdminSettings />} />
+                </Route>
 
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
           </BrowserRouter>
           <Toaster
             position="bottom-right"
             toastOptions={{
-              duration: 3500,
+              duration: 3200,
               style: {
-                background: '#292521',
-                color: '#FFFDF9',
-                border: 'none',
+                background: '#1C1A17',
+                color: '#EFE8E2',
+                border: '1px solid rgba(194, 178, 128, 0.28)',
                 fontSize: '13px',
-                fontFamily: 'Inter, sans-serif',
-                borderRadius: '12px',
+                fontFamily: 'Space Grotesk, sans-serif',
+                borderRadius: '14px',
                 padding: '12px 16px',
+                boxShadow: '0 16px 40px -10px rgba(0, 0, 0, 0.45)',
               },
               success: {
-                iconTheme: { primary: '#C2B267', secondary: '#FAF8F5' },
+                iconTheme: { primary: '#C2B280', secondary: '#1C1A17' },
               },
               error: {
-                iconTheme: { primary: '#C1534E', secondary: '#FFFDF9' },
+                iconTheme: { primary: '#D69151', secondary: '#1C1A17' },
               },
             }}
           />

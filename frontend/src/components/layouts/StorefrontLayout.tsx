@@ -76,20 +76,20 @@ export const StorefrontLayout: React.FC = () => {
     return currentPath === path && (path === '/shop' ? currentSearch === '' : true);
   };
 
-  const getNavLinkClass = (path: string, exact = false, activeStyle = 'bg-charcoal text-warm-white shadow-md shadow-charcoal/20') => {
+  const getNavLinkClass = (path: string, exact = false, activeStyle = 'bg-charcoal text-warm-white shadow-sm shadow-charcoal/20') => {
     const isActive = isNavActive(path, exact);
-    return `relative px-3.5 py-1.5 rounded-full text-[11px] font-space uppercase tracking-[0.16em] transition-all duration-300 flex items-center gap-1.5 font-semibold ${
+    return `relative px-3.5 py-1.5 rounded-full text-[11px] font-space uppercase tracking-[0.16em] transition-[background-color,color,transform,box-shadow] duration-200 flex items-center gap-1.5 font-semibold ${
       isActive
-        ? `${activeStyle} scale-[1.02]`
-        : 'text-charcoal/70 hover:text-charcoal hover:bg-charcoal/5 hover:scale-[1.02]'
+        ? `${activeStyle}`
+        : 'text-charcoal/70 hover:text-charcoal hover:bg-charcoal/5'
     }`;
   };
 
   return (
-    <div className="min-h-screen bg-warm-white flex flex-col font-space text-charcoal selection:bg-brass selection:text-charcoal relative">
+    <div className="min-h-screen bg-[#FAF7F3] flex flex-col font-space text-charcoal selection:bg-brass selection:text-charcoal relative">
 
       {/* ─── TOP ANNOUNCEMENT TICKER BAR (Synced from Admin Settings) ─── */}
-      <div className="bg-[#1A1814] text-warm-white/90 border-b border-brass/25 py-2 px-4 text-center relative z-50">
+      <div className="bg-[#181613] text-warm-white/90 border-b border-brass/25 py-2 px-4 text-center relative z-50">
         <p className="text-[10px] md:text-[11px] font-medium tracking-[0.16em] uppercase flex items-center justify-center gap-2 truncate">
           <Sparkles className="w-3 h-3 text-brass shrink-0" />
           <span className="truncate">
@@ -100,11 +100,11 @@ export const StorefrontLayout: React.FC = () => {
       </div>
 
       {/* ─── 3 FLOATING ISLANDS NAVBAR ─── */}
-      <header className="sticky top-0 z-40 w-full px-3 md:px-8 py-3 md:py-4 pointer-events-none transition-all duration-300 font-space bg-warm-white/80 backdrop-blur-md border-b border-warm-gray/30">
+      <header className="sticky top-0 z-40 w-full px-3 md:px-8 py-3 md:py-4 pointer-events-none font-space bg-gradient-to-b from-[#FAF7F3]/95 via-[#FAF7F3]/80 to-transparent">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 md:gap-4 pointer-events-none">
 
             {/* 1. Left Island: Brand Logo */}
-            <div className="pointer-events-auto shrink-0 bg-warm-white/95 backdrop-blur-xl border border-warm-gray/60 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-full px-4 md:px-6 py-2 md:py-2.5 flex items-center transition-all duration-300 hover:shadow-[0_12px_40px_rgb(0,0,0,0.18)] hover:border-brass/60 hover:-translate-y-0.5">
+            <div className="pointer-events-auto shrink-0 bg-[#FDFBF8]/92 backdrop-blur-md border border-warm-gray/60 shadow-[0_8px_24px_-6px_rgba(26,24,20,0.1)] rounded-full px-4 md:px-6 py-2 md:py-2.5 flex items-center transition-[transform,box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(26,24,20,0.15)] hover:border-brass/60 hover:-translate-y-0.5">
               <Link
                 to="/"
                 className="group flex items-center"
@@ -118,7 +118,7 @@ export const StorefrontLayout: React.FC = () => {
             </div>
 
             {/* 2. Middle Island: Enhanced Navigation Links (Desktop) */}
-            <nav className="hidden lg:flex pointer-events-auto items-center gap-1 bg-warm-white/95 backdrop-blur-xl border border-warm-gray/60 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-full p-1.5 transition-all duration-300 hover:shadow-[0_12px_40px_rgb(0,0,0,0.18)] hover:border-brass/60">
+            <nav className="hidden lg:flex pointer-events-auto items-center gap-1 bg-[#FDFBF8]/92 backdrop-blur-md border border-warm-gray/60 shadow-[0_8px_24px_-6px_rgba(26,24,20,0.1)] rounded-full p-1.5 transition-[box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(26,24,20,0.15)] hover:border-brass/60">
               <Link to="/" className={getNavLinkClass('/', true)}>
                 <span>Home</span>
               </Link>
@@ -129,23 +129,23 @@ export const StorefrontLayout: React.FC = () => {
 
               <Link
                 to="/shop?section=best-sellers"
-                className={getNavLinkClass('/shop?section=best-sellers', false, 'bg-amber-600 text-white shadow-md shadow-amber-600/30')}
+                className={getNavLinkClass('/shop?section=best-sellers', false, 'bg-[#D69151] text-warm-white shadow-sm shadow-[#D69151]/30')}
               >
                 <span>Best Sellers</span>
               </Link>
 
               <Link
                 to="/shop?section=new-arrivals"
-                className={getNavLinkClass('/shop?section=new-arrivals', false, 'bg-emerald-700 text-white shadow-md shadow-emerald-700/30')}
+                className={getNavLinkClass('/shop?section=new-arrivals', false, 'bg-[#687A55] text-warm-white shadow-sm shadow-[#687A55]/30')}
               >
                 <span>New Arrivals</span>
               </Link>
 
               <Link
                 to="/shop?section=exclusive"
-                className={getNavLinkClass('/shop?section=exclusive', false, 'bg-gradient-to-r from-[#2D2D2D] to-[#1a1a1a] text-[#E5D79B] border border-[#C2B267]/40 shadow-md shadow-black/40')}
+                className={getNavLinkClass('/shop?section=exclusive', false, 'bg-gradient-to-r from-[#2D2D2D] to-[#181613] text-[#EFE8E2] border border-brass/45 shadow-sm shadow-black/25')}
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#C2B267] animate-pulse" />
+                <Sparkles className="w-3.5 h-3.5 text-brass" />
                 <span>Exclusive</span>
               </Link>
 
@@ -159,7 +159,7 @@ export const StorefrontLayout: React.FC = () => {
             </nav>
 
             {/* 3. Right Island: Actions (Search, Wishlist, Cart, Sign In / Profile) */}
-            <div className="pointer-events-auto shrink-0 bg-warm-white/95 backdrop-blur-xl border border-warm-gray/60 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-full px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-1.5 md:gap-2.5 transition-all duration-300 hover:shadow-[0_12px_40px_rgb(0,0,0,0.18)] hover:border-brass/60 hover:-translate-y-0.5">
+            <div className="pointer-events-auto shrink-0 bg-[#FDFBF8]/92 backdrop-blur-md border border-warm-gray/60 shadow-[0_8px_24px_-6px_rgba(26,24,20,0.1)] rounded-full px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-1.5 md:gap-2.5 transition-[transform,box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(26,24,20,0.15)] hover:border-brass/60 hover:-translate-y-0.5">
 
             {/* Search Toggle */}
             <button
@@ -299,12 +299,12 @@ export const StorefrontLayout: React.FC = () => {
       </header>
 
       {/* ─── MAIN PAGE OUTLET ─── */}
-      <main className="flex-1 pb-32 md:pb-0 bg-warm-white">
+      <main className="flex-1 pb-32 md:pb-0 bg-[#FAF7F3]">
         <motion.div
-          key={`${location.pathname}${location.search}`}
-          initial={{ opacity: 0, y: 8 }}
+          key={location.pathname}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: LUXURY_EASE }}
+          transition={{ duration: 0.28, ease: LUXURY_EASE }}
         >
           <Outlet />
         </motion.div>
@@ -315,23 +315,20 @@ export const StorefrontLayout: React.FC = () => {
         href={`https://wa.me/91${siteSettings?.contact_phone || '9599652190'}?text=Hello%20Kuduchee%20Studio!%20I%20have%20a%20question%20about%20your%20porcelain%20collection.`}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-[110px] md:bottom-8 right-4 md:right-8 z-50 bg-[#25D366] text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-lg shadow-[#25D366]/30 hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center group"
+        className="fixed bottom-[110px] md:bottom-8 right-4 md:right-8 z-50 bg-[#25D366] text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-lg shadow-[#25D366]/25 hover:scale-105 hover:shadow-xl hover:shadow-[#25D366]/40 active:scale-95 transition-[transform,box-shadow] duration-300 flex items-center justify-center group"
         title="Chat on WhatsApp with Kuduchee Studio"
       >
-        {/* Pulsing ring animation */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-25 animate-ping group-hover:animate-none" />
-
         {/* Centered WhatsApp icon */}
         <i className="fa-brands fa-whatsapp text-2xl md:text-3xl relative z-10" />
 
         {/* Premium desktop hover tooltip */}
-        <span className="hidden md:block absolute right-full mr-3 bg-charcoal text-warm-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+        <span className="hidden md:block absolute right-full mr-3 bg-charcoal text-warm-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
           Studio Assistance
         </span>
       </a>
 
       {/* ─── MOBILE SUB-DOCK COLLECTIONS NAVIGATION ─── */}
-      <div className="md:hidden fixed bottom-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-warm-gray/40 shadow-[0_-2px_10px_rgba(0,0,0,0.03)] h-9 flex items-center justify-around px-2">
+      <div className="md:hidden fixed bottom-16 left-0 right-0 z-40 bg-[#FDFBF8]/96 backdrop-blur-md border-t border-warm-gray/40 shadow-[0_-2px_10px_rgba(26,24,20,0.04)] h-9 flex items-center justify-around px-2">
         <Link
           to="/shop"
           className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors ${isNavActive('/shop') && !location.search.includes('section=') ? 'text-brass' : 'text-charcoal/60'
@@ -339,47 +336,47 @@ export const StorefrontLayout: React.FC = () => {
         >
           <span>Shop All</span>
           {isNavActive('/shop') && !location.search.includes('section=') && (
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-brass animate-scaleIn" />
+            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-brass" />
           )}
         </Link>
         <div className="w-[1px] h-3 bg-warm-gray/50" />
         <Link
           to="/shop?section=best-sellers"
-          className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors ${isNavActive('/shop?section=best-sellers') ? 'text-amber-600' : 'text-charcoal/60'
+          className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors ${isNavActive('/shop?section=best-sellers') ? 'text-[#D69151]' : 'text-charcoal/60'
             }`}
         >
           <span>Best Sellers</span>
           {isNavActive('/shop?section=best-sellers') && (
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-amber-600 animate-scaleIn" />
+            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#D69151]" />
           )}
         </Link>
         <div className="w-[1px] h-3 bg-warm-gray/50" />
         <Link
           to="/shop?section=new-arrivals"
-          className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors ${isNavActive('/shop?section=new-arrivals') ? 'text-emerald-600' : 'text-charcoal/60'
+          className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors ${isNavActive('/shop?section=new-arrivals') ? 'text-[#687A55]' : 'text-charcoal/60'
             }`}
         >
           <span>New Arrivals</span>
           {isNavActive('/shop?section=new-arrivals') && (
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-600 animate-scaleIn" />
+            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#687A55]" />
           )}
         </Link>
         <div className="w-[1px] h-3 bg-warm-gray/50" />
         <Link
           to="/shop?section=exclusive"
-          className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors flex items-center gap-0.5 ${isNavActive('/shop?section=exclusive') ? 'text-[#C2B267]' : 'text-charcoal/60'
+          className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors flex items-center gap-0.5 ${isNavActive('/shop?section=exclusive') ? 'text-brass' : 'text-charcoal/60'
             }`}
         >
-          <Sparkles className="w-2.5 h-2.5 text-[#C2B267]" />
+          <Sparkles className="w-2.5 h-2.5 text-brass" />
           <span>Exclusive</span>
           {isNavActive('/shop?section=exclusive') && (
-            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#C2B267] animate-scaleIn" />
+            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-brass" />
           )}
         </Link>
       </div>
 
       {/* ─── MOBILE BOTTOM APP NAVIGATION ─── */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-warm-white border-t border-warm-gray/40 shadow-[0_-4px_24px_rgba(26,24,20,0.1)]">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FDFBF8] border-t border-warm-gray/40 shadow-[0_-4px_24px_rgba(26,24,20,0.08)]">
         <div className="grid grid-cols-5 h-16">
           {mobileNavItems.map((item) => {
             const Icon = item.icon;

@@ -241,7 +241,9 @@ export const Shop: React.FC = () => {
   const isSpecialSection = isExclusive || isBestSeller || isNewArrivals;
 
   return (
-    <div className={`animate-fadeIn font-sans ${isExclusive ? 'bg-[#0A0907]' : ''}`}>
+    <div className={`min-h-screen font-sans transition-colors duration-300 ${
+      isExclusive ? 'bg-[#12100E] text-[#EFE8E2]' : 'bg-[#FAF7F3] text-charcoal'
+    }`}>
       <SEO
         title={
           isExclusive ? '✦ Exclusive Studio Collection — Kuduchee (Kudu Chee)' :
@@ -268,23 +270,23 @@ export const Shop: React.FC = () => {
             <div className={`absolute inset-0 ${theme.heroOverlay}`} />
           </div>
 
-          {/* Ambient glow orbs */}
+          {/* Ambient glow orbs (static GPU gradients) */}
           {isBestSeller && (
             <>
-              <div className="absolute top-0 right-1/4 w-72 h-72 rounded-full bg-amber-500/8 blur-[100px]" />
-              <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-amber-600/5 blur-[120px]" />
+              <div className="absolute top-0 right-1/4 w-72 h-72 rounded-full bg-[#D69151]/12 blur-[90px] pointer-events-none" />
+              <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-[#C2B280]/8 blur-[100px] pointer-events-none" />
             </>
           )}
           {isNewArrivals && (
             <>
-              <div className="absolute top-0 left-1/3 w-72 h-72 rounded-full bg-emerald-500/8 blur-[100px]" />
-              <div className="absolute bottom-0 right-1/3 w-96 h-96 rounded-full bg-teal-500/5 blur-[120px]" />
+              <div className="absolute top-0 left-1/3 w-72 h-72 rounded-full bg-[#A8BC8F]/12 blur-[90px] pointer-events-none" />
+              <div className="absolute bottom-0 right-1/3 w-96 h-96 rounded-full bg-[#C2B280]/8 blur-[100px] pointer-events-none" />
             </>
           )}
           {isExclusive && (
             <>
-              <div className="absolute top-0 right-1/4 w-80 h-80 rounded-full bg-[#C2B267]/8 blur-[100px] animate-float" />
-              <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-[#B91C1C]/5 blur-[120px] animate-float" style={{ animationDelay: '-3s' }} />
+              <div className="absolute top-0 right-1/4 w-80 h-80 rounded-full bg-brass/12 blur-[90px] pointer-events-none" />
+              <div className="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-[#CEAA9D]/8 blur-[100px] pointer-events-none" />
             </>
           )}
 
@@ -354,8 +356,8 @@ export const Shop: React.FC = () => {
 
           {/* Bottom edge fade */}
           <div className={`absolute bottom-0 left-0 right-0 h-16 pointer-events-none ${
-            isExclusive ? 'bg-gradient-to-t from-[#0A0907] to-transparent' :
-            'bg-gradient-to-t from-warm-white to-transparent'
+            isExclusive ? 'bg-gradient-to-t from-[#12100E] to-transparent' :
+            'bg-gradient-to-t from-[#FAF7F3] to-transparent'
           }`} />
         </div>
       ) : (
@@ -512,12 +514,12 @@ export const Shop: React.FC = () => {
         {loading ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 lg:gap-8">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-              <div key={n} className={`rounded-2xl p-3 md:p-4 border animate-pulse ${
-                isExclusive ? 'bg-white/5 border-white/10' : 'bg-white border-warm-gray/40'
+              <div key={n} className={`rounded-2xl p-3 md:p-4 border ${
+                isExclusive ? 'bg-white/5 border-white/10' : 'bg-[#FDFBF8] border-warm-gray/40'
               }`}>
-                <div className="aspect-square w-full rounded-xl bg-warm-gray/30 mb-4" />
-                <div className="h-4 w-3/4 rounded bg-warm-gray/20 mb-2.5" />
-                <div className="h-3.5 w-1/3 rounded bg-warm-gray/20" />
+                <div className="aspect-square w-full rounded-xl skeleton-shimmer mb-4" />
+                <div className="h-4 w-3/4 rounded skeleton-shimmer mb-2.5" />
+                <div className="h-3.5 w-1/3 rounded skeleton-shimmer" />
               </div>
             ))}
           </div>
@@ -590,8 +592,8 @@ export const Shop: React.FC = () => {
                 return (
                   <StaggerItem
                     key={prod.id}
-                    className={`group border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between ${theme.cardBorder} ${theme.cardHover} ${
-                      isExclusive ? 'bg-[#0E0D0B]' : 'bg-warm-white'
+                    className={`group border rounded-2xl overflow-hidden transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 flex flex-col justify-between ${theme.cardBorder} ${theme.cardHover} ${
+                      isExclusive ? 'bg-[#181613]' : 'bg-[#FDFBF8]'
                     }`}
                   >
                     <div className="relative">
@@ -644,7 +646,9 @@ export const Shop: React.FC = () => {
                           <img
                             src={prod.primary_image_url || 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80'}
                             alt={prod.name}
-                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                           />
                         </Link>
                       </div>

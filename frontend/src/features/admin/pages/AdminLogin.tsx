@@ -59,9 +59,9 @@ export const AdminLogin: React.FC = () => {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_5%,#0A0907_90%)]" />
       </div>
 
-      {/* ── AMBIENT FIRE GLOWS (Behind Card) ── */}
-      <div className="absolute top-1/3 left-1/4 w-80 h-80 rounded-full bg-[#D4B892]/5 blur-[90px] pointer-events-none animate-float" />
-      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full bg-[#B91C1C]/10 blur-[110px] pointer-events-none animate-float" style={{ animationDelay: '-3s' }} />
+      {/* ── AMBIENT FIRE GLOWS (Static GPU Glows Behind Card) ── */}
+      <div className="absolute top-1/3 left-1/4 w-80 h-80 rounded-full bg-brass/8 blur-[90px] pointer-events-none" />
+      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full bg-[#D69151]/8 blur-[100px] pointer-events-none" />
 
       {/* ── MAIN CONTENT CONTAINER (Z-10) ── */}
       <div className="relative z-10 w-full max-w-[450px] animate-fadeIn">

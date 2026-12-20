@@ -157,7 +157,7 @@ export const AdminOrders: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn font-sans">
+    <div className="space-y-8 font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-warm-gray/40 pb-6">
         <div>
           <h1 className="font-brand text-3xl text-charcoal mb-1">Order Workflow &amp; Verification</h1>
@@ -179,10 +179,10 @@ export const AdminOrders: React.FC = () => {
             key={pill.key || 'all'}
             type="button"
             onClick={() => setStatusFilter(pill.key)}
-            className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
               statusFilter === pill.key
                 ? 'bg-brass text-charcoal border-brass shadow-xs'
-                : 'bg-white text-mid-gray border-warm-gray/50 hover:border-brass hover:text-charcoal'
+                : 'bg-[#FDFBF8] text-mid-gray border-warm-gray/55 hover:border-brass hover:text-charcoal'
             }`}
           >
             {pill.label}

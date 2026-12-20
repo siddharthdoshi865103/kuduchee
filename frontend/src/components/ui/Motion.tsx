@@ -10,9 +10,9 @@ export const PageTransition: React.FC<HTMLMotionProps<'div'>> = ({
   ...props
 }) => (
   <motion.div
-    initial={{ opacity: 0, y: 12 }}
+    initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.42, ease: LUXURY_EASE }}
+    transition={{ duration: 0.32, ease: LUXURY_EASE }}
     className={className}
     {...props}
   >
@@ -29,15 +29,15 @@ interface RevealProps extends HTMLMotionProps<'div'> {
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
-  yOffset = 20,
+  yOffset = 14,
   className = '',
   ...props
 }) => (
   <motion.div
     initial={{ opacity: 0, y: yOffset }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.12 }}
-    transition={{ duration: 0.55, delay, ease: LUXURY_EASE }}
+    viewport={{ once: true, amount: 'some' }}
+    transition={{ duration: 0.45, delay, ease: LUXURY_EASE }}
     className={className}
     {...props}
   >
@@ -53,7 +53,7 @@ interface StaggerGridProps extends HTMLMotionProps<'div'> {
 
 export const StaggerGrid: React.FC<StaggerGridProps> = ({
   children,
-  staggerDelay = 0.045,
+  staggerDelay = 0.035,
   immediate = false,
   className = '',
   ...props
@@ -62,7 +62,7 @@ export const StaggerGrid: React.FC<StaggerGridProps> = ({
     initial="hidden"
     {...(immediate
       ? { animate: 'visible' }
-      : { whileInView: 'visible', viewport: { once: true, amount: 0.08 } })}
+      : { whileInView: 'visible', viewport: { once: true, amount: 'some' } })}
     variants={{
       hidden: {},
       visible: {
@@ -85,12 +85,11 @@ export const StaggerItem: React.FC<HTMLMotionProps<'div'>> = ({
 }) => (
   <motion.div
     variants={{
-      hidden: { opacity: 0, y: 16, scale: 0.985 },
+      hidden: { opacity: 0, y: 12 },
       visible: {
         opacity: 1,
         y: 0,
-        scale: 1,
-        transition: { duration: 0.42, ease: LUXURY_EASE },
+        transition: { duration: 0.35, ease: LUXURY_EASE },
       },
     }}
     className={className}

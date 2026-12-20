@@ -17,7 +17,7 @@ export const AdminLayout: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center bg-[#F9F6F0]">
+      <div className="h-screen flex items-center justify-center bg-[#FAF6F1]">
         <div className="w-8 h-8 border-2 border-brass border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -157,10 +157,10 @@ export const AdminLayout: React.FC = () => {
   );
 
   return (
-    <div className="h-screen overflow-hidden bg-[#F9F6F0] flex font-sans text-charcoal">
+    <div className="h-screen overflow-hidden bg-[#FAF6F1] flex font-sans text-charcoal">
 
       {/* ─── DESKTOP SIDEBAR ─── */}
-      <aside className="hidden lg:flex w-64 bg-white text-charcoal flex-col shrink-0 border-r border-warm-gray/50 shadow-sm h-full">
+      <aside className="hidden lg:flex w-64 bg-[#FDFBF8] text-charcoal flex-col shrink-0 border-r border-warm-gray/55 shadow-sm h-full">
         {renderSidebarContent()}
       </aside>
 
@@ -181,7 +181,7 @@ export const AdminLayout: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.28, ease: LUXURY_EASE }}
-              className="fixed top-0 left-0 z-50 h-full w-72 bg-white flex flex-col shadow-2xl lg:hidden"
+              className="fixed top-0 left-0 z-50 h-full w-72 bg-[#FDFBF8] flex flex-col shadow-2xl lg:hidden"
             >
               <button
                 onClick={() => setSidebarOpen(false)}
@@ -196,10 +196,10 @@ export const AdminLayout: React.FC = () => {
       </AnimatePresence>
 
       {/* ─── MAIN CONTENT AREA ─── */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#F9F6F0] h-full overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 bg-[#FAF6F1] h-full overflow-hidden">
 
         {/* Top Header */}
-        <header className="h-14 bg-white/95 backdrop-blur-md border-b border-warm-gray/40 px-4 md:px-8 flex items-center justify-between shadow-sm shrink-0">
+        <header className="h-14 bg-[#FDFBF8]/92 backdrop-blur-md border-b border-warm-gray/45 px-4 md:px-8 flex items-center justify-between shadow-2xs shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -220,14 +220,14 @@ export const AdminLayout: React.FC = () => {
               href={DJANGO_ADMIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-brass/10 border border-brass/30 text-charcoal rounded-xl text-[11px] font-bold hover:bg-brass transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-brass/10 border border-brass/30 text-charcoal rounded-xl text-[11px] font-bold hover:bg-brass transition-colors"
             >
               <i className="fa-solid fa-database text-brass" />
               <span>Django Admin</span>
             </a>
 
-            <div className="flex items-center gap-2 bg-[#F9F6F0] px-3 py-1.5 rounded-full border border-warm-gray/45">
-              <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+            <div className="flex items-center gap-2 bg-[#EFE8E2]/60 px-3 py-1.5 rounded-full border border-warm-gray/50">
+              <div className="w-2 h-2 rounded-full bg-success" />
               <span className="text-[11px] font-bold text-charcoal hidden xs:block">{user?.username}</span>
             </div>
 
@@ -242,19 +242,19 @@ export const AdminLayout: React.FC = () => {
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto scrollbar-hide pb-24 lg:pb-8">
+        <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto pb-24 lg:pb-8">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: LUXURY_EASE }}
+            transition={{ duration: 0.25, ease: LUXURY_EASE }}
           >
             <Outlet />
           </motion.div>
         </main>
 
         {/* ─── MOBILE BOTTOM TAB BAR ─── */}
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-warm-gray/40 flex items-stretch shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FDFBF8]/96 backdrop-blur-md border-t border-warm-gray/45 flex items-stretch shadow-[0_-4px_20px_rgba(26,24,20,0.06)]">
           {mobileTabItems.map((item) => {
             const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
             return (
@@ -265,7 +265,13 @@ export const AdminLayout: React.FC = () => {
                   isActive ? 'text-brass' : 'text-charcoal/40 hover:text-charcoal'
                 }`}
               >
-                {isActive && <span className="absolute top-0 w-8 h-[2px] bg-brass rounded-b-full" />}
+                {isActive && (
+                  <motion.span
+                    layoutId="admin-mobile-tab"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute top-0 w-8 h-[2.5px] bg-brass rounded-b-full"
+                  />
+                )}
                 <i className={`${item.faIcon} text-base`} />
                 <span className="text-[9px] font-bold uppercase tracking-wider">{item.label}</span>
               </Link>

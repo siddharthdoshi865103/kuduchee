@@ -334,7 +334,7 @@ export const AdminProducts: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="space-y-8">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-warm-gray/40 pb-6">
         <div>
@@ -361,10 +361,10 @@ export const AdminProducts: React.FC = () => {
             key={pill.key}
             type="button"
             onClick={() => setStockFilter(pill.key as any)}
-            className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
               stockFilter === pill.key
                 ? 'bg-charcoal text-warm-white border-charcoal shadow-xs'
-                : 'bg-white text-mid-gray border-warm-gray/50 hover:border-brass hover:text-charcoal'
+                : 'bg-[#FDFBF8] text-mid-gray border-warm-gray/55 hover:border-brass hover:text-charcoal'
             }`}
           >
             {pill.label}
