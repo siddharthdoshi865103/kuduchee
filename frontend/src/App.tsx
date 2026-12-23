@@ -48,7 +48,7 @@ const ScrollToTop = () => {
 };
 
 const PageLoader = () => (
-  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3.5 bg-[#EFE8E2] text-charcoal">
+  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3.5 bg-[#FAF8F5] text-charcoal">
     <div className="relative w-12 h-12 flex items-center justify-center">
       <div className="absolute inset-0 border-2 border-brass/30 border-t-brass rounded-full animate-spin" />
       <img src="/logos/logomark-brass.png" alt="Kuduchee" className="w-6 h-6 object-contain" />

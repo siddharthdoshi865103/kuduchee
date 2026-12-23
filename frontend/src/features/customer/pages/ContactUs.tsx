@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { SEO } from '../../../components/SEO';
+import { Reveal } from '../../../components/ui/Motion';
 import { siteService, type SiteSettingsData } from '../../../services/siteService';
 
 export const ContactUs: React.FC = () => {
@@ -52,65 +53,77 @@ export const ContactUs: React.FC = () => {
       />
       
       {/* ─── PAGE HEADER ─── */}
-      <div className="border-b border-warm-gray/40 pb-6">
-        <span className="text-label block mb-1">Get In Touch</span>
-        <h1 className="font-brand text-3xl md:text-5xl text-charcoal">Contact Kuduchee Studio</h1>
-        <p className="text-xs md:text-sm text-mid-gray font-light mt-1">
-          Have questions about our studio ceramics, bulk orders, or shipping? We're here to assist you.
-        </p>
-      </div>
+      <Reveal className="border-b border-warm-gray pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span className="text-label block mb-1">Get In Touch</span>
+          <h1 className="font-brand text-3xl md:text-5xl text-charcoal">Contact Kuduchee Studio</h1>
+          <p className="text-xs md:text-sm text-mid-gray font-light mt-1.5">
+            Have questions about our studio ceramics, bulk orders, or shipping? We're here to assist you.
+          </p>
+        </div>
+        <img src="/logos/secondary-brass.png" alt="Kuduchee" className="hidden sm:block h-7 w-auto object-contain opacity-90 shrink-0" />
+      </Reveal>
 
       <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         
         {/* Left Column: Contact Cards & Info */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="bg-warm-white border border-warm-gray/60 rounded-2xl p-6 shadow-sm space-y-6">
-            <div className="flex items-center gap-3 pb-4 border-b border-warm-gray/30">
-              <div className="w-11 h-11 rounded-full bg-brass/20 border border-brass/35 flex items-center justify-center shrink-0">
+        <div className="lg:col-span-5 space-y-5">
+          <div className="card-luxury rounded-3xl overflow-hidden">
+            {/* Soft Porcelain Header Strip */}
+            <div className="bg-[#EFE8E2]/65 border-b border-warm-gray px-6 py-5 flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-full bg-white border border-[#C2B280]/50 shadow-xs flex items-center justify-center shrink-0">
                 <img src="/logos/logomark-dark.png" alt="Kuduchee" className="w-6 h-6 object-contain" />
               </div>
               <div>
-                <h3 className="font-brand text-lg text-charcoal">Kuduchee Studio</h3>
-                <span className="text-[11px] text-mid-gray block">Kaviz Creations Pvt Ltd</span>
+                <h3 className="font-brand text-xl text-charcoal">Kuduchee Studio</h3>
+                <span className="text-[11px] text-mid-gray font-medium block">Kaviz Creations Pvt Ltd</span>
               </div>
             </div>
 
-            <div className="space-y-4 text-xs">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4.5 h-4.5 text-brass shrink-0 mt-0.5" />
+            <div className="p-6 space-y-4.5 text-xs">
+              <div className="flex items-start gap-3.5">
+                <div className="w-8 h-8 rounded-xl bg-[#C2B280]/18 text-[#8E7B47] flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4" />
+                </div>
                 <div>
                   <span className="font-bold text-charcoal block">Corporate Office &amp; Studio Location</span>
                   <span className="text-mid-gray leading-relaxed font-light block">
                     {siteSettings?.company_location || '510 A, Sun West Bank, Ashram Road, Ahmedabad, Gujarat 380009, India'}
                   </span>
-                  <span className="inline-block text-[10px] font-mono font-bold text-brass bg-brass/10 border border-brass/20 px-2 py-0.5 rounded mt-1.5">
+                  <span className="inline-block text-[10px] font-mono font-bold text-[#8E7B47] bg-[#FAF8F5] border border-[#C2B280]/45 px-2.5 py-0.5 rounded-md mt-2">
                     GSTIN: 24AAICK1328G1ZT
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-2">
-                <Phone className="w-4.5 h-4.5 text-brass shrink-0" />
+              <div className="flex items-center gap-3.5 pt-1">
+                <div className="w-8 h-8 rounded-xl bg-[#A8BC8F]/22 text-[#526A3E] flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" />
+                </div>
                 <div>
                   <span className="font-bold text-charcoal block">Phone / WhatsApp</span>
-                  <a href={`tel:${siteSettings?.contact_phone || '9599652190'}`} className="text-mid-gray hover:text-brass transition-colors font-mono">
+                  <a href={`tel:${siteSettings?.contact_phone || '9599652190'}`} className="text-mid-gray hover:text-[#B36A2B] transition-colors font-mono">
                     +91 {siteSettings?.contact_phone || '9599652190'}
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-2">
-                <Mail className="w-4.5 h-4.5 text-brass shrink-0" />
+              <div className="flex items-center gap-3.5 pt-1">
+                <div className="w-8 h-8 rounded-xl bg-[#D69151]/18 text-[#B36A2B] flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4" />
+                </div>
                 <div>
                   <span className="font-bold text-charcoal block">Official Email Address</span>
-                  <a href={`mailto:${siteSettings?.contact_email || 'info@kuduchee.in'}`} className="text-mid-gray hover:text-brass transition-colors font-mono">
+                  <a href={`mailto:${siteSettings?.contact_email || 'info@kuduchee.in'}`} className="text-mid-gray hover:text-[#B36A2B] transition-colors font-mono">
                     {siteSettings?.contact_email || 'info@kuduchee.in'}
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-2">
-                <Clock className="w-4.5 h-4.5 text-brass shrink-0" />
+              <div className="flex items-center gap-3.5 pt-1">
+                <div className="w-8 h-8 rounded-xl bg-[#CEAA9D]/25 text-[#996555] flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4" />
+                </div>
                 <div>
                   <span className="font-bold text-charcoal block">Studio Hours</span>
                   <span className="text-mid-gray font-light">Monday – Saturday: 10:00 AM – 7:00 PM IST</span>
@@ -124,25 +137,28 @@ export const ContactUs: React.FC = () => {
             href="https://wa.me/919599652190?text=Hello%20Kuduchee%20Studio!%20I%20have%20an%20inquiry."
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#A8BC8F]/20 border border-[#A8BC8F]/60 rounded-2xl p-5 flex items-center justify-between gap-4 text-charcoal hover:bg-[#A8BC8F]/35 transition-colors shadow-sm group"
+            className="bg-gradient-to-r from-[#EFF4E8] to-white border border-[#A8BC8F]/70 rounded-2xl p-5 flex items-center justify-between gap-4 text-charcoal hover:shadow-md hover:border-[#A8BC8F] transition-[box-shadow,border-color] shadow-2xs group"
           >
-            <div className="flex items-center gap-3">
-              <i className="fa-brands fa-whatsapp text-2xl text-charcoal" />
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-full bg-[#A8BC8F] text-[#2D2D2D] flex items-center justify-center shrink-0 shadow-xs">
+                <i className="fa-brands fa-whatsapp text-xl" />
+              </div>
               <div>
-                <span className="text-xs font-bold block">Instant WhatsApp Support</span>
+                <span className="text-xs font-bold text-charcoal block">Instant WhatsApp Support</span>
                 <span className="text-[11px] text-mid-gray">Chat directly with our studio representative</span>
               </div>
             </div>
-            <span className="text-xs font-bold text-charcoal group-hover:translate-x-1 transition-transform">
+            <span className="text-xs font-bold text-[#526A3E] group-hover:translate-x-1 transition-transform whitespace-nowrap">
               Chat →
             </span>
           </a>
         </div>
 
         {/* Right Column: Message Form */}
-        <div className="lg:col-span-7 bg-warm-white border border-warm-gray/60 rounded-2xl p-6 md:p-8 shadow-sm space-y-5">
+        <div className="lg:col-span-7 card-luxury rounded-3xl p-6 md:p-8 space-y-5 relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#C2B280] via-[#D69151] to-[#CEAA9D]" />
           <div>
-            <h3 className="font-brand text-xl text-charcoal mb-1">Send Us a Message</h3>
+            <h3 className="font-brand text-2xl text-charcoal mb-1">Send Us a Message</h3>
             <p className="text-xs text-mid-gray font-light">Fill out the form below and we will get back to you within 24 hours.</p>
           </div>
 
@@ -198,7 +214,7 @@ export const ContactUs: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-primary w-full flex items-center justify-center gap-2 shadow-md disabled:opacity-50 py-3.5"
+              className="btn-soft w-full flex items-center justify-center gap-2 shadow-md disabled:opacity-50 py-3.5 cursor-pointer"
             >
               {submitting ? (
                 <span>Sending…</span>

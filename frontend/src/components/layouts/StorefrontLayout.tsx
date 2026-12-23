@@ -86,7 +86,7 @@ export const StorefrontLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#EFE8E2] flex flex-col font-space text-charcoal selection:bg-brass selection:text-charcoal relative">
+    <div className="min-h-screen bg-[#FAF8F5] flex flex-col font-space text-charcoal selection:bg-brass selection:text-charcoal relative">
 
       {/* ─── TOP ANNOUNCEMENT TICKER BAR (Synced from Admin Settings) ─── */}
       <div className="bg-[#2D2D2D] text-[#EFE8E2] border-b border-brass/30 py-2 px-4 text-center relative z-50">
@@ -100,11 +100,11 @@ export const StorefrontLayout: React.FC = () => {
       </div>
 
       {/* ─── 3 FLOATING ISLANDS NAVBAR ─── */}
-      <header className="sticky top-0 z-40 w-full px-3 md:px-8 py-3 md:py-4 pointer-events-none font-space bg-gradient-to-b from-[#EFE8E2]/95 via-[#EFE8E2]/80 to-transparent">
+      <header className="sticky top-0 z-40 w-full px-3 md:px-8 py-3 md:py-4 pointer-events-none font-space bg-gradient-to-b from-[#FAF8F5]/95 via-[#FAF8F5]/80 to-transparent">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 md:gap-4 pointer-events-none">
 
             {/* 1. Left Island: Brand Logo */}
-            <div className="pointer-events-auto shrink-0 bg-[#EFE8E2]/95 backdrop-blur-md border border-warm-gray shadow-[0_8px_24px_-6px_rgba(45,45,45,0.12)] rounded-full px-4 md:px-6 py-2 md:py-2.5 flex items-center transition-[transform,box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(45,45,45,0.18)] hover:border-brass hover:-translate-y-0.5">
+            <div className="pointer-events-auto shrink-0 bg-white/95 backdrop-blur-md border border-[#E7DFD6] shadow-[0_8px_24px_-6px_rgba(45,45,45,0.09)] rounded-full px-4 md:px-6 py-2 md:py-2.5 flex items-center transition-[transform,box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(45,45,45,0.14)] hover:border-brass hover:-translate-y-0.5">
               <Link
                 to="/"
                 className="group flex items-center"
@@ -118,7 +118,7 @@ export const StorefrontLayout: React.FC = () => {
             </div>
 
             {/* 2. Middle Island: Enhanced Navigation Links (Desktop) */}
-            <nav className="hidden lg:flex pointer-events-auto items-center gap-1 bg-[#EFE8E2]/95 backdrop-blur-md border border-warm-gray shadow-[0_8px_24px_-6px_rgba(45,45,45,0.12)] rounded-full p-1.5 transition-[box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(45,45,45,0.18)] hover:border-brass">
+            <nav className="hidden lg:flex pointer-events-auto items-center gap-1 bg-white/95 backdrop-blur-md border border-[#E7DFD6] shadow-[0_8px_24px_-6px_rgba(45,45,45,0.09)] rounded-full p-1.5 transition-[box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(45,45,45,0.14)] hover:border-brass">
               <Link to="/" className={getNavLinkClass('/', true)}>
                 <span>Home</span>
               </Link>
@@ -129,7 +129,7 @@ export const StorefrontLayout: React.FC = () => {
 
               <Link
                 to="/shop?section=best-sellers"
-                className={getNavLinkClass('/shop?section=best-sellers', false, 'bg-[#D69151] text-[#EFE8E2] shadow-sm shadow-[#D69151]/30')}
+                className={getNavLinkClass('/shop?section=best-sellers', false, 'bg-[#D69151] text-white shadow-sm shadow-[#D69151]/30')}
               >
                 <span>Best Sellers</span>
               </Link>
@@ -159,7 +159,7 @@ export const StorefrontLayout: React.FC = () => {
             </nav>
 
             {/* 3. Right Island: Actions (Search, Wishlist, Cart, Sign In / Profile) */}
-            <div className="pointer-events-auto shrink-0 bg-[#EFE8E2]/95 backdrop-blur-md border border-warm-gray shadow-[0_8px_24px_-6px_rgba(45,45,45,0.12)] rounded-full px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-1.5 md:gap-2.5 transition-[transform,box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(45,45,45,0.18)] hover:border-brass hover:-translate-y-0.5">
+            <div className="pointer-events-auto shrink-0 bg-white/95 backdrop-blur-md border border-[#E7DFD6] shadow-[0_8px_24px_-6px_rgba(45,45,45,0.09)] rounded-full px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-1.5 md:gap-2.5 transition-[transform,box-shadow,border-color] duration-300 hover:shadow-[0_12px_32px_-8px_rgba(45,45,45,0.14)] hover:border-brass hover:-translate-y-0.5">
 
             {/* Search Toggle */}
             <button
@@ -299,7 +299,7 @@ export const StorefrontLayout: React.FC = () => {
       </header>
 
       {/* ─── MAIN PAGE OUTLET ─── */}
-      <main className="flex-1 pb-32 md:pb-0 bg-[#EFE8E2]">
+      <main className="flex-1 pb-32 md:pb-0 bg-[#FAF8F5]">
         <motion.div
           key={location.pathname}
           initial={{ opacity: 0, y: 6 }}
@@ -315,7 +315,7 @@ export const StorefrontLayout: React.FC = () => {
         href={`https://wa.me/91${siteSettings?.contact_phone || '9599652190'}?text=Hello%20Kuduchee%20Studio!%20I%20have%20a%20question%20about%20your%20porcelain%20collection.`}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-[110px] md:bottom-8 right-4 md:right-8 z-50 bg-[#2D2D2D] text-[#A8BC8F] border border-[#A8BC8F]/50 w-12 h-12 md:w-14 md:h-14 rounded-full shadow-lg shadow-charcoal/25 hover:scale-105 hover:bg-[#A8BC8F] hover:text-[#2D2D2D] active:scale-95 transition-[transform,background-color,color,box-shadow] duration-300 flex items-center justify-center group"
+        className="fixed bottom-[110px] md:bottom-8 right-4 md:right-8 z-50 bg-[#2D2D2D] text-[#A8BC8F] border border-[#A8BC8F]/60 w-12 h-12 md:w-14 md:h-14 rounded-full shadow-lg shadow-charcoal/25 hover:scale-105 hover:bg-[#A8BC8F] hover:text-[#2D2D2D] active:scale-95 transition-[transform,background-color,color,box-shadow] duration-300 flex items-center justify-center group"
         title="Chat on WhatsApp with Kuduchee Studio"
       >
         {/* Centered WhatsApp icon */}
@@ -328,7 +328,7 @@ export const StorefrontLayout: React.FC = () => {
       </a>
 
       {/* ─── MOBILE SUB-DOCK COLLECTIONS NAVIGATION ─── */}
-      <div className="md:hidden fixed bottom-16 left-0 right-0 z-40 bg-[#EFE8E2]/96 backdrop-blur-md border-t border-warm-gray shadow-[0_-2px_10px_rgba(45,45,45,0.06)] h-9 flex items-center justify-around px-2">
+      <div className="md:hidden fixed bottom-16 left-0 right-0 z-40 bg-white/96 backdrop-blur-md border-t border-[#E7DFD6] shadow-[0_-2px_10px_rgba(45,45,45,0.05)] h-9 flex items-center justify-around px-2">
         <Link
           to="/shop"
           className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors ${isNavActive('/shop') && !location.search.includes('section=') ? 'text-brass' : 'text-charcoal/60'
@@ -353,7 +353,7 @@ export const StorefrontLayout: React.FC = () => {
         <div className="w-[1px] h-3 bg-warm-gray" />
         <Link
           to="/shop?section=new-arrivals"
-          className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors ${isNavActive('/shop?section=new-arrivals') ? 'text-[#A8BC8F]' : 'text-charcoal/60'
+          className={`text-[8.5px] font-bold uppercase tracking-wider relative py-1 transition-colors ${isNavActive('/shop?section=new-arrivals') ? 'text-[#526A3E]' : 'text-charcoal/60'
             }`}
         >
           <span>New Arrivals</span>
@@ -376,7 +376,7 @@ export const StorefrontLayout: React.FC = () => {
       </div>
 
       {/* ─── MOBILE BOTTOM APP NAVIGATION ─── */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#EFE8E2] border-t border-warm-gray shadow-[0_-4px_24px_rgba(45,45,45,0.1)]">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-[#E7DFD6] shadow-[0_-4px_24px_rgba(45,45,45,0.08)]">
         <div className="grid grid-cols-5 h-16">
           {mobileNavItems.map((item) => {
             const Icon = item.icon;

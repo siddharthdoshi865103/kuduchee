@@ -382,7 +382,7 @@ export const AdminProducts: React.FC = () => {
               placeholder="Search products…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-porcelain/60 border border-warm-gray/40 rounded-xl pl-10 pr-4 py-2 text-xs text-charcoal focus:outline-none focus:border-brass"
+              className="w-full bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl pl-10 pr-4 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-[#C2B280]"
             />
           </div>
 
@@ -392,7 +392,7 @@ export const AdminProducts: React.FC = () => {
               setSelectedCategory(e.target.value ? Number(e.target.value) : '');
               setSelectedSubCategory('');
             }}
-            className="bg-porcelain/60 border border-warm-gray/40 rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-brass"
+            className="bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl px-3 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-[#C2B280]"
           >
             <option value="">All Main Categories</option>
             {categories.map((c) => (
@@ -404,7 +404,7 @@ export const AdminProducts: React.FC = () => {
             <select
               value={selectedSubCategory}
               onChange={(e) => setSelectedSubCategory(e.target.value ? Number(e.target.value) : '')}
-              className="bg-porcelain/60 border border-warm-gray/40 rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-brass"
+              className="bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl px-3 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-[#C2B280]"
             >
               <option value="">All Sub-Categories</option>
               {subCategories
@@ -418,7 +418,7 @@ export const AdminProducts: React.FC = () => {
           <select
             value={stockFilter}
             onChange={(e: any) => setStockFilter(e.target.value)}
-            className="bg-porcelain/60 border border-warm-gray/40 rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-brass"
+            className="bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl px-3 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-[#C2B280]"
           >
             <option value="all">All Inventory</option>
             <option value="low">Low Stock (&le; 5)</option>
@@ -443,7 +443,7 @@ export const AdminProducts: React.FC = () => {
         <div className="bg-warm-white rounded-2xl border border-warm-gray/50 shadow-sm overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-xs text-charcoal border-collapse">
             <thead>
-              <tr className="bg-porcelain/80 border-b border-warm-gray/40 text-[10px] uppercase font-bold text-mid-gray tracking-wider">
+              <tr className="bg-[#EFE8E2]/65 border-b border-[#E7DFD6] text-[10px] uppercase font-bold text-[#6B645C] tracking-wider">
                 <th className="py-3 px-4">Image</th>
                 <th className="py-3 px-4">Product Name</th>
                 <th className="py-3 px-4">Category / Sub-Category</th>
@@ -458,9 +458,9 @@ export const AdminProducts: React.FC = () => {
               {products.map((p) => {
                 const imgCount = p.images?.length || 0;
                 return (
-                  <tr key={p.id} className="hover:bg-porcelain/40 transition-colors">
+                  <tr key={p.id} className="hover:bg-[#FAF8F5] transition-colors">
                     <td className="py-3 px-4">
-                      <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-warm-gray/40 bg-porcelain group">
+                      <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-[#E7DFD6] bg-[#FAF8F5] group">
                         {p.primary_image_url ? (
                           <img src={p.primary_image_url} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                         ) : (
@@ -684,7 +684,7 @@ export const AdminProducts: React.FC = () => {
               </div>
 
               {/* ─── DIRECT DEVICE MULTI-IMAGE UPLOAD SECTION ──────────────── */}
-              <div className="border border-warm-gray/50 rounded-xl p-4 bg-porcelain/40 space-y-4">
+              <div className="border border-[#E7DFD6] rounded-xl p-4 bg-[#FAF8F5] space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <span className="font-bold text-charcoal text-xs flex items-center gap-1.5">
@@ -753,7 +753,7 @@ export const AdminProducts: React.FC = () => {
 
               {/* ─── PRODUCT VARIANTS SECTION ──────────────── */}
               {editingProduct && (
-                <div className="border border-warm-gray/50 rounded-xl p-4 bg-porcelain/40 space-y-3">
+                <div className="border border-[#E7DFD6] rounded-xl p-4 bg-[#FAF8F5] space-y-3">
                   <div>
                     <span className="font-bold text-charcoal text-xs block">Product Variants (Size / Glaze / Pack)</span>
                     <p className="text-[10px] text-mid-gray">Optional sizes or finishes with individual pricing &amp; stock.</p>

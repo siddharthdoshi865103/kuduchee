@@ -218,7 +218,7 @@ export const AdminCategories: React.FC = () => {
             placeholder="Search categories…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-porcelain/60 border border-warm-gray/40 rounded-xl pl-10 pr-4 py-2 text-xs text-charcoal focus:outline-none focus:border-brass"
+            className="w-full bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl pl-10 pr-4 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-[#C2B280]"
           />
         </div>
         <span className="text-[11px] text-mid-gray font-medium">
@@ -246,9 +246,9 @@ export const AdminCategories: React.FC = () => {
             const isExpanded = expandedCatId === cat.id;
 
             return (
-              <div key={cat.id} className="bg-warm-white border border-warm-gray/50 rounded-2xl overflow-hidden shadow-xs transition-all">
+              <div key={cat.id} className="card-luxury overflow-hidden transition-all">
                 {/* Main Category Row */}
-                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-porcelain/30 hover:bg-porcelain/60 transition-colors">
+                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white hover:bg-[#FAF8F5] transition-colors">
                   <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     <button
                       onClick={() => setExpandedCatId(isExpanded ? null : cat.id)}
@@ -285,19 +285,19 @@ export const AdminCategories: React.FC = () => {
                       onClick={() => toggleCatFeatured(cat)}
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                         cat.is_featured
-                          ? 'bg-brass/15 text-brass border border-brass/30'
-                          : 'bg-warm-gray/30 text-mid-gray border border-warm-gray/40'
+                          ? 'bg-[#F5F0E3] text-[#8E7B47] border border-[#C2B280]/45'
+                          : 'bg-[#FAF8F5] text-mid-gray border border-[#E7DFD6]'
                       }`}
                     >
-                      <Star className={`w-3 h-3 ${cat.is_featured ? 'fill-brass' : ''}`} />
+                      <Star className={`w-3 h-3 ${cat.is_featured ? 'fill-[#C2B280] text-[#9C8951]' : ''}`} />
                       {cat.is_featured ? 'Featured' : 'Standard'}
                     </button>
 
                     <button
                       onClick={() => openCreateSubModal(cat.id)}
-                      className="px-3 py-1.5 bg-porcelain border border-warm-gray/50 hover:border-brass text-charcoal rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
+                      className="px-3 py-1.5 bg-[#FAF8F5] border border-[#E7DFD6] hover:bg-white hover:border-[#C2B280] text-charcoal rounded-lg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5 text-brass" /> Sub-Category
+                      <Plus className="w-3.5 h-3.5 text-[#9C8951]" /> Sub-Category
                     </button>
 
                     <button

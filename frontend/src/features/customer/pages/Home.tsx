@@ -269,7 +269,7 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div className="space-y-16 md:space-y-24 font-sans bg-[#EFE8E2] text-charcoal">
+    <div className="space-y-16 md:space-y-24 font-sans bg-[#FAF8F5] text-charcoal">
       <SEO
         title="Kuduchee (Kudu Chee) — Handcrafted Porcelain & Ceramic Tableware | Anil Panda"
         description="Kuduchee (Kudu Chee) by Anil Panda & Kaviz Creations Private Limited — Premium 1280°C high-fired porcelain dinnerware, ceramic dinner sets, serving bowls & artisan mugs. Shop at kuduchee.in"
@@ -739,7 +739,7 @@ export const Home: React.FC = () => {
       )}
 
       {/* ─── KUDUCHEE STUDIO MANIFESTO (CINEMATIC PARALLAX SECTION) ─── */}
-      <Reveal className="bg-[#CEAA9D]/14 border-y border-warm-gray py-20 lg:py-28">
+      <Reveal className="bg-[#EFE8E2]/65 border-y border-warm-gray py-20 lg:py-28">
         <div className="max-w-screen-xl mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Editorial Text Column */}
@@ -799,7 +799,7 @@ export const Home: React.FC = () => {
 
       {/* ─── DYNAMIC CONVERSATIONAL DISCOVERY ASSISTANT ─── */}
       <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12">
-        <div className="bg-[#C2B280]/12 border border-brass/30 rounded-3xl p-6 md:p-10 lg:p-12 shadow-sm">
+        <div className="bg-gradient-to-br from-white via-[#FAF8F5] to-[#EFE8E2]/70 border border-[#E7DFD6] rounded-3xl p-6 md:p-10 lg:p-12 shadow-sm">
           
           <div className="flex items-center gap-4 border-b border-warm-gray pb-6 mb-6">
             <div className="w-12 h-12 rounded-full bg-brass/20 text-charcoal flex items-center justify-center shrink-0">
@@ -1018,7 +1018,7 @@ export const Home: React.FC = () => {
                         {Number(prod.mrp) > Number(prod.offer_price) && (
                           <>
                             <span className="text-[10px] md:text-xs text-mid-gray line-through">₹{prod.mrp}</span>
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal bg-[#A8BC8F]/35 border border-[#A8BC8F]/60 px-1.5 py-0.5 rounded ml-auto">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-[#526A3E] bg-[#EFF4E8] border border-[#A8BC8F]/60 px-2 py-0.5 rounded ml-auto">
                               {Math.round(((Number(prod.mrp) - Number(prod.offer_price)) / Number(prod.mrp)) * 100)}% Off
                             </span>
                           </>
@@ -1070,8 +1070,8 @@ export const Home: React.FC = () => {
                   <span className="font-bold text-charcoal block">{rev.name}</span>
                   <span className="text-[10px] text-mid-gray">{rev.city}</span>
                 </div>
-                <span className="text-[9px] font-bold text-charcoal bg-[#A8BC8F]/30 px-2 py-0.5 rounded-full border border-[#A8BC8F]/60 flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-charcoal" /> Verified Buyer
+                <span className="text-[9px] font-bold text-[#526A3E] bg-[#EFF4E8] px-2.5 py-0.5 rounded-full border border-[#A8BC8F]/60 flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3 text-[#526A3E]" /> Verified Buyer
                 </span>
               </div>
             </StaggerItem>

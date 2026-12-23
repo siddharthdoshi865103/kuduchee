@@ -92,7 +92,7 @@ export const AdminUsers: React.FC = () => {
             placeholder="Search by username, email, full name, or phone number…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-porcelain/60 border border-warm-gray/40 rounded-xl pl-10 pr-4 py-2.5 text-xs text-charcoal focus:outline-none focus:border-brass"
+            className="w-full bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl pl-10 pr-4 py-2.5 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-[#C2B280]"
           />
         </div>
 
@@ -102,7 +102,7 @@ export const AdminUsers: React.FC = () => {
             <select
               value={filterRole}
               onChange={(e: any) => setFilterRole(e.target.value)}
-              className="bg-porcelain/60 border border-warm-gray/40 rounded-xl px-3 py-2 text-xs text-charcoal focus:outline-none focus:border-brass"
+              className="bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl px-3 py-2 text-xs text-charcoal focus:bg-white focus:outline-none focus:border-[#C2B280]"
             >
               <option value="ALL">All Accounts</option>
               <option value="CUSTOMER">Customers Only</option>

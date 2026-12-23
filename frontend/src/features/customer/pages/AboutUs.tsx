@@ -73,25 +73,25 @@ export const AboutUs: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-6 bg-porcelain/60 border border-warm-gray/50 rounded-3xl p-8 md:p-10 space-y-6 shadow-sm">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-brass block">Brand Purpose &amp; Vision</span>
+        <div className="lg:col-span-6 bg-[#EFE8E2]/70 border border-[#E7DFD6] rounded-3xl p-8 md:p-10 space-y-6 shadow-sm">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#9C8951] block">Brand Purpose &amp; Vision</span>
           
           <div className="space-y-4">
-            <div className="border-l-2 border-brass pl-4 space-y-1">
+            <div className="border-l-2 border-[#C2B280] bg-white rounded-r-2xl p-4 shadow-2xs space-y-1">
               <h4 className="font-brand text-lg text-charcoal">Our Purpose</h4>
               <p className="text-xs text-mid-gray font-light leading-relaxed">
                 To enrich everyday living by designing products that transform eating into an experience.
               </p>
             </div>
 
-            <div className="border-l-2 border-brass pl-4 space-y-1">
+            <div className="border-l-2 border-[#D69151] bg-white rounded-r-2xl p-4 shadow-2xs space-y-1">
               <h4 className="font-brand text-lg text-charcoal">Our Vision</h4>
               <p className="text-xs text-mid-gray font-light leading-relaxed">
                 To become India's most loved lifestyle homeware brand that redefines how people experience food across the world.
               </p>
             </div>
 
-            <div className="border-l-2 border-brass pl-4 space-y-1">
+            <div className="border-l-2 border-[#A8BC8F] bg-white rounded-r-2xl p-4 shadow-2xs space-y-1">
               <h4 className="font-brand text-lg text-charcoal">Our Mission</h4>
               <p className="text-xs text-mid-gray font-light leading-relaxed">
                 To create timeless home and kitchen products combining thoughtful functionality, natural materials, meaningful storytelling, and contemporary Indian design.
@@ -102,11 +102,11 @@ export const AboutUs: React.FC = () => {
       </section>
 
       {/* ─── THE STORY BEHIND KUDUCHEE (DEER + SQUIRREL) ─── */}
-      <section className="bg-porcelain/40 border-y border-warm-gray/40 py-20 px-6 md:px-12">
+      <section className="bg-[#EFE8E2]/65 border-y border-[#E7DFD6] py-20 px-6 md:px-12">
         <div className="max-w-screen-xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <div className="bg-warm-white border border-warm-gray/60 rounded-3xl p-6 text-center space-y-3 shadow-sm">
-              <div className="w-14 h-14 rounded-full bg-brass/15 text-brass flex items-center justify-center mx-auto">
+            <div className="card-luxury rounded-3xl p-6 text-center space-y-3">
+              <div className="w-14 h-14 rounded-full bg-[#F5F0E3] text-[#9C8951] flex items-center justify-center mx-auto">
                 <Feather className="w-7 h-7" />
               </div>
               <h3 className="font-brand text-xl text-charcoal">The Graceful Deer</h3>
@@ -115,8 +115,8 @@ export const AboutUs: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-warm-white border border-warm-gray/60 rounded-3xl p-6 text-center space-y-3 shadow-sm mt-6">
-              <div className="w-14 h-14 rounded-full bg-brass/15 text-brass flex items-center justify-center mx-auto">
+            <div className="card-luxury rounded-3xl p-6 text-center space-y-3 mt-6">
+              <div className="w-14 h-14 rounded-full bg-[#FCF3EB] text-[#BA6F2F] flex items-center justify-center mx-auto">
                 <Compass className="w-7 h-7" />
               </div>
               <h3 className="font-brand text-xl text-charcoal">The Curious Squirrel</h3>
@@ -147,43 +147,43 @@ export const AboutUs: React.FC = () => {
         </div>
 
         <StaggerGrid className="grid md:grid-cols-3 gap-6">
-          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
-            <h3 className="font-brand text-xl text-brass">Thoughtful</h3>
+          <StaggerItem className="card-luxury p-7 rounded-3xl space-y-3 border-t-4 border-t-[#C2B280]">
+            <h3 className="font-brand text-xl text-[#9C8951]">Thoughtful</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Every product begins with human behavior before aesthetics. Design influences emotion and completes the ritual of eating.
             </p>
           </StaggerItem>
 
-          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
-            <h3 className="font-brand text-xl text-brass">Rooted</h3>
+          <StaggerItem className="card-luxury p-7 rounded-3xl space-y-3 border-t-4 border-t-[#D69151]">
+            <h3 className="font-brand text-xl text-[#BA6F2F]">Rooted</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Every collection draws inspiration from India's diverse culture, regional crafts, serving rituals, and natural landscapes.
             </p>
           </StaggerItem>
 
-          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
-            <h3 className="font-brand text-xl text-brass">Contemporary</h3>
+          <StaggerItem className="card-luxury p-7 rounded-3xl space-y-3 border-t-4 border-t-[#A8BC8F]">
+            <h3 className="font-brand text-xl text-[#526A3E]">Contemporary</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Tradition is always reinterpreted for modern lifestyles, clean organic silhouettes, and modern homes.
             </p>
           </StaggerItem>
 
-          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
-            <h3 className="font-brand text-xl text-brass">Honest</h3>
+          <StaggerItem className="card-luxury p-7 rounded-3xl space-y-3 border-t-4 border-t-[#CEAA9D]">
+            <h3 className="font-brand text-xl text-[#9E6A59]">Honest</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Natural materials, 1280°C kiln-fired porcelain, lead-free non-toxic glazes, and honest craftsmanship define every piece.
             </p>
           </StaggerItem>
 
-          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
-            <h3 className="font-brand text-xl text-brass">Curious</h3>
+          <StaggerItem className="card-luxury p-7 rounded-3xl space-y-3 border-t-4 border-t-[#C2B280]">
+            <h3 className="font-brand text-xl text-[#9C8951]">Curious</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Every new collection explores new stories, forms, and sensory experiences around the home and table.
             </p>
           </StaggerItem>
 
-          <StaggerItem className="bg-warm-white p-7 rounded-3xl border border-warm-gray/60 space-y-3 shadow-xs hover:shadow-md hover:border-brass/50 transition-all">
-            <h3 className="font-brand text-xl text-brass">Warm</h3>
+          <StaggerItem className="card-luxury p-7 rounded-3xl space-y-3 border-t-4 border-t-[#D69151]">
+            <h3 className="font-brand text-xl text-[#BA6F2F]">Warm</h3>
             <p className="text-xs text-mid-gray font-light leading-relaxed">
               Every design is created to bring people closer together, making every gathering feel warmer and every home more alive.
             </p>

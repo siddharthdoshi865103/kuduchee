@@ -350,7 +350,7 @@ export const AdminDashboard: React.FC = () => {
                 </svg>
 
                 {/* Interactive Tooltip Overlay */}
-                <div className="h-10 mt-2 flex items-center justify-between px-2 bg-porcelain/40 rounded-xl border border-warm-gray/30 text-xs">
+                <div className="h-10 mt-2 flex items-center justify-between px-2 bg-[#FAF8F5] rounded-xl border border-[#E7DFD6] text-xs">
                   {hoveredIndex !== null ? (
                     <>
                       <span className="font-semibold text-charcoal">{points[hoveredIndex].displayDate} Revenue:</span>
@@ -460,7 +460,7 @@ export const AdminDashboard: React.FC = () => {
           ) : (
             <div className="divide-y divide-warm-gray/20 text-xs">
               {analytics.top_products.map((item, idx) => (
-                <div key={idx} className="py-3.5 flex items-center justify-between hover:bg-porcelain/50 px-2 rounded-lg transition-colors">
+                <div key={idx} className="py-3.5 flex items-center justify-between hover:bg-[#FAF8F5] px-2 rounded-lg transition-colors">
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 rounded-full bg-brass/20 text-charcoal text-[10px] font-extrabold flex items-center justify-center shrink-0">
                       0{idx + 1}
@@ -543,7 +543,7 @@ export const AdminDashboard: React.FC = () => {
               const maxProd = Math.max(1, ...analytics.categories.map((c) => c.prod_count));
               const pct = Math.round((cat.prod_count / maxProd) * 100);
               return (
-                <div key={cat.name} className="bg-porcelain/40 border border-warm-gray/30 rounded-xl p-3.5 space-y-2">
+                <div key={cat.name} className="bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl p-3.5 space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-charcoal truncate pr-2">{cat.name}</span>
                     <span className="font-mono font-bold text-brass shrink-0">{cat.prod_count} items</span>

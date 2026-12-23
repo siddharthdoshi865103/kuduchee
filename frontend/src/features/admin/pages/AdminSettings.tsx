@@ -239,7 +239,7 @@ export const AdminSettings: React.FC = () => {
                         className="input-field font-mono"
                       />
                     </div>
-                    <div className="flex items-center justify-between bg-porcelain/50 px-4 py-2.5 rounded-xl border border-warm-gray/40">
+                    <div className="flex items-center justify-between bg-[#FAF8F5] px-4 py-2.5 rounded-xl border border-[#E7DFD6]">
                       <span className="font-semibold text-charcoal">Enable UPI QR Checkout</span>
                       <input
                         type="checkbox"
@@ -456,7 +456,7 @@ export const AdminSettings: React.FC = () => {
                 {heroBanners.map((slide) => (
                   <div key={slide.id} className="bg-warm-white border border-warm-gray/50 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4 overflow-hidden">
-                      <div className="w-24 h-16 rounded-xl bg-porcelain border border-warm-gray/40 overflow-hidden shrink-0">
+                      <div className="w-24 h-16 rounded-xl bg-[#FAF8F5] border border-[#E7DFD6] overflow-hidden shrink-0">
                         <img src={slide.image_url} alt="" className="w-full h-full object-cover" />
                       </div>
                       <div className="truncate">
@@ -634,7 +634,7 @@ export const AdminSettings: React.FC = () => {
                     </a>{' '}
                     and add these Authorized JavaScript Origins:
                   </p>
-                  <div className="mt-2 bg-porcelain/60 border border-warm-gray/40 rounded-xl p-3 font-mono text-[11px] text-charcoal space-y-1">
+                  <div className="mt-2 bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl p-3 font-mono text-[11px] text-charcoal space-y-1">
                     <div>https://kuduchee.in</div>
                     <div>https://www.kuduchee.in</div>
                     <div>http://localhost:5173</div>

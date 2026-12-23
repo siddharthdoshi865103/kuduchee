@@ -161,7 +161,7 @@ export const AdminCancellations: React.FC = () => {
             placeholder="Search order #, customer…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-porcelain/60 border border-warm-gray/40 rounded-xl pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-brass"
+            className="w-full bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl pl-9 pr-3 py-2 text-xs focus:bg-white focus:outline-none focus:border-[#C2B280]"
           />
         </div>
       </div>
@@ -229,7 +229,7 @@ export const AdminCancellations: React.FC = () => {
 
                 {/* Bank / UPI Details Card */}
                 {bank ? (
-                  <div className="bg-porcelain/60 border border-warm-gray/50 rounded-xl p-4 space-y-3">
+                  <div className="bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-bold text-charcoal">
                         <Building2 className="w-4 h-4 text-brass" />
@@ -375,7 +375,7 @@ export const AdminCancellations: React.FC = () => {
             </div>
 
             <form onSubmit={handleApproveRefund} className="space-y-4 text-xs">
-              <div className="bg-porcelain/60 p-4 rounded-2xl border border-warm-gray/40 space-y-1">
+              <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-[#E7DFD6] space-y-1">
                 <span className="font-bold text-charcoal block">Refund Amount: ₹{selectedOrder.total_amount}</span>
                 <span className="text-[11px] text-mid-gray block">
                   Customer Account: {selectedOrder.refund_bank_details?.account_number || 'N/A'} (

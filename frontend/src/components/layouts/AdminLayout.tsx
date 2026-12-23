@@ -17,8 +17,8 @@ export const AdminLayout: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center bg-[#EFE8E2]">
-        <div className="w-8 h-8 border-2 border-brass border-t-transparent rounded-full animate-spin" />
+      <div className="h-screen flex items-center justify-center bg-[#FAF8F5]">
+        <div className="w-8 h-8 border-2 border-[#C2B280] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -135,18 +135,18 @@ export const AdminLayout: React.FC = () => {
       </nav>
 
       {/* Footer Admin Profile */}
-      <div className="p-4 border-t border-warm-gray bg-[#CEAA9D]/12">
+      <div className="p-4 border-t border-[#E7DFD6] bg-[#EFE8E2]/55">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-charcoal text-warm-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          <div className="w-9 h-9 rounded-full bg-charcoal text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
             {user?.username?.[0]?.toUpperCase() || 'A'}
           </div>
           <div className="flex-1 min-w-0">
             <span className="text-xs font-bold text-charcoal block truncate">{user?.username}</span>
-            <span className="text-[10px] text-brass uppercase tracking-wider block font-semibold">Administrator</span>
+            <span className="text-[10px] text-[#9C8951] uppercase tracking-wider block font-semibold">Administrator</span>
           </div>
           <button
             onClick={() => { logout(); navigate('/admin/login'); }}
-            className="p-2 text-charcoal/50 hover:text-[#D69151] transition-colors rounded-lg hover:bg-charcoal/5 shrink-0 cursor-pointer"
+            className="p-2 text-charcoal/50 hover:text-[#BA6F2F] transition-colors rounded-lg hover:bg-white shrink-0 cursor-pointer"
             title="Sign Out"
           >
             <i className="fa-solid fa-right-from-bracket" />
@@ -157,10 +157,10 @@ export const AdminLayout: React.FC = () => {
   );
 
   return (
-    <div className="h-screen overflow-hidden bg-[#EFE8E2] flex font-sans text-charcoal">
+    <div className="h-screen overflow-hidden bg-[#FAF8F5] flex font-sans text-charcoal">
 
       {/* ─── DESKTOP SIDEBAR ─── */}
-      <aside className="hidden lg:flex w-64 bg-[#EFE8E2] text-charcoal flex-col shrink-0 border-r border-warm-gray shadow-sm h-full">
+      <aside className="hidden lg:flex w-64 bg-white text-charcoal flex-col shrink-0 border-r border-[#E7DFD6] shadow-2xs h-full">
         {renderSidebarContent()}
       </aside>
 
@@ -181,11 +181,11 @@ export const AdminLayout: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.28, ease: LUXURY_EASE }}
-              className="fixed top-0 left-0 z-50 h-full w-72 bg-[#EFE8E2] border-r border-brass/30 flex flex-col shadow-2xl lg:hidden"
+              className="fixed top-0 left-0 z-50 h-full w-72 bg-white border-r border-[#E7DFD6] flex flex-col shadow-2xl lg:hidden"
             >
               <button
                 onClick={() => setSidebarOpen(false)}
-                className="absolute top-4 right-4 p-2 text-charcoal/50 hover:text-charcoal rounded-lg hover:bg-charcoal/5 z-10 cursor-pointer"
+                className="absolute top-4 right-4 p-2 text-charcoal/50 hover:text-charcoal rounded-lg hover:bg-[#FAF8F5] z-10 cursor-pointer"
               >
                 <i className="fa-solid fa-xmark text-lg" />
               </button>
@@ -196,21 +196,21 @@ export const AdminLayout: React.FC = () => {
       </AnimatePresence>
 
       {/* ─── MAIN CONTENT AREA ─── */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#EFE8E2] h-full overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 bg-[#FAF8F5] h-full overflow-hidden">
 
         {/* Top Header */}
-        <header className="h-14 bg-[#EFE8E2]/95 backdrop-blur-md border-b border-warm-gray px-4 md:px-8 flex items-center justify-between shadow-2xs shrink-0">
+        <header className="h-14 bg-white/95 backdrop-blur-md border-b border-[#E7DFD6] px-4 md:px-8 flex items-center justify-between shadow-2xs shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl hover:bg-charcoal/5 text-charcoal/60 hover:text-charcoal transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-xl hover:bg-[#FAF8F5] text-charcoal/60 hover:text-charcoal transition-colors cursor-pointer"
             >
               <i className="fa-solid fa-bars text-base" />
             </button>
 
             <div className="flex items-center gap-2">
-              <span className="hidden sm:block text-[11px] uppercase tracking-widest text-mid-gray font-bold">Kuduchee 2.0</span>
-              <span className="hidden sm:block text-warm-gray">/</span>
+              <span className="hidden sm:block text-[11px] uppercase tracking-widest text-[#6B645C] font-bold">Kuduchee 2.0</span>
+              <span className="hidden sm:block text-[#E7DFD6]">/</span>
               <span className="text-xs font-semibold text-charcoal capitalize">{currentPageLabel}</span>
             </div>
           </div>
@@ -220,20 +220,20 @@ export const AdminLayout: React.FC = () => {
               href={DJANGO_ADMIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-brass/15 border border-brass/40 text-charcoal rounded-xl text-[11px] font-bold hover:bg-brass transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F5F0E3] border border-[#C2B280]/40 text-charcoal rounded-xl text-[11px] font-bold hover:bg-[#C2B280] transition-colors"
             >
-              <i className="fa-solid fa-database text-brass" />
+              <i className="fa-solid fa-database text-[#9C8951]" />
               <span>Django Admin</span>
             </a>
 
-            <div className="flex items-center gap-2 bg-charcoal/[0.04] px-3 py-1.5 rounded-full border border-warm-gray">
-              <div className="w-2 h-2 rounded-full bg-[#A8BC8F]" />
-              <span className="text-[11px] font-bold text-charcoal hidden xs:block">{user?.username}</span>
+            <div className="flex items-center gap-2 bg-[#EFF4E8] px-3 py-1.5 rounded-full border border-[#A8BC8F]/50">
+              <div className="w-2 h-2 rounded-full bg-[#526A3E]" />
+              <span className="text-[11px] font-bold text-[#2D2D2D] hidden xs:block">{user?.username}</span>
             </div>
 
             <button
               onClick={() => { logout(); navigate('/admin/login'); }}
-              className="lg:hidden p-2 text-charcoal/45 hover:text-[#D69151] transition-colors rounded-lg hover:bg-charcoal/5 cursor-pointer"
+              className="lg:hidden p-2 text-charcoal/45 hover:text-[#BA6F2F] transition-colors rounded-lg hover:bg-[#FAF8F5] cursor-pointer"
               title="Sign Out"
             >
               <i className="fa-solid fa-right-from-bracket" />
@@ -254,7 +254,7 @@ export const AdminLayout: React.FC = () => {
         </main>
 
         {/* ─── MOBILE BOTTOM TAB BAR ─── */}
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#EFE8E2]/96 backdrop-blur-md border-t border-warm-gray flex items-stretch shadow-[0_-4px_20px_rgba(45,45,45,0.08)]">
+        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/96 backdrop-blur-md border-t border-[#E7DFD6] flex items-stretch shadow-[0_-4px_20px_rgba(45,45,45,0.06)]">
           {mobileTabItems.map((item) => {
             const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
             return (
@@ -262,7 +262,7 @@ export const AdminLayout: React.FC = () => {
                 key={item.path}
                 to={item.path}
                 className={`relative flex-1 flex flex-col items-center justify-center py-2.5 gap-1 text-center transition-colors ${
-                  isActive ? 'text-brass' : 'text-charcoal/40 hover:text-charcoal'
+                  isActive ? 'text-[#9C8951]' : 'text-charcoal/45 hover:text-charcoal'
                 }`}
               >
                 {isActive && (

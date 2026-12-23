@@ -39,7 +39,7 @@ export const CustomerRegister: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 md:py-24 px-4 sm:px-6 md:px-8 bg-[#EFE8E2] relative overflow-hidden font-sans">
+    <div className="min-h-screen flex items-center justify-center py-12 md:py-24 px-4 sm:px-6 md:px-8 bg-[#FAF8F5] relative overflow-hidden font-sans">
       
       {/* Editorial Luxury Ambient Background Glows */}
       <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,_rgba(194,178,128,0.22)_0%,_transparent_70%)] pointer-events-none" />
@@ -90,8 +90,8 @@ export const CustomerRegister: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column: Clean Register Form */}
-        <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-[#EFE8E2] relative">
+        {/* Right Column: Crisp White Register Form */}
+        <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-white relative">
           
           {/* Top gold accent line for registry column */}
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-brass/40 to-transparent lg:hidden" />
@@ -103,8 +103,8 @@ export const CustomerRegister: React.FC = () => {
             
             {/* Header */}
             <div className="text-center lg:text-left space-y-1.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass/20 border border-brass/35 text-charcoal text-[9px] font-bold uppercase tracking-wider mb-1">
-                <UserPlus className="w-3 h-3 text-brass" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F0E3] border border-[#C2B280]/40 text-[#8E7B47] text-[9px] font-bold uppercase tracking-wider mb-1">
+                <UserPlus className="w-3 h-3 text-[#9C8951]" />
                 <span>Customer Registry</span>
               </div>
               <h1 className="font-brand text-2xl md:text-3xl text-charcoal tracking-tight font-normal">Join Kuduchee</h1>
@@ -124,7 +124,7 @@ export const CustomerRegister: React.FC = () => {
                     name="first_name"
                     type="text"
                     placeholder="Enter first name"
-                    className="w-full rounded-xl px-4 py-3 text-xs bg-charcoal/[0.04] border border-warm-gray/60 focus:outline-none focus:border-brass transition-colors font-light text-charcoal"
+                    className="w-full rounded-xl px-4 py-3 text-xs bg-[#FAF8F5] border border-[#E7DFD6] focus:bg-white focus:outline-none focus:border-[#C2B280] transition-colors font-light text-charcoal"
                   />
                 </div>
                 <div className="space-y-1">
@@ -135,7 +135,7 @@ export const CustomerRegister: React.FC = () => {
                     name="last_name"
                     type="text"
                     placeholder="Enter last name"
-                    className="w-full rounded-xl px-4 py-3 text-xs bg-charcoal/[0.04] border border-warm-gray/60 focus:outline-none focus:border-brass transition-colors font-light text-charcoal"
+                    className="w-full rounded-xl px-4 py-3 text-xs bg-[#FAF8F5] border border-[#E7DFD6] focus:bg-white focus:outline-none focus:border-[#C2B280] transition-colors font-light text-charcoal"
                   />
                 </div>
               </div>
@@ -148,8 +148,8 @@ export const CustomerRegister: React.FC = () => {
                   name="username"
                   type="text"
                   placeholder="Choose unique username"
-                  className={`w-full rounded-xl px-4 py-3 text-xs bg-charcoal/[0.04] border focus:outline-none focus:border-brass transition-colors font-light text-charcoal ${
-                    errors.username ? 'border-error/60' : 'border-warm-gray/60'
+                  className={`w-full rounded-xl px-4 py-3 text-xs bg-[#FAF8F5] border focus:bg-white focus:outline-none focus:border-[#C2B280] transition-colors font-light text-charcoal ${
+                    errors.username ? 'border-error/60' : 'border-[#E7DFD6]'
                   }`}
                 />
                 {errors.username && (

@@ -140,8 +140,8 @@ export const AdminInquiries: React.FC = () => {
               onClick={() => setActiveTab(tab.key as FilterTab)}
               className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border cursor-pointer ${
                 activeTab === tab.key
-                  ? 'bg-brass text-charcoal border-brass shadow-sm'
-                  : 'bg-porcelain/40 text-mid-gray border-warm-gray/40 hover:text-charcoal'
+                  ? 'bg-[#2D2D2D] text-white border-[#2D2D2D] shadow-sm'
+                  : 'bg-white text-[#6B645C] border-[#E7DFD6] hover:border-[#C2B280] hover:text-charcoal'
               }`}
             >
               {tab.label} ({tab.count})
@@ -156,7 +156,7 @@ export const AdminInquiries: React.FC = () => {
             placeholder="Search name, email, message…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-porcelain/50 border border-warm-gray/40 rounded-xl pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-brass"
+            className="w-full bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl pl-9 pr-3 py-2 text-xs focus:bg-white focus:outline-none focus:border-[#C2B280]"
           />
         </div>
       </div>
@@ -222,7 +222,7 @@ export const AdminInquiries: React.FC = () => {
                 </span>
               </div>
 
-              <p className="text-xs text-charcoal/85 bg-porcelain/40 border border-warm-gray/30 rounded-xl p-4 leading-relaxed whitespace-pre-line">
+              <p className="text-xs text-charcoal/85 bg-[#FAF8F5] border border-[#E7DFD6] rounded-xl p-4 leading-relaxed whitespace-pre-line">
                 {inq.message}
               </p>
 
