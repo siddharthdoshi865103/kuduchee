@@ -187,8 +187,8 @@ export const Shop: React.FC = () => {
             search: debouncedSearch || undefined,
             ordering: section === 'new-arrivals' ? '-created_at' : (ordering || undefined),
             badge: section === 'best-sellers' ? 'Best Seller' :
-                   section === 'new-arrivals' ? 'New Arrival' :
-                   section === 'exclusive' ? 'Exclusive' : undefined,
+              section === 'new-arrivals' ? 'New Arrival' :
+                section === 'exclusive' ? 'Exclusive' : undefined,
           }),
         ]);
         setCategories(cats);
@@ -245,9 +245,9 @@ export const Shop: React.FC = () => {
       <SEO
         title={
           isExclusive ? '✦ Exclusive Studio Collection — Kuduchee (Kudu Chee)' :
-          isBestSeller ? 'Best Sellers Crockery & Porcelain — Kuduchee (Kudu Chee)' :
-          isNewArrivals ? 'New Studio Arrivals — Kuduchee (Kudu Chee)' :
-          'Shop Artisan Porcelain & Ceramic Tableware — Kuduchee (Kudu Chee)'
+            isBestSeller ? 'Best Sellers Crockery & Porcelain — Kuduchee (Kudu Chee)' :
+              isNewArrivals ? 'New Studio Arrivals — Kuduchee (Kudu Chee)' :
+                'Shop Artisan Porcelain & Ceramic Tableware — Kuduchee (Kudu Chee)'
         }
         description="Explore Kuduchee (Kudu Chee) studio collection. Handcrafted 1280°C high-fired porcelain dinner sets, quarter plates, serving bowls & ceramic coffee mugs by Anil Panda."
         canonicalUrl="https://kuduchee.in/shop"
@@ -288,7 +288,7 @@ export const Shop: React.FC = () => {
             </>
           )}
 
-          <div className="relative z-10 max-w-screen-xl mx-auto px-4 md:px-8 lg:px-16 py-12 md:py-16">
+          <div className="relative z-10 max-w-screen-xl mx-auto px-4 md:px-8 lg:px-16 py-12 md:py-16 flex items-center justify-between gap-8">
             <div className="max-w-2xl space-y-5">
               {/* Section Badge */}
               <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[9px] font-extrabold uppercase tracking-[0.2em] border ${theme.heroBadgeClass}`}>
@@ -344,21 +344,34 @@ export const Shop: React.FC = () => {
                 )}
               </div>
             </div>
+
+            <img
+              src={isExclusive ? '/logos/emblem-brass.png' : '/logos/emblem-light.png'}
+              alt="Kuduchee Studio Seal"
+              className="hidden md:block h-36 lg:h-40 w-auto object-contain opacity-80 shrink-0"
+            />
           </div>
 
           {/* Bottom edge fade */}
           <div className={`absolute bottom-0 left-0 right-0 h-16 pointer-events-none ${
             isExclusive ? 'bg-gradient-to-t from-[#2D2D2D] to-transparent' :
             'bg-gradient-to-t from-[#EFE8E2] to-transparent'
-          }`} />
+            }`} />
         </div>
       ) : (
         /* Default Shop header — simple warm banner */
         <div className="max-w-screen-xl mx-auto px-4 md:px-8 lg:px-16 pt-6 md:pt-12">
-          <div className="border-b border-warm-gray/40 pb-4 md:pb-6">
-            <span className="text-label block mb-1">Explore Studio Ceramics</span>
-            <h1 className="font-brand text-3xl md:text-4xl lg:text-5xl text-charcoal">{theme.heroTitle}</h1>
-            <p className="text-xs text-mid-gray mt-1.5 font-light">{theme.heroSubtitle}</p>
+          <div className="border-b border-warm-gray/40 pb-4 md:pb-6 flex items-end justify-between gap-4">
+            <div>
+              <span className="text-label block mb-1">Explore Studio Ceramics</span>
+              <h1 className="font-brand text-3xl md:text-4xl lg:text-5xl text-charcoal">{theme.heroTitle}</h1>
+              <p className="text-xs text-mid-gray mt-1.5 font-light">{theme.heroSubtitle}</p>
+            </div>
+            <img
+              src="/logos/secondary-brass.png"
+              alt="Kuduchee"
+              className="hidden sm:block h-7 w-auto object-contain opacity-85 shrink-0"
+            />
           </div>
         </div>
       )}
@@ -376,9 +389,8 @@ export const Shop: React.FC = () => {
             <div className="flex items-center gap-2 md:flex-wrap pb-1 md:pb-0 min-w-max md:min-w-0">
               <button
                 onClick={() => handleCategorySelect('')}
-                className={`px-4 md:px-5 py-2 md:py-2.5 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-wider transition-all border whitespace-nowrap cursor-pointer ${
-                  !selectedCategorySlug ? theme.pillActive : theme.pillInactive
-                }`}
+                className={`px-4 md:px-5 py-2 md:py-2.5 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-wider transition-all border whitespace-nowrap cursor-pointer ${!selectedCategorySlug ? theme.pillActive : theme.pillInactive
+                  }`}
               >
                 All Items
               </button>
@@ -389,9 +401,8 @@ export const Shop: React.FC = () => {
                   <button
                     key={cat.id}
                     onClick={() => handleCategorySelect(cat.slug)}
-                    className={`px-4 md:px-5 py-2 md:py-2.5 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-wider transition-all border whitespace-nowrap cursor-pointer ${
-                      isSelected ? theme.pillActive : theme.pillInactive
-                    }`}
+                    className={`px-4 md:px-5 py-2 md:py-2.5 rounded-full text-[11px] md:text-xs font-bold uppercase tracking-wider transition-all border whitespace-nowrap cursor-pointer ${isSelected ? theme.pillActive : theme.pillInactive
+                      }`}
                   >
                     {cat.name} ({cat.product_count})
                   </button>
@@ -411,11 +422,10 @@ export const Shop: React.FC = () => {
                 <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray shrink-0">Series:</span>
                 <button
                   onClick={() => handleSubCategorySelect('')}
-                  className={`px-3 py-1 rounded-full text-[10px] font-semibold transition-all border whitespace-nowrap cursor-pointer ${
-                    !selectedSubCategorySlug
-                      ? 'bg-charcoal text-white border-charcoal'
-                      : 'bg-porcelain text-mid-gray border-warm-gray/40 hover:border-charcoal hover:text-charcoal'
-                  }`}
+                  className={`px-3 py-1 rounded-full text-[10px] font-semibold transition-all border whitespace-nowrap cursor-pointer ${!selectedSubCategorySlug
+                    ? 'bg-charcoal text-white border-charcoal'
+                    : 'bg-porcelain text-mid-gray border-warm-gray/40 hover:border-charcoal hover:text-charcoal'
+                    }`}
                 >
                   All {activeCatObj?.name}
                 </button>
@@ -425,11 +435,10 @@ export const Shop: React.FC = () => {
                     <button
                       key={sub.id}
                       onClick={() => handleSubCategorySelect(sub.slug)}
-                      className={`px-3 py-1 rounded-full text-[10px] font-semibold transition-all border whitespace-nowrap cursor-pointer ${
-                        isSubSelected
-                          ? 'bg-brass text-charcoal font-bold border-brass shadow-xs'
-                          : 'bg-porcelain text-mid-gray border-warm-gray/40 hover:border-brass hover:text-charcoal'
-                      }`}
+                      className={`px-3 py-1 rounded-full text-[10px] font-semibold transition-all border whitespace-nowrap cursor-pointer ${isSubSelected
+                        ? 'bg-brass text-charcoal font-bold border-brass shadow-xs'
+                        : 'bg-porcelain text-mid-gray border-warm-gray/40 hover:border-brass hover:text-charcoal'
+                        }`}
                     >
                       {sub.name}
                     </button>

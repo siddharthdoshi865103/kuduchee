@@ -91,7 +91,7 @@ export const StorefrontLayout: React.FC = () => {
       {/* ─── TOP ANNOUNCEMENT TICKER BAR (Synced from Admin Settings) ─── */}
       <div className="bg-[#2D2D2D] text-[#EFE8E2] border-b border-brass/30 py-2 px-4 text-center relative z-50">
         <p className="text-[10px] md:text-[11px] font-medium tracking-[0.16em] uppercase flex items-center justify-center gap-2 truncate">
-          <Sparkles className="w-3 h-3 text-brass shrink-0" />
+          <img src="/logos/logomark-brass.png" alt="" className="w-4 h-4 object-contain shrink-0" />
           <span className="truncate">
             {siteSettings?.ticker_text ||
               '100% Damage Replacement Guarantee · Handcrafted in Small Batches · 1280°C High-Fired Porcelain · Lead-Free & Food Safe'}
@@ -110,9 +110,9 @@ export const StorefrontLayout: React.FC = () => {
                 className="group flex items-center"
               >
                 <img
-                  src="/kuduchee-logo-dark.png"
+                  src="/logos/secondary-dark.png"
                   alt="Kuduchee"
-                  className="h-7 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                  className="h-6 md:h-8 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                 />
               </Link>
             </div>
@@ -425,7 +425,7 @@ export const StorefrontLayout: React.FC = () => {
 
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1 space-y-4">
-            <img src="/kuduchee-logo-transparent.png" alt="Kuduchee" className="h-12 w-auto object-contain" />
+            <img src="/logos/primary-light.png" alt="Kuduchee" className="h-14 w-auto object-contain" />
             <p className="text-xs text-warm-white/70 leading-relaxed font-light">
               Designing Experiences Around Every Meal. Thoughtful homeware inspired by Indian traditions &amp; contemporary living.
             </p>
@@ -498,11 +498,16 @@ export const StorefrontLayout: React.FC = () => {
           </div>
         </div>
 
-        <div className="max-w-screen-xl mx-auto px-6 md:px-12 pt-6 md:pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] text-warm-white/50">
+        <div className="max-w-screen-xl mx-auto px-6 md:px-12 pt-6 md:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-warm-white/55">
           <p>© {new Date().getFullYear()} Kuduchee (Kaviz Creations Private Limited). All rights reserved.</p>
-          <div className="flex items-center gap-4 md:gap-6 mt-3 sm:mt-0">
+          <div className="flex items-center gap-4 md:gap-5">
             <span>UPI / QR Code &amp; Razorpay Ready</span>
             <span>Made with Care in India</span>
+            <img
+              src="/logos/emblem-brass.png"
+              alt="Kuduchee — Serve What You Deserve"
+              className="h-11 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+            />
           </div>
         </div>
       </footer>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { MapPin, Phone, Mail, Clock, Send, Sparkles } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { SEO } from '../../../components/SEO';
 import { siteService, type SiteSettingsData } from '../../../services/siteService';
 
@@ -66,8 +66,8 @@ export const ContactUs: React.FC = () => {
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-warm-white border border-warm-gray/60 rounded-2xl p-6 shadow-sm space-y-6">
             <div className="flex items-center gap-3 pb-4 border-b border-warm-gray/30">
-              <div className="w-10 h-10 rounded-full bg-brass/15 text-brass flex items-center justify-center font-bold">
-                <Sparkles className="w-5 h-5 text-brass" />
+              <div className="w-11 h-11 rounded-full bg-brass/20 border border-brass/35 flex items-center justify-center shrink-0">
+                <img src="/logos/logomark-dark.png" alt="Kuduchee" className="w-6 h-6 object-contain" />
               </div>
               <div>
                 <h3 className="font-brand text-lg text-charcoal">Kuduchee Studio</h3>

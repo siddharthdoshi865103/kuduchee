@@ -281,7 +281,7 @@ export const Home: React.FC = () => {
             'name': 'Kuduchee',
             'alternateName': ['Kudu Chee', 'Kuduchee Studio', 'Kaviz Creations Private Limited'],
             'url': 'https://kuduchee.in/',
-            'logo': 'https://kuduchee.in/kuduchee-logo-dark.png',
+            'logo': 'https://kuduchee.in/logos/primary-dark.png',
             'founder': { '@type': 'Person', 'name': 'Anil Panda' },
             'contactPoint': {
               '@type': 'ContactPoint',
@@ -317,7 +317,7 @@ export const Home: React.FC = () => {
             '@type': 'LocalBusiness',
             'name': 'Kuduchee Studio',
             'alternateName': 'Kudu Chee',
-            'image': 'https://kuduchee.in/kuduchee-logo.jpg',
+            'image': 'https://kuduchee.in/logos/social-dark.png',
             'url': 'https://kuduchee.in/',
             'telephone': '+91-9599652190',
             'email': 'info@kuduchee.in',
@@ -779,6 +779,7 @@ export const Home: React.FC = () => {
                 className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-[#2D2D2D]/72 flex flex-col justify-center items-center p-8 text-center text-warm-white">
+                <img src="/logos/emblem-brass.png" alt="Kuduchee Seal" className="h-16 w-auto object-contain mb-3 opacity-90" />
                 <span className="text-[9px] font-bold tracking-[0.3em] text-brass uppercase block mb-2">Our Manifesto</span>
                 <h3 className="font-brand text-2xl md:text-3xl text-warm-white font-light italic leading-snug max-w-sm">
                   "We cannot change the food you eat. We can change the way you experience it."
@@ -802,7 +803,7 @@ export const Home: React.FC = () => {
           
           <div className="flex items-center gap-4 border-b border-warm-gray pb-6 mb-6">
             <div className="w-12 h-12 rounded-full bg-brass/20 text-charcoal flex items-center justify-center shrink-0">
-              <i className="fa-solid fa-sparkles text-lg text-brass" />
+              <img src="/logos/logomark-brass.png" alt="Kuduchee Mark" className="w-7 h-7 object-contain" />
             </div>
             <div>
               <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-brass block">Artisan Guide</span>
@@ -1121,8 +1122,11 @@ export const Home: React.FC = () => {
 
       {/* ─── SHOP @KUDUCHEE INSTAGRAM FEED ─── */}
       <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-6 pb-12">
-        <div className="text-center space-y-1.5">
-          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-brass block">Social Media</span>
+        <div className="text-center space-y-2">
+          <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-charcoal/[0.04] border border-warm-gray">
+            <img src="/logos/social-dark.png" alt="Kuduchee Official" className="w-6 h-6 rounded-full object-cover border border-brass/50" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-brass">Social Media</span>
+          </div>
           <h2 className="font-brand text-2xl md:text-3xl text-charcoal">Shop @kuduchee.official</h2>
           <p className="text-xs text-mid-gray font-light">Tag #KuducheeHome on Instagram to share your dinnerware styling.</p>
         </div>

@@ -64,7 +64,7 @@ export const AdminLayout: React.FC = () => {
       {/* Brand Header */}
       <div className="px-6 py-5 border-b border-warm-gray/30">
         <Link to="/admin/dashboard" className="block" onClick={() => setSidebarOpen(false)}>
-          <img src="/kuduchee-logo-dark.png" alt="Kuduchee Admin" className="h-10 w-auto object-contain mb-1" />
+          <img src="/logos/secondary-dark.png" alt="Kuduchee Admin" className="h-8 w-auto object-contain mb-1.5" />
           <span className="text-[9px] uppercase tracking-[0.3em] text-brass font-bold block">Studio Admin Console</span>
         </Link>
       </div>

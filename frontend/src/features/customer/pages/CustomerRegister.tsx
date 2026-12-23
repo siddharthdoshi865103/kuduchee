@@ -59,7 +59,7 @@ export const CustomerRegister: React.FC = () => {
           {/* Top Branding Block */}
           <div className="relative z-20 space-y-2">
             <Link to="/" className="inline-block hover:opacity-90 transition-opacity">
-              <img src="/kuduchee-logo-transparent.png" alt="Kuduchee" className="h-11 w-auto object-contain" />
+              <img src="/logos/primary-light.png" alt="Kuduchee" className="h-14 w-auto object-contain" />
             </Link>
             <span className="text-[8px] uppercase tracking-[0.4em] text-brass/80 font-bold block leading-none">
               Studio &amp; Craft
@@ -97,6 +97,9 @@ export const CustomerRegister: React.FC = () => {
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-brass/40 to-transparent lg:hidden" />
 
           <div className="space-y-6 max-w-md mx-auto w-full">
+            <Link to="/" className="lg:hidden block text-center">
+              <img src="/logos/primary-brass.png" alt="Kuduchee" className="h-12 w-auto object-contain mx-auto mb-1" />
+            </Link>
             
             {/* Header */}
             <div className="text-center lg:text-left space-y-1.5">

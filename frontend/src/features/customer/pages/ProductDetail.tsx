@@ -17,7 +17,6 @@ import {
   Check,
   ShieldCheck,
   Truck,
-  Sparkles,
   Plus,
   Minus,
   ChevronDown,
@@ -393,7 +392,7 @@ export const ProductDetail: React.FC = () => {
           {/* Craft Pillars */}
           <div className="grid grid-cols-3 gap-4 border-y border-warm-gray/40 py-6 text-center text-[11px] text-mid-gray">
             <div className="space-y-1">
-              <Sparkles className="w-4 h-4 text-brass mx-auto" />
+              <img src="/logos/logomark-dark.png" alt="Kuduchee Craft" className="w-4.5 h-4.5 object-contain mx-auto" />
               <span className="font-semibold text-charcoal block">Hand-Thrown</span>
               <span>Gujarat Studio</span>
             </div>

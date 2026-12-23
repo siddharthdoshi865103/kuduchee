@@ -22,9 +22,12 @@ export const OrderSuccess: React.FC = () => {
   }, [order_id]);
 
   return (
-    <div className="max-w-2xl mx-auto px-6 py-20 text-center font-sans animate-fadeUp">
-      <div className="w-20 h-20 bg-brass/10 border-2 border-brass/30 rounded-full flex items-center justify-center mx-auto mb-6 text-brass shadow-md">
-        <CheckCircle2 className="w-10 h-10" />
+    <div className="max-w-2xl mx-auto px-6 py-20 text-center font-sans">
+      <div className="flex items-center justify-center gap-4 mb-6">
+        <div className="w-16 h-16 bg-[#A8BC8F]/25 border-2 border-[#A8BC8F] rounded-full flex items-center justify-center text-charcoal shadow-sm">
+          <CheckCircle2 className="w-8 h-8" />
+        </div>
+        <img src="/logos/emblem-dark.png" alt="Kuduchee Authenticity Seal" className="h-16 w-auto object-contain opacity-85" />
       </div>
 
       <span className="text-label block mb-2">Order Confirmed</span>

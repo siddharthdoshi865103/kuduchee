@@ -48,8 +48,11 @@ const ScrollToTop = () => {
 };
 
 const PageLoader = () => (
-  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 bg-[#EFE8E2] text-charcoal">
-    <div className="w-8 h-8 border-2 border-brass border-t-transparent rounded-full animate-spin" />
+  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3.5 bg-[#EFE8E2] text-charcoal">
+    <div className="relative w-12 h-12 flex items-center justify-center">
+      <div className="absolute inset-0 border-2 border-brass/30 border-t-brass rounded-full animate-spin" />
+      <img src="/logos/logomark-brass.png" alt="Kuduchee" className="w-6 h-6 object-contain" />
+    </div>
     <span className="text-[10px] uppercase tracking-[0.25em] text-mid-gray font-bold">Loading Kuduchee Studio</span>
   </div>
 );

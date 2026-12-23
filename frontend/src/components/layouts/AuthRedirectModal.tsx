@@ -33,6 +33,11 @@ export const AuthRedirectModal: React.FC<AuthRedirectModalProps> = ({ onClose })
             className="absolute inset-0 w-full h-full object-cover filter brightness-[0.45] contrast-[1.05]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#2D2D2D] via-[#2D2D2D]/45 to-transparent" />
+          <img
+            src="/logos/emblem-light.png"
+            alt=""
+            className="absolute -right-2 -bottom-2 h-24 w-auto object-contain opacity-20 pointer-events-none select-none"
+          />
           
           <button 
             onClick={onClose}

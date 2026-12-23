@@ -170,10 +170,15 @@ export const AdminDashboard: React.FC = () => {
       {/* Executive Hero Banner */}
       <div className="bg-[#2D2D2D] text-warm-white rounded-3xl p-6 md:p-8 shadow-xl border border-brass/35 relative overflow-hidden">
         <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brass/15 blur-3xl pointer-events-none" />
+        <img
+          src="/logos/logomark-light.png"
+          alt=""
+          className="hidden lg:block absolute right-72 top-1/2 -translate-y-1/2 h-32 w-auto object-contain opacity-10 pointer-events-none select-none"
+        />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-brass">
-              <Sparkles className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-brass">
+              <img src="/logos/logomark-brass.png" alt="" className="w-4 h-4 object-contain" />
               Studio Overview &amp; Control
             </span>
             <h1 className="font-brand text-2xl md:text-4xl text-warm-white font-normal">

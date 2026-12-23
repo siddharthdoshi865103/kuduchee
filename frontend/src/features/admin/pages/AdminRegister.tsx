@@ -84,7 +84,7 @@ export const AdminRegister: React.FC = () => {
           {/* Logo & Subtitle */}
           <div className="text-center space-y-3">
             <Link to="/" className="inline-block hover:opacity-90 transition-opacity">
-              <img src="/kuduchee-logo-transparent.png" alt="Kuduchee Admin" className="h-11 w-auto object-contain mx-auto" />
+              <img src="/logos/primary-light.png" alt="Kuduchee Admin" className="h-14 w-auto object-contain mx-auto" />
             </Link>
             <span className="block text-[8px] uppercase tracking-[0.45em] text-brass font-semibold">
               Admin Control Console

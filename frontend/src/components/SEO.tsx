@@ -15,7 +15,7 @@ export const SEO: React.FC<SEOProps> = ({
   description = 'Kuduchee (Kudu Chee) by Anil Panda & Kaviz Creations Private Limited — Premium 1280°C high-fired porcelain dinnerware, ceramic dinner sets, serving bowls & artisan mugs inspired by Indian heritage.',
   keywords = 'Kuduchee, Kudu Chee, Anil Panda, kuduchee.in, Kaviz Creations Private Limited, Kuduchee Studio, porcelain dinnerware, ceramic dinner sets India, handcrafted pottery, high fired porcelain, luxury tableware, porcelain plates, ceramic bowls, porcelain mugs',
   canonicalUrl = 'https://kuduchee.in/',
-  ogImage = 'https://kuduchee.in/kuduchee-logo.jpg',
+  ogImage = 'https://kuduchee.in/logos/social-dark.png',
   ogType = 'website',
   jsonLd,
 }) => {
@@ -84,7 +84,7 @@ export const SEO: React.FC<SEOProps> = ({
         'name': 'Kuduchee',
         'alternateName': ['Kudu Chee', 'Kuduchee Studio', 'Kaviz Creations Private Limited'],
         'url': 'https://kuduchee.in/',
-        'logo': 'https://kuduchee.in/kuduchee-logo-dark.png',
+        'logo': 'https://kuduchee.in/logos/primary-dark.png',
         'founder': {
           '@type': 'Person',
           'name': 'Anil Panda'

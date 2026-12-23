@@ -22,25 +22,33 @@ export const AboutUs: React.FC = () => {
           className="absolute inset-0 w-full h-full object-cover filter brightness-[0.6] contrast-[1.05] z-0"
         />
 
-        <div className="relative z-20 max-w-screen-xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 bg-brass/20 border border-brass/40 px-4 py-1.5 rounded-full text-brass text-[11px] font-bold uppercase tracking-widest backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Kuduchee Brand Ideology</span>
+        <div className="relative z-20 max-w-screen-xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+          <div className="space-y-6 max-w-3xl">
+            <div className="inline-flex items-center gap-2 bg-brass/20 border border-brass/40 px-4 py-1.5 rounded-full text-brass text-[11px] font-bold uppercase tracking-widest backdrop-blur-md">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Kuduchee Brand Ideology</span>
+            </div>
+
+            <h1 className="font-brand text-4xl md:text-6xl text-warm-white leading-tight">
+              Designing Experiences Around Every Meal.
+            </h1>
+
+            <p className="text-base md:text-lg font-light text-warm-white/85 max-w-2xl leading-relaxed">
+              While food nourishes the body, the experience surrounding it nourishes the soul. Kuduchee creates thoughtful homeware that transforms everyday eating into lasting memories.
+            </p>
+
+            <div className="pt-2 flex items-center gap-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-brass px-4 py-2 bg-warm-white/10 rounded-xl border border-warm-white/15">
+                "Serve What You Deserve."
+              </span>
+            </div>
           </div>
 
-          <h1 className="font-brand text-4xl md:text-6xl text-warm-white max-w-4xl leading-tight">
-            Designing Experiences Around Every Meal.
-          </h1>
-
-          <p className="text-base md:text-lg font-light text-warm-white/85 max-w-2xl leading-relaxed">
-            While food nourishes the body, the experience surrounding it nourishes the soul. Kuduchee creates thoughtful homeware that transforms everyday eating into lasting memories.
-          </p>
-
-          <div className="pt-2 flex items-center gap-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-brass px-4 py-2 bg-warm-white/10 rounded-xl border border-warm-white/15">
-              "Serve What You Deserve."
-            </span>
-          </div>
+          <img
+            src="/logos/emblem-light.png"
+            alt="Kuduchee — Serve What You Deserve"
+            className="hidden lg:block h-44 w-auto object-contain opacity-85 shrink-0"
+          />
         </div>
       </section>
 
@@ -220,6 +228,7 @@ export const AboutUs: React.FC = () => {
 
       {/* ─── BRAND MANIFESTO & CTA ─── */}
       <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 text-center space-y-8 py-10">
+        <img src="/logos/emblem-dark.png" alt="Kuduchee Emblem" className="h-20 w-auto object-contain mx-auto opacity-85" />
         <div className="max-w-3xl mx-auto space-y-4">
           <span className="text-label block">Brand Manifesto &amp; Promise</span>
           <h2 className="font-brand text-3xl md:text-5xl text-charcoal">
