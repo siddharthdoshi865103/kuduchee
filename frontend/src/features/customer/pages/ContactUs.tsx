@@ -44,7 +44,7 @@ export const ContactUs: React.FC = () => {
   };
 
   return (
-    <div className="animate-fadeIn font-sans text-charcoal space-y-12 py-8 md:py-12 px-4 md:px-12 max-w-screen-xl mx-auto">
+    <div className="font-sans text-charcoal space-y-12 py-8 md:py-12 px-4 md:px-12 max-w-screen-xl mx-auto">
       <SEO
         title="Contact Kuduchee Studio (Kudu Chee) — Customer Support & Inquiry"
         description="Contact Kuduchee (Kudu Chee) Studio by Kaviz Creations Private Limited. Studio Phone: +91 9599652190, Email: info@kuduchee.in, Website: www.kuduchee.in, Ashram Road, Ahmedabad."
@@ -124,16 +124,16 @@ export const ContactUs: React.FC = () => {
             href="https://wa.me/919599652190?text=Hello%20Kuduchee%20Studio!%20I%20have%20an%20inquiry."
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#25D366]/10 border border-[#25D366]/30 rounded-2xl p-5 flex items-center justify-between gap-4 text-charcoal hover:bg-[#25D366]/20 transition-all shadow-sm group"
+            className="bg-[#A8BC8F]/20 border border-[#A8BC8F]/60 rounded-2xl p-5 flex items-center justify-between gap-4 text-charcoal hover:bg-[#A8BC8F]/35 transition-colors shadow-sm group"
           >
             <div className="flex items-center gap-3">
-              <i className="fa-brands fa-whatsapp text-2xl text-[#25D366]" />
+              <i className="fa-brands fa-whatsapp text-2xl text-charcoal" />
               <div>
                 <span className="text-xs font-bold block">Instant WhatsApp Support</span>
                 <span className="text-[11px] text-mid-gray">Chat directly with our studio representative</span>
               </div>
             </div>
-            <span className="text-xs font-bold text-[#25D366] group-hover:translate-x-1 transition-transform">
+            <span className="text-xs font-bold text-charcoal group-hover:translate-x-1 transition-transform">
               Chat →
             </span>
           </a>

@@ -72,31 +72,32 @@ const STATUS_TO_STEP: Record<string, number> = {
 };
 
 const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
-  PENDING_VERIFICATION: { label: 'Awaiting Verification', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
-  APPROVED:             { label: 'Payment Verified',      cls: 'bg-blue-50 text-blue-700 border-blue-200' },
-  PROCESSING:           { label: 'Studio Processing',     cls: 'bg-purple-50 text-purple-700 border-purple-200' },
-  SHIPPED:              { label: 'Shipped',               cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-  OUT_FOR_DELIVERY:     { label: 'Out for Delivery',      cls: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
-  DELIVERED:            { label: 'Delivered',             cls: 'bg-green-50 text-green-700 border-green-200' },
-  CANCEL_REQUESTED:     { label: 'Cancel Requested',      cls: 'bg-amber-100 text-amber-900 border-amber-300 font-bold' },
-  CANCELLED:            { label: 'Cancelled',             cls: 'bg-gray-100 text-gray-700 border-gray-300' },
-  REFUND_PROCESSED:     { label: 'Refund Processed',      cls: 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold' },
-  REJECTED:             { label: 'Rejected',              cls: 'bg-red-50 text-red-700 border-red-200' },
+  PENDING_VERIFICATION: { label: 'Awaiting Verification', cls: 'bg-[#D69151]/20 text-charcoal border-[#D69151]/55' },
+  APPROVED:             { label: 'Payment Verified',      cls: 'bg-[#A8BC8F]/25 text-charcoal border-[#A8BC8F]/60' },
+  PROCESSING:           { label: 'Studio Processing',     cls: 'bg-[#C2B280]/25 text-charcoal border-[#C2B280]/60' },
+  SHIPPED:              { label: 'Shipped',               cls: 'bg-[#C2B280] text-charcoal border-[#C2B280]' },
+  OUT_FOR_DELIVERY:     { label: 'Out for Delivery',      cls: 'bg-[#D69151] text-warm-white border-[#D69151]' },
+  DELIVERED:            { label: 'Delivered',             cls: 'bg-[#A8BC8F] text-charcoal border-[#A8BC8F]' },
+  CANCEL_REQUESTED:     { label: 'Cancel Requested',      cls: 'bg-[#CEAA9D]/35 text-charcoal border-[#CEAA9D] font-bold' },
+  CANCELLED:            { label: 'Cancelled',             cls: 'bg-charcoal/10 text-charcoal border-charcoal/25' },
+  REFUND_PROCESSED:     { label: 'Refund Processed',      cls: 'bg-[#A8BC8F]/30 text-charcoal border-[#A8BC8F] font-bold' },
+  REJECTED:             { label: 'Rejected',              cls: 'bg-[#CEAA9D]/45 text-charcoal border-[#CEAA9D]' },
 };
 
 /* ─── Tracking Stepper Component ───────────────────────────────────────────── */
 const OrderTracker: React.FC<{ status: string }> = ({ status }) => {
   const currentStep = STATUS_TO_STEP[status] ?? 1;
+  const progressPct = ((currentStep - 1) / (TRACKING_STEPS.length - 1)) * 100;
 
   return (
     <div className="relative">
-      {/* Connecting line behind steps */}
-      <div className="absolute top-[18px] left-0 right-0 h-0.5 bg-warm-gray/30 z-0 mx-8 hidden sm:block" />
-      {/* Filled progress line */}
-      <div
-        className="absolute top-[18px] left-0 h-0.5 bg-brass z-0 mx-8 hidden sm:block transition-all duration-700 ease-in-out"
-        style={{ width: `calc(${((currentStep - 1) / (TRACKING_STEPS.length - 1)) * 100}% - 0px)` }}
-      />
+      {/* Connecting track aligned cleanly across step centers */}
+      <div className="absolute top-[18px] left-8 right-8 h-0.5 bg-charcoal/15 z-0 hidden sm:block overflow-hidden rounded-full">
+        <div
+          className="h-full bg-brass transition-[width] duration-700 ease-in-out"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
 
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-y-6 gap-x-2 relative z-10">
         {TRACKING_STEPS.map((step, idx) => {
@@ -109,16 +110,13 @@ const OrderTracker: React.FC<{ status: string }> = ({ status }) => {
             <div key={step.status} className="flex flex-col items-center text-center gap-2">
               {/* Icon Circle */}
               <div className="relative">
-                {isCurrent && (
-                  <span className="absolute inset-0 rounded-full animate-ping bg-brass/30 z-0" />
-                )}
                 <div
-                  className={`relative z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-500 border-2 ${
+                  className={`relative z-10 w-9 h-9 rounded-full flex items-center justify-center transition-[transform,background-color,border-color,box-shadow] duration-300 border-2 ${
                     isCurrent
-                      ? 'bg-brass border-brass text-charcoal shadow-lg shadow-brass/30 scale-110'
+                      ? 'bg-brass border-brass text-charcoal shadow-md shadow-brass/35 ring-4 ring-brass/20 scale-105'
                       : isDone
                       ? 'bg-charcoal border-charcoal text-warm-white'
-                      : 'bg-warm-white border-warm-gray/40 text-mid-gray/40'
+                      : 'bg-warm-white border-warm-gray text-mid-gray/50'
                   }`}
                 >
                   <StepIcon className="w-4 h-4" />
@@ -265,7 +263,7 @@ export const OrderHistory: React.FC = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-8 md:py-12 animate-fadeIn font-sans">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-8 md:py-12 font-sans text-charcoal">
       {/* Page Header */}
       <div className="border-b border-warm-gray/40 pb-6 mb-8">
         <h1 className="font-brand text-3xl md:text-4xl text-charcoal mb-1">My Orders</h1>
@@ -327,29 +325,29 @@ export const OrderHistory: React.FC = () => {
 
                 {/* ── Cancellation & Refund Info Box ── */}
                 {isCancelledState ? (
-                  <div className="mx-5 md:mx-7 my-5 bg-amber-500/10 border border-amber-500/30 rounded-xl p-5 space-y-3">
+                  <div className="mx-5 md:mx-7 my-5 bg-[#CEAA9D]/20 border border-[#CEAA9D]/60 rounded-xl p-5 space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
-                        <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-charcoal">
+                        <AlertTriangle className="w-4 h-4 text-[#D69151] shrink-0" />
                         <span>
                           {ord.status === 'CANCEL_REQUESTED' && 'Cancellation & Refund Requested'}
                           {ord.status === 'CANCELLED' && 'Order Cancelled'}
                           {ord.status === 'REFUND_PROCESSED' && 'Refund Successfully Processed'}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-500/20 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[10px] font-mono font-bold text-charcoal bg-[#CEAA9D]/35 px-2.5 py-0.5 rounded-full">
                         {ord.status}
                       </span>
                     </div>
 
                     {ord.cancellation_reason && (
-                      <p className="text-xs text-amber-900/90 font-light">
+                      <p className="text-xs text-charcoal/85 font-light">
                         <strong>Reason for cancellation:</strong> "{ord.cancellation_reason}"
                       </p>
                     )}
 
                     {ord.refund_bank_details && (
-                      <div className="bg-warm-white/80 p-3 rounded-lg border border-amber-500/20 text-xs space-y-1 text-charcoal">
+                      <div className="bg-warm-white p-3 rounded-lg border border-brass/30 text-xs space-y-1 text-charcoal">
                         <span className="font-bold text-[10px] uppercase tracking-wider text-brass block mb-1">
                           Submitted Refund Bank Details:
                         </span>
@@ -371,22 +369,22 @@ export const OrderHistory: React.FC = () => {
                     )}
 
                     {ord.refund_transaction_ref && (
-                      <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-900 space-y-0.5">
+                      <div className="bg-[#A8BC8F]/25 border border-[#A8BC8F]/60 rounded-lg p-3 text-xs text-charcoal space-y-0.5">
                         <span className="font-bold block">Refund Reference UTR / Transaction ID:</span>
-                        <span className="font-mono font-bold text-emerald-700">{ord.refund_transaction_ref}</span>
-                        {ord.refund_notes && <p className="text-emerald-800 font-light mt-1">{ord.refund_notes}</p>}
+                        <span className="font-mono font-bold text-charcoal">{ord.refund_transaction_ref}</span>
+                        {ord.refund_notes && <p className="text-charcoal/80 font-light mt-1">{ord.refund_notes}</p>}
                       </div>
                     )}
                   </div>
                 ) : isRejected ? (
                   /* Rejection Box */
-                  <div className="mx-5 md:mx-7 my-5 bg-red-50 border border-red-200 rounded-xl p-5 space-y-2">
-                    <div className="flex items-center gap-2 font-bold text-red-700 text-xs uppercase tracking-wider">
-                      <XCircle className="w-4 h-4 shrink-0" />
+                  <div className="mx-5 md:mx-7 my-5 bg-[#CEAA9D]/30 border border-[#CEAA9D] rounded-xl p-5 space-y-2">
+                    <div className="flex items-center gap-2 font-bold text-charcoal text-xs uppercase tracking-wider">
+                      <XCircle className="w-4 h-4 text-[#D69151] shrink-0" />
                       <span>Payment Rejected by Studio</span>
                     </div>
                     {ord.rejection_reason && (
-                      <p className="text-xs text-red-700/90 font-light">
+                      <p className="text-xs text-charcoal/85 font-light">
                         <strong>Reason:</strong> "{ord.rejection_reason}"
                       </p>
                     )}
@@ -431,10 +429,10 @@ export const OrderHistory: React.FC = () => {
 
                 {/* ── Courier Tracking Info (if shipped) ── */}
                 {ord.tracking_number && (
-                  <div className="mx-5 md:mx-7 mb-4 bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex items-center gap-3 text-xs text-indigo-900">
-                    <MapPin className="w-4 h-4 text-indigo-500 shrink-0" />
+                  <div className="mx-5 md:mx-7 mb-4 bg-[#C2B280]/15 border border-[#C2B280]/45 rounded-xl p-4 flex items-center gap-3 text-xs text-charcoal">
+                    <MapPin className="w-4 h-4 text-brass shrink-0" />
                     <div>
-                      <p className="font-bold uppercase tracking-wider text-[10px] text-indigo-600 mb-0.5">
+                      <p className="font-bold uppercase tracking-wider text-[10px] text-brass mb-0.5">
                         Courier Tracking
                       </p>
                       <p className="font-semibold">
@@ -482,7 +480,7 @@ export const OrderHistory: React.FC = () => {
                     {canCancel && (
                       <button
                         onClick={() => openCancelModal(ord)}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 rounded-xl px-3.5 py-2 transition-all"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-bold text-charcoal bg-[#CEAA9D]/35 border border-[#CEAA9D] hover:bg-[#D69151] hover:text-warm-white rounded-xl px-3.5 py-2 transition-colors cursor-pointer"
                       >
                         <XCircle className="w-3.5 h-3.5" />
                         <span>Cancel &amp; Refund</span>
@@ -621,7 +619,7 @@ export const OrderHistory: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submittingCancel}
-                  className="flex-1 bg-rose-700 text-white rounded-xl py-3 text-xs font-bold uppercase tracking-wider hover:bg-rose-800 transition-all shadow-md disabled:opacity-50"
+                  className="flex-1 bg-[#D69151] text-warm-white rounded-xl py-3 text-xs font-bold uppercase tracking-wider hover:bg-charcoal transition-colors shadow-md disabled:opacity-50 cursor-pointer"
                 >
                   {submittingCancel ? 'Submitting…' : 'Submit Cancellation Request'}
                 </button>

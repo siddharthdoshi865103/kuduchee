@@ -5,6 +5,7 @@ import { useCart } from '../../../context/CartContext';
 import { useWishlist } from '../../../context/WishlistContext';
 import { SEO } from '../../../components/SEO';
 import { StaggerGrid, StaggerItem } from '../../../components/ui/Motion';
+import { safeImageUrl, handleImageError } from '../../../utils/imageFallback';
 import {
   Filter,
   Grid,
@@ -58,94 +59,91 @@ const SECTION_THEMES: Record<string, SectionTheme> = {
     heroTag: 'EXPLORE COLLECTION',
     heroTitle: 'All Studio Ceramics',
     heroSubtitle: 'Browse our complete range of handcrafted porcelain, tableware, and artisan pottery pieces.',
-    heroBg: 'bg-gradient-to-br from-[#F4EFEA] via-[#FAF8F5] to-[#E8E0D5]',
+    heroBg: 'bg-[#EFE8E2]',
     heroOverlay: '',
     heroImage: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80',
     heroIcon: <Search className="w-5 h-5" />,
     heroBadge: 'FULL CATALOG',
     heroBadgeClass: 'bg-charcoal/10 text-charcoal border-charcoal/20',
-    cardBorder: 'border-warm-gray/50 shadow-sm hover:shadow-xl',
-    cardHover: 'hover:border-brass/50',
+    cardBorder: 'border-warm-gray shadow-sm hover:shadow-xl',
+    cardHover: 'hover:border-brass',
     cardBadge: '',
     cardBadgeClass: 'bg-brass text-charcoal',
     btnClass: 'bg-charcoal text-warm-white hover:bg-brass hover:text-charcoal',
     accentColor: 'text-brass',
     pillActive: 'bg-brass text-charcoal border-brass',
-    pillInactive: 'bg-warm-white text-mid-gray border-warm-gray/50 hover:border-charcoal hover:text-charcoal',
-    toolbarClass: 'bg-warm-white border-warm-gray/50',
+    pillInactive: 'bg-warm-white text-mid-gray border-warm-gray hover:border-charcoal hover:text-charcoal',
+    toolbarClass: 'bg-warm-white border-warm-gray',
     gridBg: '',
   },
 
-  /* ── BEST SELLERS: Warm amber & social proof ──
-     Psychology: Orange/amber = enthusiasm, confidence, social validation.
-     Triggers herd instinct — "others love this, I should too." */
-  /* ── BEST SELLERS: Warm Terracotta Orange & Social Validation ── */
+  /* ── BEST SELLERS: Warm Terracotta & Social Validation ── */
   'best-sellers': {
     heroTag: 'MOST LOVED BY COLLECTORS',
     heroTitle: 'Best Seller Collection',
     heroSubtitle: 'The pieces our customers keep coming back for. Handpicked favorites rated 5-stars by over 500+ collectors across India.',
-    heroBg: 'bg-gradient-to-br from-[#2D2D2D] via-[#241E18] to-[#1A1510]',
-    heroOverlay: 'bg-gradient-to-r from-[#D69151]/15 via-transparent to-[#C2B280]/10',
+    heroBg: 'bg-[#2D2D2D]',
+    heroOverlay: 'bg-gradient-to-r from-[#D69151]/20 via-transparent to-[#C2B280]/12',
     heroImage: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80',
     heroIcon: <TrendingUp className="w-5 h-5 text-[#D69151]" />,
     heroBadge: '500+ HAPPY COLLECTORS',
-    heroBadgeClass: 'bg-[#D69151]/20 text-[#D69151] border-[#D69151]/40',
-    cardBorder: 'border-[#D69151]/40 shadow-terracotta-glow',
-    cardHover: 'hover:shadow-[0_8px_30px_-4px_rgba(214,145,81,0.35)] hover:border-[#D69151]',
+    heroBadgeClass: 'bg-[#D69151]/20 text-[#EFE8E2] border-[#D69151]/55',
+    cardBorder: 'border-[#D69151]/45 shadow-terracotta-glow',
+    cardHover: 'hover:shadow-[0_12px_32px_-8px_rgba(214,145,81,0.35)] hover:border-[#D69151]',
     cardBadge: 'BEST SELLER',
     cardBadgeClass: 'bg-[#D69151] text-[#EFE8E2]',
     btnClass: 'btn-terracotta',
     accentColor: 'text-[#D69151]',
     pillActive: 'bg-[#D69151] text-[#EFE8E2] border-[#D69151]',
-    pillInactive: 'bg-[#EFE8E2] text-[#767067] border-[#D8CEC4] hover:border-[#D69151] hover:text-[#D69151]',
-    toolbarClass: 'bg-[#EFE8E2] border-[#D8CEC4]',
+    pillInactive: 'bg-[#EFE8E2] text-[#2D2D2D]/70 border-[#2D2D2D]/20 hover:border-[#D69151] hover:text-[#D69151]',
+    toolbarClass: 'bg-[#EFE8E2] border-[#2D2D2D]/18',
     gridBg: 'bg-gradient-to-b from-[#D69151]/10 to-transparent rounded-3xl p-4 md:p-6',
   },
 
-  /* ── NEW ARRIVALS: Soft Sage Green & Studio Launches ── */
+  /* ── NEW ARRIVALS: Celadon Sage & Studio Launches ── */
   'new-arrivals': {
     heroTag: 'FRESH FROM THE KILN',
     heroTitle: 'New Studio Arrivals',
     heroSubtitle: 'Freshly glazed pieces straight from the 1280°C Ahmedabad kiln. Be the first to own these new creations.',
-    heroBg: 'bg-gradient-to-br from-[#2D2D2D] via-[#1E241C] to-[#121A12]',
-    heroOverlay: 'bg-gradient-to-r from-[#A8BC8F]/15 via-transparent to-[#C2B280]/10',
+    heroBg: 'bg-[#2D2D2D]',
+    heroOverlay: 'bg-gradient-to-r from-[#A8BC8F]/20 via-transparent to-[#C2B280]/12',
     heroImage: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80',
     heroIcon: <Clock className="w-5 h-5 text-[#A8BC8F]" />,
     heroBadge: 'JUST LAUNCHED',
-    heroBadgeClass: 'bg-[#A8BC8F]/20 text-[#A8BC8F] border-[#A8BC8F]/40',
-    cardBorder: 'border-[#A8BC8F]/40 shadow-sage-glow',
-    cardHover: 'hover:shadow-[0_8px_30px_-4px_rgba(168,188,143,0.35)] hover:border-[#A8BC8F]',
+    heroBadgeClass: 'bg-[#A8BC8F]/20 text-[#EFE8E2] border-[#A8BC8F]/55',
+    cardBorder: 'border-[#A8BC8F]/55 shadow-sage-glow',
+    cardHover: 'hover:shadow-[0_12px_32px_-8px_rgba(168,188,143,0.35)] hover:border-[#A8BC8F]',
     cardBadge: 'NEW ARRIVAL',
     cardBadgeClass: 'bg-[#A8BC8F] text-[#2D2D2D]',
     btnClass: 'btn-sage',
     accentColor: 'text-[#A8BC8F]',
     pillActive: 'bg-[#A8BC8F] text-[#2D2D2D] border-[#A8BC8F]',
-    pillInactive: 'bg-[#EFE8E2] text-[#767067] border-[#D8CEC4] hover:border-[#A8BC8F] hover:text-[#A8BC8F]',
-    toolbarClass: 'bg-[#EFE8E2] border-[#D8CEC4]',
-    gridBg: 'bg-gradient-to-b from-[#A8BC8F]/10 to-transparent rounded-3xl p-4 md:p-6',
+    pillInactive: 'bg-[#EFE8E2] text-[#2D2D2D]/70 border-[#2D2D2D]/20 hover:border-[#A8BC8F] hover:text-[#2D2D2D]',
+    toolbarClass: 'bg-[#EFE8E2] border-[#2D2D2D]/18',
+    gridBg: 'bg-gradient-to-b from-[#A8BC8F]/12 to-transparent rounded-3xl p-4 md:p-6',
   },
 
-  /* ── EXCLUSIVE STORE: Deep Obsidian & Kuduchee Olive Gold ── */
+  /* ── EXCLUSIVE STORE: Matte Charcoal & Brass ── */
   'exclusive': {
     heroTag: 'LIMITED EDITION MASTERPIECES',
     heroTitle: 'The Exclusive Store',
     heroSubtitle: 'Bespoke, limited-run clay masterpieces for the discerning collector. Each piece is numbered and comes with a certificate of authenticity.',
-    heroBg: 'bg-gradient-to-br from-[#2D2D2D] via-[#1F1F1F] to-[#141414]',
-    heroOverlay: 'bg-gradient-to-r from-[#C2B280]/15 via-transparent to-[#CEAA9D]/10',
+    heroBg: 'bg-[#2D2D2D]',
+    heroOverlay: 'bg-gradient-to-r from-[#C2B280]/18 via-transparent to-[#CEAA9D]/12',
     heroImage: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=800&q=80',
     heroIcon: <Crown className="w-5 h-5 text-[#C2B280]" />,
     heroBadge: 'COLLECTOR\'S EDITION',
-    heroBadgeClass: 'bg-[#C2B280]/20 text-[#C2B280] border-[#C2B280]/40',
-    cardBorder: 'border-[#C2B280]/40 shadow-brass-glow',
+    heroBadgeClass: 'bg-[#C2B280]/20 text-[#EFE8E2] border-[#C2B280]/50',
+    cardBorder: 'border-[#C2B280]/45 shadow-brass-glow',
     cardHover: 'hover:shadow-[0_12px_45px_-8px_rgba(194,178,128,0.4)] hover:border-[#C2B280]',
     cardBadge: 'EXCLUSIVE BATCH',
     cardBadgeClass: 'bg-[#C2B280] text-[#2D2D2D]',
     btnClass: 'btn-primary',
     accentColor: 'text-[#C2B280]',
     pillActive: 'bg-[#C2B280] text-[#2D2D2D] border-[#C2B280]',
-    pillInactive: 'bg-[#2D2D2D] text-[#EFE8E2]/80 border-[#C2B280]/25 hover:border-[#C2B280] hover:text-[#C2B280]',
-    toolbarClass: 'bg-[#2D2D2D] border-[#C2B280]/25 text-[#EFE8E2]',
-    gridBg: 'bg-gradient-to-b from-[#2D2D2D]/40 to-transparent rounded-3xl p-4 md:p-6',
+    pillInactive: 'bg-[#2D2D2D] text-[#EFE8E2]/80 border-[#C2B280]/30 hover:border-[#C2B280] hover:text-[#C2B280]',
+    toolbarClass: 'bg-[#2D2D2D] border-[#C2B280]/30 text-[#EFE8E2]',
+    gridBg: 'bg-gradient-to-b from-[#C2B280]/8 to-transparent rounded-3xl p-4 md:p-6',
   },
 };
 
@@ -242,7 +240,7 @@ export const Shop: React.FC = () => {
 
   return (
     <div className={`min-h-screen font-sans transition-colors duration-300 ${
-      isExclusive ? 'bg-[#12100E] text-[#EFE8E2]' : 'bg-[#FAF7F3] text-charcoal'
+      isExclusive ? 'bg-[#2D2D2D] text-[#EFE8E2]' : 'bg-[#EFE8E2] text-charcoal'
     }`}>
       <SEO
         title={
@@ -300,34 +298,28 @@ export const Shop: React.FC = () => {
 
               {/* Section Tag */}
               <span className={`block text-[10px] font-bold uppercase tracking-[0.3em] ${
-                isBestSeller ? 'text-amber-400/70' :
-                isNewArrivals ? 'text-emerald-400/70' :
-                'text-[#C2B267]/70'
+                isBestSeller ? 'text-[#D69151]' :
+                isNewArrivals ? 'text-[#A8BC8F]' :
+                'text-[#C2B280]'
               }`}>
                 {theme.heroTag}
               </span>
 
               {/* Title */}
-              <h1 className={`font-brand text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.1] ${
-                isExclusive ? 'text-[#FAF8F5]' : 'text-white'
-              }`}>
+              <h1 className="font-brand text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-[#EFE8E2]">
                 {theme.heroTitle}
               </h1>
 
               {/* Subtitle */}
-              <p className={`text-sm md:text-base leading-relaxed font-light max-w-lg ${
-                isBestSeller ? 'text-amber-100/60' :
-                isNewArrivals ? 'text-emerald-100/60' :
-                'text-[#FAF8F5]/50'
-              }`}>
+              <p className="text-sm md:text-base leading-relaxed font-light max-w-lg text-[#EFE8E2]/75">
                 {theme.heroSubtitle}
               </p>
 
               {/* Trust Signals */}
               <div className={`flex flex-wrap items-center gap-4 pt-2 text-[10px] font-semibold uppercase tracking-wider ${
-                isBestSeller ? 'text-amber-300/60' :
-                isNewArrivals ? 'text-emerald-300/60' :
-                'text-[#D4B892]/50'
+                isBestSeller ? 'text-[#D69151]' :
+                isNewArrivals ? 'text-[#A8BC8F]' :
+                'text-[#CEAA9D]'
               }`}>
                 {isBestSeller && (
                   <>
@@ -356,8 +348,8 @@ export const Shop: React.FC = () => {
 
           {/* Bottom edge fade */}
           <div className={`absolute bottom-0 left-0 right-0 h-16 pointer-events-none ${
-            isExclusive ? 'bg-gradient-to-t from-[#12100E] to-transparent' :
-            'bg-gradient-to-t from-[#FAF7F3] to-transparent'
+            isExclusive ? 'bg-gradient-to-t from-[#2D2D2D] to-transparent' :
+            'bg-gradient-to-t from-[#EFE8E2] to-transparent'
           }`} />
         </div>
       ) : (
@@ -375,7 +367,7 @@ export const Shop: React.FC = () => {
           MAIN CONTENT AREA
           ═══════════════════════════════════════════ */}
       <div className={`max-w-screen-xl mx-auto px-4 md:px-8 lg:px-16 py-6 md:py-10 space-y-6 md:space-y-8 ${
-        isExclusive ? 'text-[#FAF8F5]' : ''
+        isExclusive ? 'text-[#EFE8E2]' : ''
       }`}>
 
         {/* ─── FACETED CATEGORIES & SUB-CATEGORIES FILTER ─── */}
@@ -451,30 +443,30 @@ export const Shop: React.FC = () => {
         {/* ─── TOOLBAR (Search & Sorting) ─── */}
         <div className={`flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 md:p-4 rounded-2xl border shadow-sm ${theme.toolbarClass}`}>
           <div className="relative flex-1">
-            <Search className={`w-4 h-4 absolute left-3.5 top-3 ${isExclusive ? 'text-[#D4B892]/50' : 'text-mid-gray'}`} />
+            <Search className={`w-4 h-4 absolute left-3.5 top-3 ${isExclusive ? 'text-[#C2B280]' : 'text-mid-gray'}`} />
             <input
               type="text"
               placeholder="Search porcelain, ceramic mugs, vases…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={`w-full border rounded-xl pl-10 pr-4 py-2.5 text-xs focus:outline-none transition-all ${
+              className={`w-full border rounded-xl pl-10 pr-4 py-2.5 text-xs focus:outline-none transition-colors ${
                 isExclusive
-                  ? 'bg-white/5 border-[#C2B267]/20 text-[#FAF8F5] placeholder-[#D4B892]/30 focus:border-[#C2B267]/60'
-                  : 'bg-porcelain/60 border-warm-gray/40 text-charcoal focus:border-brass'
+                  ? 'bg-[#EFE8E2]/8 border-[#C2B280]/30 text-[#EFE8E2] placeholder-[#EFE8E2]/45 focus:border-[#C2B280]'
+                  : 'bg-charcoal/[0.04] border-warm-gray text-charcoal focus:border-brass'
               }`}
             />
           </div>
 
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 flex-1 sm:flex-none">
-              <SlidersHorizontal className={`w-4 h-4 shrink-0 ${isExclusive ? 'text-[#D4B892]/50' : 'text-mid-gray'}`} />
+              <SlidersHorizontal className={`w-4 h-4 shrink-0 ${isExclusive ? 'text-[#C2B280]' : 'text-mid-gray'}`} />
               <select
                 value={ordering}
                 onChange={(e) => setOrdering(e.target.value)}
                 className={`border rounded-xl px-3 py-2 text-xs focus:outline-none flex-1 sm:flex-none ${
                   isExclusive
-                    ? 'bg-white/5 border-[#C2B267]/20 text-[#FAF8F5] focus:border-[#C2B267]/60'
-                    : 'bg-porcelain/60 border-warm-gray/40 text-charcoal focus:border-brass'
+                    ? 'bg-[#2D2D2D] border-[#C2B280]/30 text-[#EFE8E2] focus:border-[#C2B280]'
+                    : 'bg-[#EFE8E2] border-warm-gray text-charcoal focus:border-brass'
                 }`}
               >
                 <option value="-created_at">Newest Arrivals</option>
@@ -484,24 +476,24 @@ export const Shop: React.FC = () => {
             </div>
 
             <div className={`hidden sm:flex border rounded-xl p-1 ${
-              isExclusive ? 'border-[#C2B267]/20 bg-white/5' : 'border-warm-gray/40 bg-porcelain'
+              isExclusive ? 'border-[#C2B280]/30 bg-[#EFE8E2]/8' : 'border-warm-gray bg-charcoal/[0.04]'
             }`}>
               <button
                 onClick={() => setViewMode('GRID')}
-                className={`p-1.5 rounded-lg transition-colors ${
+                className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'GRID'
-                    ? (isExclusive ? 'bg-[#C2B267] text-[#0A0907]' : 'bg-brass text-charcoal')
-                    : (isExclusive ? 'text-[#D4B892]/50' : 'text-mid-gray')
+                    ? (isExclusive ? 'bg-[#C2B280] text-[#2D2D2D]' : 'bg-brass text-charcoal')
+                    : (isExclusive ? 'text-[#EFE8E2]/55' : 'text-mid-gray')
                 }`}
               >
                 <Grid className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode('LIST')}
-                className={`p-1.5 rounded-lg transition-colors ${
+                className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'LIST'
-                    ? (isExclusive ? 'bg-[#C2B267] text-[#0A0907]' : 'bg-brass text-charcoal')
-                    : (isExclusive ? 'text-[#D4B892]/50' : 'text-mid-gray')
+                    ? (isExclusive ? 'bg-[#C2B280] text-[#2D2D2D]' : 'bg-brass text-charcoal')
+                    : (isExclusive ? 'text-[#EFE8E2]/55' : 'text-mid-gray')
                 }`}
               >
                 <List className="w-4 h-4" />
@@ -515,7 +507,7 @@ export const Shop: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 lg:gap-8">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
               <div key={n} className={`rounded-2xl p-3 md:p-4 border ${
-                isExclusive ? 'bg-white/5 border-white/10' : 'bg-[#FDFBF8] border-warm-gray/40'
+                isExclusive ? 'bg-[#EFE8E2]/8 border-[#C2B280]/20' : 'bg-warm-white border-warm-gray'
               }`}>
                 <div className="aspect-square w-full rounded-xl skeleton-shimmer mb-4" />
                 <div className="h-4 w-3/4 rounded skeleton-shimmer mb-2.5" />
@@ -526,12 +518,12 @@ export const Shop: React.FC = () => {
         ) : products.length === 0 ? (
           <div className={`border border-dashed rounded-2xl p-16 text-center shadow-sm ${
             isExclusive
-              ? 'bg-white/5 border-[#C2B267]/20'
+              ? 'bg-[#EFE8E2]/5 border-[#C2B280]/30'
               : 'bg-warm-white border-warm-gray'
           }`}>
-            <Filter className={`w-10 h-10 mx-auto mb-3 ${isExclusive ? 'text-[#D4B892]/30' : 'text-mid-gray/30'}`} />
-            <h3 className={`font-brand text-2xl mb-1 ${isExclusive ? 'text-[#FAF8F5]' : 'text-charcoal'}`}>No Ceramics Found</h3>
-            <p className={`text-[13px] font-light ${isExclusive ? 'text-[#D4B892]/50' : 'text-mid-gray'}`}>Try adjusting your category filter or search query.</p>
+            <Filter className={`w-10 h-10 mx-auto mb-3 ${isExclusive ? 'text-[#C2B280]/50' : 'text-mid-gray/40'}`} />
+            <h3 className={`font-brand text-2xl mb-1 ${isExclusive ? 'text-[#EFE8E2]' : 'text-charcoal'}`}>No Ceramics Found</h3>
+            <p className={`text-[13px] font-light ${isExclusive ? 'text-[#EFE8E2]/65' : 'text-mid-gray'}`}>Try adjusting your category filter or search query.</p>
           </div>
         ) : (
           <div className={theme.gridBg}>
@@ -542,26 +534,26 @@ export const Shop: React.FC = () => {
 
                 if (viewMode === 'LIST') {
                   return (
-                    <StaggerItem key={prod.id} className={`border rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center gap-6 transition-all ${
+                    <StaggerItem key={prod.id} className={`border rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center gap-6 transition-[border-color,box-shadow] ${
                       isExclusive
-                        ? 'bg-white/5 border-[#C2B267]/30 hover:border-[#C2B267]/60'
-                        : 'bg-warm-white border-warm-gray/50'
+                        ? 'bg-[#EFE8E2]/6 border-[#C2B280]/35 hover:border-[#C2B280]'
+                        : 'card-luxury'
                     }`}>
-                      <div className="w-36 h-36 bg-porcelain rounded-xl overflow-hidden shrink-0">
-                        <img src={prod.primary_image_url} alt={prod.name} className="w-full h-full object-cover" />
+                      <div className="w-36 h-36 bg-charcoal/5 rounded-xl overflow-hidden shrink-0">
+                        <img src={safeImageUrl(prod.primary_image_url)} onError={handleImageError} alt={prod.name} className="w-full h-full object-cover" />
                       </div>
-                      <div className={`flex-1 space-y-2 text-center sm:text-left ${isExclusive ? 'text-[#FAF8F5]' : ''}`}>
-                        <span className={`text-[10px] font-bold uppercase tracking-widest block ${isExclusive ? 'text-[#D4B892]/60' : 'text-mid-gray'}`}>{prod.category_name}</span>
+                      <div className={`flex-1 space-y-2 text-center sm:text-left ${isExclusive ? 'text-[#EFE8E2]' : ''}`}>
+                        <span className={`text-[10px] font-bold uppercase tracking-widest block ${isExclusive ? 'text-[#CEAA9D]' : 'text-brass'}`}>{prod.category_name}</span>
                         <Link to={`/product/${prod.slug}`} className={`font-brand text-xl transition-colors block ${
-                          isExclusive ? 'text-[#FAF8F5] hover:text-[#C2B267]' : 'text-charcoal hover:text-brass'
+                          isExclusive ? 'text-[#EFE8E2] hover:text-[#C2B280]' : 'text-charcoal hover:text-brass'
                         }`}>
                           {prod.name}
                         </Link>
-                        <p className={`text-xs font-light line-clamp-2 ${isExclusive ? 'text-[#D4B892]/50' : 'text-mid-gray'}`}>{prod.description}</p>
+                        <p className={`text-xs font-light line-clamp-2 ${isExclusive ? 'text-[#EFE8E2]/65' : 'text-mid-gray'}`}>{prod.description}</p>
                         <div className="flex items-center justify-center sm:justify-start gap-3 pt-1">
-                          <span className={`text-lg font-bold ${isExclusive ? 'text-[#FAF8F5]' : 'text-charcoal'}`}>₹{prod.offer_price}</span>
+                          <span className={`text-lg font-bold ${isExclusive ? 'text-[#EFE8E2]' : 'text-charcoal'}`}>₹{prod.offer_price}</span>
                           {prod.mrp !== prod.offer_price && (
-                            <span className={`text-xs line-through ${isExclusive ? 'text-[#D4B892]/40' : 'text-mid-gray'}`}>₹{prod.mrp}</span>
+                            <span className={`text-xs line-through ${isExclusive ? 'text-[#EFE8E2]/45' : 'text-mid-gray'}`}>₹{prod.mrp}</span>
                           )}
                         </div>
                       </div>
@@ -569,20 +561,20 @@ export const Shop: React.FC = () => {
                         <button
                           onClick={(e) => handleQuickAdd(e, prod.id)}
                           disabled={isAdding}
-                          className={`text-xs flex items-center gap-2 py-3 px-6 rounded-xl font-bold uppercase tracking-wider transition-all ${theme.btnClass}`}
+                          className={`text-xs flex items-center gap-2 py-3 px-6 rounded-xl font-bold uppercase tracking-wider transition-colors cursor-pointer ${theme.btnClass}`}
                         >
                           <ShoppingCart className="w-3.5 h-3.5" />
                           <span>{isAdding ? 'Adding…' : 'Quick Add +'}</span>
                         </button>
                         <button
                           onClick={() => toggleWishlist(prod.id)}
-                          className={`p-3 border rounded-xl flex items-center justify-center transition-all ${
+                          className={`p-3 border rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
                             inWish
-                              ? (isExclusive ? 'border-[#C2B267] text-[#C2B267] bg-[#C2B267]/10' : 'border-brass text-brass bg-brass/10')
-                              : (isExclusive ? 'border-[#C2B267]/20 text-[#D4B892]/50 hover:text-[#C2B267]' : 'border-warm-gray/50 text-mid-gray hover:text-brass')
+                              ? 'border-[#C2B280] text-[#C2B280] bg-[#C2B280]/15'
+                              : (isExclusive ? 'border-[#C2B280]/30 text-[#EFE8E2]/60 hover:text-[#C2B280]' : 'border-warm-gray text-mid-gray hover:text-brass')
                           }`}
                         >
-                          <Heart className={`w-4 h-4 ${inWish ? (isExclusive ? 'fill-[#C2B267] text-[#C2B267]' : 'fill-brass text-brass') : ''}`} />
+                          <Heart className={`w-4 h-4 ${inWish ? 'fill-[#C2B280] text-[#C2B280]' : ''}`} />
                         </button>
                       </div>
                     </StaggerItem>
@@ -593,11 +585,11 @@ export const Shop: React.FC = () => {
                   <StaggerItem
                     key={prod.id}
                     className={`group border rounded-2xl overflow-hidden transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 flex flex-col justify-between ${theme.cardBorder} ${theme.cardHover} ${
-                      isExclusive ? 'bg-[#181613]' : 'bg-[#FDFBF8]'
+                      isExclusive ? 'bg-[#2D2D2D]' : 'bg-[#EFE8E2]'
                     }`}
                   >
                     <div className="relative">
-                      <div className={`relative aspect-[4/5] overflow-hidden rounded-t-2xl ${isExclusive ? 'bg-[#1A1814]' : 'bg-porcelain'}`}>
+                      <div className={`relative aspect-[4/5] overflow-hidden rounded-t-2xl ${isExclusive ? 'bg-[#2D2D2D]/80' : 'bg-charcoal/5'}`}>
                         {/* Badge */}
                         {(prod.badge || isSpecialSection) && (
                           <span className={`absolute top-3 left-3 z-10 text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-sm ${theme.cardBadgeClass}`}>
@@ -612,15 +604,15 @@ export const Shop: React.FC = () => {
                             e.stopPropagation();
                             toggleWishlist(prod.id);
                           }}
-                          className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all shadow-sm ${
+                          className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-colors shadow-sm cursor-pointer ${
                             inWish
-                              ? (isExclusive ? 'bg-[#C2B267]/20 text-[#C2B267]' : 'bg-warm-white text-brass')
-                              : (isExclusive ? 'bg-white/10 hover:bg-white/20 text-white/50 hover:text-[#C2B267]' : 'bg-warm-white/80 hover:bg-warm-white text-mid-gray hover:text-brass')
+                              ? 'bg-[#C2B280]/25 text-[#C2B280]'
+                              : (isExclusive ? 'bg-[#EFE8E2]/15 hover:bg-[#EFE8E2]/25 text-[#EFE8E2]/70 hover:text-[#C2B280]' : 'bg-warm-white/85 hover:bg-warm-white text-mid-gray hover:text-brass')
                           }`}
                           title={inWish ? 'Remove from Wishlist' : 'Save to Wishlist'}
                         >
                           <Heart className={`w-3.5 h-3.5 ${
-                            inWish ? (isExclusive ? 'fill-[#C2B267] text-[#C2B267]' : 'fill-brass text-brass') : ''
+                            inWish ? 'fill-[#C2B280] text-[#C2B280]' : ''
                           }`} />
                         </button>
 
@@ -628,15 +620,15 @@ export const Shop: React.FC = () => {
                         <button
                           onClick={(e) => handleQuickAdd(e, prod.id)}
                           disabled={isAdding}
-                          className={`absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 shadow-md hover:scale-110 active:scale-95 disabled:opacity-50 ${
+                          className={`absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-[transform,background-color] duration-200 shadow-md hover:scale-105 active:scale-95 disabled:opacity-50 cursor-pointer ${
                             isExclusive 
-                              ? 'bg-[#C2B267] hover:bg-[#D4B892] text-[#0A0907]' 
+                              ? 'bg-[#C2B280] hover:bg-[#D69151] text-[#2D2D2D] hover:text-[#EFE8E2]' 
                               : 'bg-charcoal hover:bg-brass text-warm-white hover:text-charcoal'
                           }`}
                           title="Quick Add to Cart"
                         >
                           {isAdding ? (
-                            <div className={`w-3.5 h-3.5 border-2 rounded-full animate-spin ${isExclusive ? 'border-[#0A0907] border-t-transparent' : 'border-warm-white border-t-transparent'}`} />
+                            <div className={`w-3.5 h-3.5 border-2 rounded-full animate-spin ${isExclusive ? 'border-[#2D2D2D] border-t-transparent' : 'border-warm-white border-t-transparent'}`} />
                           ) : (
                             <ShoppingCart className="w-4 h-4" />
                           )}
@@ -644,8 +636,9 @@ export const Shop: React.FC = () => {
 
                         <Link to={`/product/${prod.slug}`}>
                           <img
-                            src={prod.primary_image_url || 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80'}
+                            src={safeImageUrl(prod.primary_image_url)}
                             alt={prod.name}
+                            onError={handleImageError}
                             loading="lazy"
                             decoding="async"
                             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
@@ -655,10 +648,10 @@ export const Shop: React.FC = () => {
 
                       <div className="p-3.5 md:p-5 space-y-1.5">
                         <span className={`text-[9px] font-bold uppercase tracking-widest block ${
-                          isExclusive ? 'text-[#D4B892]/70' : 'text-brass'
+                          isExclusive ? 'text-[#CEAA9D]' : 'text-brass'
                         }`}>{prod.category_name}</span>
                         <Link to={`/product/${prod.slug}`} className={`font-brand text-xs md:text-sm transition-colors line-clamp-1 block leading-tight font-medium ${
-                          isExclusive ? 'text-[#FAF8F5] hover:text-[#C2B267]' : 'text-charcoal hover:text-brass'
+                          isExclusive ? 'text-[#EFE8E2] hover:text-[#C2B280]' : 'text-charcoal hover:text-brass'
                         }`}>
                           {prod.name}
                         </Link>
@@ -667,19 +660,19 @@ export const Shop: React.FC = () => {
                           {[...Array(5)].map((_, i) => (
                             <Star key={i} className={`w-2.5 h-2.5 ${
                               i < Math.round(prod.avg_rating || 5)
-                                ? (isExclusive ? 'fill-[#C2B267]' : isBestSeller ? 'fill-amber-500' : isNewArrivals ? 'fill-emerald-500' : 'fill-brass')
-                                : 'text-warm-gray/60'
+                                ? (isBestSeller ? 'fill-[#D69151]' : isNewArrivals ? 'fill-[#A8BC8F]' : 'fill-[#C2B280]')
+                                : 'text-warm-gray'
                             }`} />
                           ))}
                           <span className={`text-[9px] font-semibold ml-1 ${
-                            isExclusive ? 'text-[#D4B892]/40' : 'text-mid-gray/70'
+                            isExclusive ? 'text-[#EFE8E2]/55' : 'text-mid-gray'
                           }`}>{prod.reviews_count ? `(${prod.reviews_count})` : 'Studio Craft'}</span>
                         </div>
 
                         <div className="flex items-baseline gap-1.5 pt-0.5">
-                          <span className={`text-sm md:text-base font-extrabold ${isExclusive ? 'text-[#FAF8F5]' : 'text-charcoal'}`}>₹{prod.offer_price}</span>
+                          <span className={`text-sm md:text-base font-extrabold ${isExclusive ? 'text-[#EFE8E2]' : 'text-charcoal'}`}>₹{prod.offer_price}</span>
                           {prod.mrp !== prod.offer_price && (
-                            <span className={`text-[10px] md:text-xs line-through ${isExclusive ? 'text-[#D4B892]/40' : 'text-mid-gray/60'}`}>₹{prod.mrp}</span>
+                            <span className={`text-[10px] md:text-xs line-through ${isExclusive ? 'text-[#EFE8E2]/45' : 'text-mid-gray'}`}>₹{prod.mrp}</span>
                           )}
                         </div>
                       </div>

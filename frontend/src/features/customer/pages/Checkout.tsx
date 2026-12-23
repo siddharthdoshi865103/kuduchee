@@ -3,7 +3,8 @@ import { useCart } from '../../../context/CartContext';
 import { useAuth } from '../../../context/AuthContext';
 import { orderService, type PaymentSettingsData } from '../../../services/orderService';
 import { api } from '../../../utils/api';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+import { safeImageUrl, handleImageError } from '../../../utils/imageFallback';
 import toast from 'react-hot-toast';
 import {
   QrCode,
@@ -13,6 +14,8 @@ import {
   CreditCard,
   CheckCircle2,
   Phone,
+  ShoppingBag,
+  Plus,
 } from 'lucide-react';
 
 interface Address {
@@ -56,18 +59,21 @@ export const Checkout: React.FC = () => {
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [appliedDiscount, setAppliedDiscount] = useState(0);
+  const [useNewAddress, setUseNewAddress] = useState(false);
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem('kuduchee_applied_promo');
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (parsed?.discount) {
-          setAppliedDiscount(Number(parsed.discount));
+        if (parsed?.code && subtotal > 0) {
+          setAppliedDiscount(Math.round(subtotal * 0.1));
+        } else if (parsed?.discount && subtotal > 0) {
+          setAppliedDiscount(Math.min(Number(parsed.discount), subtotal));
         }
       }
     } catch {}
-  }, []);
+  }, [subtotal]);
 
   useEffect(() => {
     const loadCheckoutData = async () => {
@@ -109,20 +115,29 @@ export const Checkout: React.FC = () => {
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedAddress && !newAddress.street_address) {
+    if (cartItems.length === 0) {
+      toast.error('Your cart is empty');
+      navigate('/shop');
+      return;
+    }
+
+    const usingSavedAddress = !useNewAddress && selectedAddress;
+    if (!usingSavedAddress && !newAddress.street_address.trim()) {
       toast.error('Please select or enter a shipping address');
       return;
     }
 
-    const shippingSnapshot = selectedAddress || {
-      full_name: newAddress.full_name || user?.username,
-      phone: newAddress.phone,
-      street_address: newAddress.street_address,
-      apartment: newAddress.apartment,
-      city: newAddress.city,
-      state: newAddress.state,
-      postal_code: newAddress.postal_code,
-    };
+    const shippingSnapshot = usingSavedAddress
+      ? selectedAddress
+      : {
+          full_name: newAddress.full_name || user?.username,
+          phone: newAddress.phone,
+          street_address: newAddress.street_address,
+          apartment: newAddress.apartment,
+          city: newAddress.city,
+          state: newAddress.state,
+          postal_code: newAddress.postal_code,
+        };
 
     if (activePaymentTab === 'UPI_QR') {
       if (!utrNumber.trim()) {
@@ -161,9 +176,11 @@ export const Checkout: React.FC = () => {
           shipping_address_snapshot: shippingSnapshot,
           payment_method: 'RAZORPAY',
           utr_number: rzpData.razorpay_order_id,
+          discount_amount: appliedDiscount,
         });
 
         toast.success('Payment Received! Order Approved.');
+        try { localStorage.removeItem('kuduchee_applied_promo'); } catch {}
         await clearCart();
         navigate(`/order-success/${order.order_number}`);
       } catch (err: any) {
@@ -174,36 +191,67 @@ export const Checkout: React.FC = () => {
     }
   };
 
+  if (cartItems.length === 0 && !submitting) {
+    return (
+      <div className="max-w-screen-xl mx-auto px-4 md:px-16 py-16 font-sans text-charcoal">
+        <div className="card-luxury border-dashed rounded-2xl p-12 text-center max-w-lg mx-auto space-y-4">
+          <ShoppingBag className="w-12 h-12 text-brass mx-auto" />
+          <h1 className="font-brand text-3xl text-charcoal">Your Checkout Cart is Empty</h1>
+          <p className="text-xs text-mid-gray font-light">Add studio ceramics to your cart before proceeding to payment.</p>
+          <Link to="/shop" className="btn-primary inline-flex items-center gap-2">
+            <span>Browse Collection</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="max-w-screen-xl mx-auto px-8 md:px-16 py-12 animate-fadeIn font-sans">
-      <div className="border-b border-warm-gray/40 pb-6 mb-8">
-        <h1 className="font-brand text-4xl text-charcoal mb-1">Checkout</h1>
+    <div className="max-w-screen-xl mx-auto px-4 md:px-16 py-8 md:py-12 font-sans text-charcoal">
+      <div className="border-b border-warm-gray pb-6 mb-8">
+        <h1 className="font-brand text-3xl md:text-4xl text-charcoal mb-1">Checkout</h1>
         <p className="text-[13px] text-mid-gray font-light">Complete your shipping details &amp; payment method</p>
       </div>
 
-      <form onSubmit={handlePlaceOrder} className="grid lg:grid-cols-12 gap-12 items-start">
+      <form onSubmit={handlePlaceOrder} className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: Address & Gateway Selection */}
         <div className="lg:col-span-7 space-y-8">
           
           {/* STEP 1: Shipping Address */}
-          <div className="bg-warm-white border border-warm-gray/50 rounded-2xl p-6 shadow-sm space-y-6">
-            <div className="flex items-center gap-3 border-b border-warm-gray/40 pb-4">
-              <div className="w-8 h-8 rounded-full bg-brass/10 text-brass flex items-center justify-center font-bold text-xs">1</div>
-              <h3 className="font-brand text-xl text-charcoal">Shipping Address</h3>
+          <div className="card-luxury rounded-2xl p-6 space-y-6">
+            <div className="flex items-center justify-between gap-3 border-b border-warm-gray pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-brass/20 text-charcoal flex items-center justify-center font-bold text-xs">1</div>
+                <h3 className="font-brand text-xl text-charcoal">Shipping Address</h3>
+              </div>
+              {addresses.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setUseNewAddress((prev) => !prev)}
+                  className="text-[11px] font-bold uppercase tracking-wider text-brass hover:text-charcoal flex items-center gap-1 cursor-pointer transition-colors"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>{useNewAddress ? 'Use Saved Address' : 'Add New Address'}</span>
+                </button>
+              )}
             </div>
 
-            {addresses.length > 0 ? (
+            {addresses.length > 0 && !useNewAddress ? (
               <div className="space-y-3">
                 <label className="input-label">Select Saved Address</label>
                 <div className="space-y-3">
                   {addresses.map((addr) => (
                     <div
                       key={addr.id}
-                      onClick={() => setSelectedAddress(addr)}
-                      className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                      onClick={() => {
+                        setSelectedAddress(addr);
+                        setUseNewAddress(false);
+                      }}
+                      className={`p-4 rounded-xl border cursor-pointer transition-colors ${
                         selectedAddress?.id === addr.id
-                          ? 'border-brass ring-1 ring-brass/20 bg-brass/5'
-                          : 'border-warm-gray/50 hover:border-warm-gray'
+                          ? 'border-brass ring-1 ring-brass/30 bg-brass/10'
+                          : 'border-warm-gray hover:border-brass/50'
                       }`}
                     >
                       <div className="flex justify-between items-start">
@@ -305,9 +353,9 @@ export const Checkout: React.FC = () => {
           </div>
 
           {/* STEP 2: Gateway-Agnostic Payment Section */}
-          <div className="bg-warm-white border border-warm-gray/50 rounded-2xl p-6 shadow-sm space-y-6">
-            <div className="flex items-center gap-3 border-b border-warm-gray/40 pb-4">
-              <div className="w-8 h-8 rounded-full bg-brass/10 text-brass flex items-center justify-center font-bold text-xs">2</div>
+          <div className="card-luxury rounded-2xl p-6 space-y-6">
+            <div className="flex items-center gap-3 border-b border-warm-gray pb-4">
+              <div className="w-8 h-8 rounded-full bg-brass/20 text-charcoal flex items-center justify-center font-bold text-xs">2</div>
               <div>
                 <h3 className="font-brand text-xl text-charcoal">Payment Option</h3>
                 <span className="text-[11px] text-mid-gray">Select your preferred payment gateway</span>
@@ -315,11 +363,11 @@ export const Checkout: React.FC = () => {
             </div>
 
             {/* Gateway Tabs */}
-            <div className="flex rounded-xl bg-porcelain p-1 border border-warm-gray/40">
+            <div className="flex rounded-xl bg-charcoal/[0.04] p-1 border border-warm-gray">
               <button
                 type="button"
                 onClick={() => setActivePaymentTab('UPI_QR')}
-                className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-2 ${
+                className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                   activePaymentTab === 'UPI_QR'
                     ? 'bg-brass text-charcoal shadow-sm'
                     : 'text-mid-gray hover:text-charcoal'
@@ -333,7 +381,7 @@ export const Checkout: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActivePaymentTab('RAZORPAY')}
-                  className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-2 ${
+                  className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                     activePaymentTab === 'RAZORPAY'
                       ? 'bg-brass text-charcoal shadow-sm'
                       : 'text-mid-gray hover:text-charcoal'
@@ -347,9 +395,9 @@ export const Checkout: React.FC = () => {
 
             {/* Tab 1: UPI / QR Payment */}
             {activePaymentTab === 'UPI_QR' && (
-              <div className="space-y-5 animate-fadeIn">
-                <div className="bg-porcelain/50 border border-brass/20 rounded-2xl p-6 text-center space-y-4">
-                  <div className="w-48 h-48 bg-white border-2 border-brass/40 rounded-2xl mx-auto p-2 shadow-md flex items-center justify-center">
+              <div className="space-y-5">
+                <div className="bg-brass/10 border border-brass/30 rounded-2xl p-6 text-center space-y-4">
+                  <div className="w-48 h-48 bg-warm-white border-2 border-brass/45 rounded-2xl mx-auto p-2 shadow-md flex items-center justify-center">
                     {paymentSettings?.qr_code_url ? (
                       <img src={paymentSettings.qr_code_url} alt="UPI Payment QR Code" className="w-full h-full object-contain" />
                     ) : (
@@ -404,7 +452,7 @@ export const Checkout: React.FC = () => {
 
             {/* Tab 2: Razorpay Gateway */}
             {activePaymentTab === 'RAZORPAY' && (
-              <div className="p-6 bg-brass/10 border border-brass/30 rounded-2xl space-y-3 animate-fadeIn text-xs">
+              <div className="p-6 bg-brass/12 border border-brass/35 rounded-2xl space-y-3 text-xs">
                 <div className="flex items-center gap-2 text-charcoal font-bold text-sm">
                   <CreditCard className="w-5 h-5 text-brass" />
                   <span>Razorpay Instant Checkout Active</span>
@@ -412,8 +460,8 @@ export const Checkout: React.FC = () => {
                 <p className="text-mid-gray leading-relaxed font-light">
                   Pay securely using Credit/Debit Cards, NetBanking, Paytm, Google Pay, or Wallets via Razorpay's encrypted checkout gateway.
                 </p>
-                <div className="flex items-center gap-2 text-success font-semibold pt-1">
-                  <CheckCircle2 className="w-4 h-4" />
+                <div className="flex items-center gap-2 text-charcoal font-semibold pt-1">
+                  <CheckCircle2 className="w-4 h-4 text-[#A8BC8F]" />
                   <span>Instant Automatic Payment Verification</span>
                 </div>
               </div>
@@ -423,15 +471,15 @@ export const Checkout: React.FC = () => {
 
         {/* Right Column: Order Summary & Place Order */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-warm-white border border-warm-gray/50 rounded-2xl p-6 shadow-sm space-y-6">
-            <h3 className="font-brand text-xl text-charcoal border-b border-warm-gray/40 pb-4">Order Items ({cartCount})</h3>
+          <div className="card-luxury rounded-2xl p-6 space-y-6">
+            <h3 className="font-brand text-xl text-charcoal border-b border-warm-gray pb-4">Order Items ({cartCount})</h3>
 
             <div className="space-y-4 max-h-64 overflow-y-auto pr-1">
               {cartItems.map((item) => (
                 <div key={item.id} className="flex items-center justify-between text-xs gap-3">
                   <div className="flex items-center gap-3 overflow-hidden">
-                    <div className="w-12 h-12 rounded-lg bg-porcelain border border-warm-gray/40 overflow-hidden shrink-0">
-                      <img src={item.product_details?.primary_image_url} alt="" className="w-full h-full object-cover" />
+                    <div className="w-12 h-12 rounded-lg bg-charcoal/5 border border-warm-gray overflow-hidden shrink-0">
+                      <img src={safeImageUrl(item.product_details?.primary_image_url)} onError={handleImageError} alt="" className="w-full h-full object-cover" />
                     </div>
                     <div className="truncate">
                       <span className="font-semibold text-charcoal truncate block">{item.product_details?.name}</span>
@@ -443,16 +491,22 @@ export const Checkout: React.FC = () => {
               ))}
             </div>
 
-            <div className="border-t border-warm-gray/40 pt-4 space-y-2 text-xs">
+            <div className="border-t border-warm-gray pt-4 space-y-2 text-xs">
               <div className="flex justify-between text-mid-gray">
                 <span>Items Total</span>
                 <span className="font-bold text-charcoal">₹{subtotal}</span>
               </div>
+              {appliedDiscount > 0 && (
+                <div className="flex justify-between text-charcoal bg-[#A8BC8F]/20 px-2.5 py-1.5 rounded-lg border border-[#A8BC8F]/45">
+                  <span>Promo Discount</span>
+                  <span className="font-bold">-₹{appliedDiscount}</span>
+                </div>
+              )}
               <div className="flex justify-between text-mid-gray">
                 <span>Shipping</span>
                 <span className="font-semibold text-charcoal">{subtotal >= 999 ? 'FREE' : '₹99'}</span>
               </div>
-              <div className="flex justify-between items-baseline border-t border-warm-gray/40 pt-3">
+              <div className="flex justify-between items-baseline border-t border-warm-gray pt-3">
                 <span className="text-sm font-bold text-charcoal">Grand Total</span>
                 <span className="font-brand text-3xl text-charcoal">₹{grandTotal}</span>
               </div>

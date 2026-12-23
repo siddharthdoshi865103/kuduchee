@@ -23,26 +23,26 @@ export const AuthRedirectModal: React.FC<AuthRedirectModalProps> = ({ onClose })
       />
 
       {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-md bg-warm-white rounded-3xl border border-warm-gray/70 shadow-[0_25px_60px_-15px_rgba(27,24,20,0.25)] overflow-hidden animate-fadeIn z-10 font-sans">
+      <div className="relative w-full max-w-md bg-warm-white rounded-3xl border border-brass/35 shadow-[0_25px_60px_-15px_rgba(45,45,45,0.3)] overflow-hidden z-10 font-sans">
         
         {/* Top Decorative Banner */}
-        <div className="relative h-32 bg-[#1C1A17] flex flex-col justify-end p-6 overflow-hidden">
+        <div className="relative h-32 bg-[#2D2D2D] flex flex-col justify-end p-6 overflow-hidden">
           <img 
             src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=80" 
             alt="Porcelain studio" 
             className="absolute inset-0 w-full h-full object-cover filter brightness-[0.45] contrast-[1.05]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A17] via-[#1C1A17]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2D2D2D] via-[#2D2D2D]/45 to-transparent" />
           
           <button 
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/25 text-white/80 hover:text-white transition-all z-20"
+            className="absolute top-4 right-4 p-2 rounded-full bg-[#EFE8E2]/15 hover:bg-[#EFE8E2]/30 text-[#EFE8E2] transition-colors z-20 cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="relative z-10 flex items-center gap-1.5 px-3 py-1 rounded-full bg-brass/25 border border-brass/35 text-[#F5D9A8] text-[9px] font-bold uppercase tracking-widest self-start mb-2">
+          <div className="relative z-10 flex items-center gap-1.5 px-3 py-1 rounded-full bg-brass/25 border border-brass/45 text-[#EFE8E2] text-[9px] font-bold uppercase tracking-widest self-start mb-2">
             <Sparkles className="w-3 h-3 text-brass" />
             <span>Studio Membership Perks</span>
           </div>
@@ -63,7 +63,7 @@ export const AuthRedirectModal: React.FC<AuthRedirectModalProps> = ({ onClose })
             {/* Primary Action: Sign In */}
             <button
               onClick={() => handleAction('/login')}
-              className="w-full bg-charcoal text-warm-white hover:bg-brass hover:text-charcoal transition-all py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md active:scale-[0.98]"
+              className="w-full bg-charcoal text-warm-white hover:bg-brass hover:text-charcoal transition-colors py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md active:scale-[0.98] cursor-pointer"
             >
               <LogIn className="w-4 h-4" />
               <span>Sign In to Profile</span>
@@ -72,9 +72,9 @@ export const AuthRedirectModal: React.FC<AuthRedirectModalProps> = ({ onClose })
             {/* Secondary Action: Register */}
             <button
               onClick={() => handleAction('/register')}
-              className="w-full bg-[#FAF8F5] text-charcoal border border-warm-gray/80 hover:bg-charcoal/5 transition-all py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98]"
+              className="w-full bg-charcoal/[0.04] text-charcoal border border-warm-gray hover:border-brass hover:bg-brass/10 transition-colors py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer"
             >
-              <UserPlus className="w-4 h-4 text-charcoal/60" />
+              <UserPlus className="w-4 h-4 text-charcoal/70" />
               <span>Create New Account</span>
             </button>
           </div>

@@ -48,7 +48,7 @@ const ScrollToTop = () => {
 };
 
 const PageLoader = () => (
-  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 bg-[#FAF7F3] text-charcoal">
+  <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 bg-[#EFE8E2] text-charcoal">
     <div className="w-8 h-8 border-2 border-brass border-t-transparent rounded-full animate-spin" />
     <span className="text-[10px] uppercase tracking-[0.25em] text-mid-gray font-bold">Loading Kuduchee Studio</span>
   </div>
@@ -110,20 +110,20 @@ const App = () => {
             toastOptions={{
               duration: 3200,
               style: {
-                background: '#1C1A17',
+                background: '#2D2D2D',
                 color: '#EFE8E2',
-                border: '1px solid rgba(194, 178, 128, 0.28)',
+                border: '1px solid rgba(194, 178, 128, 0.38)',
                 fontSize: '13px',
                 fontFamily: 'Space Grotesk, sans-serif',
                 borderRadius: '14px',
                 padding: '12px 16px',
-                boxShadow: '0 16px 40px -10px rgba(0, 0, 0, 0.45)',
+                boxShadow: '0 16px 40px -10px rgba(45, 45, 45, 0.45)',
               },
               success: {
-                iconTheme: { primary: '#C2B280', secondary: '#1C1A17' },
+                iconTheme: { primary: '#A8BC8F', secondary: '#2D2D2D' },
               },
               error: {
-                iconTheme: { primary: '#D69151', secondary: '#1C1A17' },
+                iconTheme: { primary: '#D69151', secondary: '#2D2D2D' },
               },
             }}
           />

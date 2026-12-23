@@ -10,7 +10,7 @@ interface CartContextType {
   loading: boolean;
   showAuthModal: boolean;
   setShowAuthModal: React.Dispatch<React.SetStateAction<boolean>>;
-  addToCart: (productId: number, variantId?: number | null, quantity?: number) => Promise<void>;
+  addToCart: (productId: number, variantId?: number | null, quantity?: number) => Promise<boolean>;
   updateQuantity: (cartItemId: number, quantity: number) => Promise<void>;
   removeFromCart: (cartItemId: number) => Promise<void>;
   clearCart: () => Promise<void>;
@@ -45,17 +45,19 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     fetchCart();
   }, [fetchCart]);
 
-  const addToCart = async (productId: number, variantId?: number | null, quantity = 1) => {
+  const addToCart = async (productId: number, variantId?: number | null, quantity = 1): Promise<boolean> => {
     if (!isAuthenticated) {
       setShowAuthModal(true);
-      return;
+      return false;
     }
     try {
       await cartService.addToCart(productId, variantId, quantity);
       toast.success('Added to cart');
-      fetchCart();
+      await fetchCart();
+      return true;
     } catch {
       toast.error('Could not add item to cart');
+      return false;
     }
   };
 

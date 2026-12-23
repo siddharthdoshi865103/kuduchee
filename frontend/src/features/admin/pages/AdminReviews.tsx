@@ -97,7 +97,7 @@ export const AdminReviews: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6 animate-fadeIn font-sans">
+    <div className="space-y-6 font-sans">
       {/* Page Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -118,39 +118,39 @@ export const AdminReviews: React.FC = () => {
 
       {/* Stats Row */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
-          <Clock className="w-5 h-5 text-amber-600 mx-auto mb-1" />
-          <p className="font-brand text-2xl text-amber-700">{pendingCount}</p>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600">Awaiting Review</p>
+        <div className="bg-[#D69151]/18 border border-[#D69151]/55 rounded-2xl p-4 text-center">
+          <Clock className="w-5 h-5 text-[#D69151] mx-auto mb-1" />
+          <p className="font-brand text-2xl text-charcoal">{pendingCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal/75">Awaiting Review</p>
         </div>
-        <div className="bg-green-50 border border-green-200 rounded-2xl p-4 text-center">
-          <CheckCircle2 className="w-5 h-5 text-green-600 mx-auto mb-1" />
-          <p className="font-brand text-2xl text-green-700">{approvedCount}</p>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-green-600">Published</p>
+        <div className="bg-[#A8BC8F]/25 border border-[#A8BC8F]/60 rounded-2xl p-4 text-center">
+          <CheckCircle2 className="w-5 h-5 text-charcoal mx-auto mb-1" />
+          <p className="font-brand text-2xl text-charcoal">{approvedCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal/75">Published</p>
         </div>
-        <div className="bg-porcelain border border-warm-gray/50 rounded-2xl p-4 text-center">
-          <MessageSquare className="w-5 h-5 text-mid-gray mx-auto mb-1" />
+        <div className="card-luxury rounded-2xl p-4 text-center">
+          <MessageSquare className="w-5 h-5 text-brass mx-auto mb-1" />
           <p className="font-brand text-2xl text-charcoal">{reviews.length}</p>
           <p className="text-[10px] font-bold uppercase tracking-wider text-mid-gray">Total Reviews</p>
         </div>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-1 bg-porcelain/60 border border-warm-gray/40 rounded-xl p-1">
+      <div className="flex items-center gap-1 bg-charcoal/[0.04] border border-warm-gray rounded-xl p-1">
         {TABS.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === tab.key
-                ? 'bg-white shadow-sm text-charcoal border border-warm-gray/30'
+                ? 'bg-brass text-charcoal shadow-sm'
                 : 'text-mid-gray hover:text-charcoal'
             }`}
           >
             <Filter className="w-3.5 h-3.5" />
             {tab.label}
             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-              activeTab === tab.key ? 'bg-brass/15 text-brass' : 'bg-warm-gray/30 text-mid-gray'
+              activeTab === tab.key ? 'bg-charcoal/15 text-charcoal' : 'bg-charcoal/10 text-mid-gray'
             }`}>
               {tab.count}
             </span>
@@ -165,8 +165,8 @@ export const AdminReviews: React.FC = () => {
           <p className="text-xs text-mid-gray uppercase tracking-widest">Loading reviews…</p>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-warm-white border border-dashed border-warm-gray rounded-2xl p-16 text-center">
-          <MessageSquare className="w-10 h-10 text-mid-gray/30 mx-auto mb-3" />
+        <div className="card-luxury border-dashed rounded-2xl p-16 text-center">
+          <MessageSquare className="w-10 h-10 text-mid-gray/40 mx-auto mb-3" />
           <p className="font-brand text-xl text-charcoal mb-1">No Reviews Here</p>
           <p className="text-xs text-mid-gray">
             {activeTab === 'pending'
@@ -181,10 +181,10 @@ export const AdminReviews: React.FC = () => {
           {filtered.map((review) => (
             <div
               key={review.id}
-              className={`bg-warm-white border rounded-2xl p-5 md:p-6 shadow-sm transition-all ${
+              className={`card-luxury rounded-2xl p-5 md:p-6 ${
                 review.is_approved
-                  ? 'border-green-200 bg-green-50/30'
-                  : 'border-amber-200 bg-amber-50/30'
+                  ? 'border-[#A8BC8F]/60'
+                  : 'border-[#D69151]/60'
               }`}
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -194,12 +194,12 @@ export const AdminReviews: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Status pill */}
                     {review.is_approved ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-green-700 bg-green-100 border border-green-200 px-2.5 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-charcoal bg-[#A8BC8F]/30 border border-[#A8BC8F]/60 px-2.5 py-0.5 rounded-full">
                         <CheckCircle2 className="w-3 h-3" />
                         Published
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-charcoal bg-[#D69151]/25 border border-[#D69151]/60 px-2.5 py-0.5 rounded-full">
                         <Clock className="w-3 h-3" />
                         Pending Approval
                       </span>
@@ -236,7 +236,7 @@ export const AdminReviews: React.FC = () => {
                   </div>
 
                   {/* Review Comment */}
-                  <p className="text-xs text-charcoal/80 font-light leading-relaxed italic bg-white border border-warm-gray/30 rounded-xl p-4">
+                  <p className="text-xs text-charcoal/85 font-light leading-relaxed italic bg-charcoal/[0.04] border border-warm-gray rounded-xl p-4">
                     "{review.comment}"
                   </p>
                 </div>
@@ -247,7 +247,7 @@ export const AdminReviews: React.FC = () => {
                     <button
                       onClick={() => handleApprove(review.id)}
                       disabled={actionLoading === review.id}
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all disabled:opacity-50 shadow-sm"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#A8BC8F] hover:bg-brass text-charcoal text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors disabled:opacity-50 shadow-sm cursor-pointer"
                     >
                       {actionLoading === review.id ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -260,7 +260,7 @@ export const AdminReviews: React.FC = () => {
                   <button
                     onClick={() => handleReject(review.id)}
                     disabled={actionLoading === review.id}
-                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all disabled:opacity-50"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#CEAA9D]/35 hover:bg-[#D69151] text-charcoal hover:text-warm-white border border-[#CEAA9D] text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     {actionLoading === review.id ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />

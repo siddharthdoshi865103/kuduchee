@@ -7,6 +7,7 @@ import { useWishlist } from '../../../context/WishlistContext';
 import { SEO } from '../../../components/SEO';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Reveal, StaggerGrid, StaggerItem, AnimatedModal, LUXURY_EASE } from '../../../components/ui/Motion';
+import { safeImageUrl, handleImageError } from '../../../utils/imageFallback';
 import toast from 'react-hot-toast';
 import {
   ArrowRight,
@@ -268,7 +269,7 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div className="space-y-16 md:space-y-24 font-sans bg-[#FAF7F3] text-charcoal">
+    <div className="space-y-16 md:space-y-24 font-sans bg-[#EFE8E2] text-charcoal">
       <SEO
         title="Kuduchee (Kudu Chee) — Handcrafted Porcelain & Ceramic Tableware | Anil Panda"
         description="Kuduchee (Kudu Chee) by Anil Panda & Kaviz Creations Private Limited — Premium 1280°C high-fired porcelain dinnerware, ceramic dinner sets, serving bowls & artisan mugs. Shop at kuduchee.in"
@@ -372,28 +373,29 @@ export const Home: React.FC = () => {
       />
       
       {/* ─── EDITORIAL CINEMATIC HERO SLIDER ─── */}
-      <section className="relative h-[88vh] min-h-[620px] md:min-h-[720px] bg-[#171513] text-warm-white overflow-hidden flex items-center shadow-2xl">
+      <section className="relative h-[88vh] min-h-[620px] md:min-h-[720px] bg-[#2D2D2D] text-warm-white overflow-hidden flex items-center shadow-2xl">
         {/* Soft Left Ambient Spotlight */}
-        <div className="absolute top-0 left-0 w-2/3 h-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-brass/15 via-transparent to-transparent pointer-events-none z-10" />
+        <div className="absolute top-0 left-0 w-2/3 h-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-brass/18 via-transparent to-transparent pointer-events-none z-10" />
 
         {/* Sliding images background loop with seamless crossfade (no black gap) */}
         <AnimatePresence initial={false}>
           <motion.div
             key={currentSlide}
             initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 0.92, scale: 1 }}
+            animate={{ opacity: 0.9, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.85, ease: LUXURY_EASE }}
             className="absolute inset-0 z-0"
           >
             <img
-              src={currentBanner?.image_url}
+              src={safeImageUrl(currentBanner?.image_url)}
               alt={currentBanner?.title}
+              onError={handleImageError}
               decoding="async"
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/60 to-black/30" />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-charcoal/50" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#2D2D2D]/95 via-[#2D2D2D]/65 to-[#2D2D2D]/35" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2D2D2D]/90 via-transparent to-[#2D2D2D]/50" />
           </motion.div>
         </AnimatePresence>
 
@@ -458,32 +460,33 @@ export const Home: React.FC = () => {
                 transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
                 className="hidden lg:block lg:col-span-4"
               >
-                <div className="bg-[#1C1A17]/85 border border-white/15 rounded-3xl p-5 shadow-[0_25px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl space-y-4 text-warm-white relative overflow-hidden group">
+                <div className="bg-[#2D2D2D]/88 border border-[#EFE8E2]/20 rounded-3xl p-5 shadow-[0_25px_60px_rgba(45,45,45,0.65)] backdrop-blur-xl space-y-4 text-warm-white relative overflow-hidden group">
                   
                   {/* Glossy shine element */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#EFE8E2]/8 via-transparent to-transparent pointer-events-none" />
 
                   {/* Card Header Tag */}
-                  <div className="flex justify-between items-center text-[9px] uppercase tracking-[0.2em] font-extrabold text-brass border-b border-white/10 pb-3">
+                  <div className="flex justify-between items-center text-[9px] uppercase tracking-[0.2em] font-extrabold text-brass border-b border-[#EFE8E2]/15 pb-3">
                     <span className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-brass animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-brass" />
                       Artisan Craft Match
                     </span>
-                    <span className="bg-white/10 text-white px-2 py-0.5 rounded-full font-mono text-[9px]">
+                    <span className="bg-[#EFE8E2]/12 text-[#EFE8E2] px-2 py-0.5 rounded-full font-mono text-[9px]">
                       0{currentSlide + 1} / 0{heroSlides.length}
                     </span>
                   </div>
 
                   {/* Product Image */}
-                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal/50 border border-white/10 shadow-inner">
+                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-charcoal/50 border border-[#EFE8E2]/15 shadow-inner">
                     <img
-                      src={featuredHeroProduct.primary_image_url || currentBanner?.image_url}
+                      src={safeImageUrl(featuredHeroProduct.primary_image_url || currentBanner?.image_url)}
                       alt={featuredHeroProduct.name}
+                      onError={handleImageError}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     
                     {/* Floating stock/batch badge */}
-                    <span className="absolute bottom-3 left-3 bg-[#B19F53] text-charcoal text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md shadow-lg">
+                    <span className="absolute bottom-3 left-3 bg-[#C2B280] text-charcoal text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md shadow-lg">
                       {featuredHeroProduct.stock_quantity > 0 && featuredHeroProduct.stock_quantity <= 5
                         ? `Batch 06 · Only ${featuredHeroProduct.stock_quantity} Left`
                         : 'Batch 06 · Ready to Ship'}
@@ -529,7 +532,7 @@ export const Home: React.FC = () => {
         {/* Minimalist Centered Slide Indicators */}
         {heroSlides.length > 1 && (
           <div className="absolute bottom-8 left-0 right-0 z-30 flex justify-center">
-            <div className="bg-[#1C1A17]/90 backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-full flex items-center gap-4 text-warm-white shadow-2xl">
+            <div className="bg-[#2D2D2D]/90 backdrop-blur-md border border-[#EFE8E2]/15 px-5 py-2.5 rounded-full flex items-center gap-4 text-warm-white shadow-2xl">
               <button
                 onClick={handlePrevSlide}
                 className="text-warm-white/60 hover:text-brass transition-colors p-1"
@@ -567,39 +570,39 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ─── TRUST PILLARS STRIP ─── */}
-      <section className="max-w-screen-xl mx-auto px-6 md:px-12 animate-fadeIn">
-        <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide md:grid md:grid-cols-3 md:gap-8 md:overflow-x-visible p-5 bg-white border border-warm-gray/40 rounded-2xl shadow-xs">
+      <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12">
+        <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide md:grid md:grid-cols-3 md:gap-8 md:overflow-x-visible p-5 card-luxury rounded-2xl">
           <div className="flex items-center gap-4 min-w-[240px] md:min-w-0">
-            <div className="w-12 h-12 rounded-full bg-[#F5F2EB] text-brass flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-full bg-brass/18 text-brass flex items-center justify-center shrink-0">
               <i className="fa-solid fa-truck-fast text-base" />
             </div>
             <div>
               <h4 className="font-medium text-sm md:text-base text-charcoal tracking-wide">Pan-India Delivery</h4>
-              <p className="text-[11px] md:text-xs text-mid-gray/80 font-light">Free shipping on orders above ₹999</p>
+              <p className="text-[11px] md:text-xs text-mid-gray font-light">Free shipping on orders above ₹999</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 min-w-[240px] md:min-w-0 md:border-x border-warm-gray/30 md:px-8">
-            <div className="w-12 h-12 rounded-full bg-[#F5F2EB] text-brass flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-4 min-w-[240px] md:min-w-0 md:border-x border-warm-gray md:px-8">
+            <div className="w-12 h-12 rounded-full bg-[#A8BC8F]/25 text-charcoal flex items-center justify-center shrink-0">
               <i className="fa-solid fa-shield-halved text-base" />
             </div>
             <div>
               <h4 className="font-medium text-sm md:text-base text-charcoal tracking-wide">100% Insured Transit</h4>
-              <p className="text-[11px] md:text-xs text-mid-gray/80 font-light">Damage replacement guarantee</p>
+              <p className="text-[11px] md:text-xs text-mid-gray font-light">Damage replacement guarantee</p>
             </div>
           </div>
 
           <div className="flex items-center gap-4 min-w-[240px] md:min-w-0">
-            <div className="w-12 h-12 rounded-full bg-[#F5F2EB] text-brass flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-full bg-[#D69151]/20 text-[#D69151] flex items-center justify-center shrink-0">
               <i className="fa-solid fa-fire text-base" />
             </div>
             <div>
               <h4 className="font-medium text-sm md:text-base text-charcoal tracking-wide">1280°C High-Fired</h4>
-              <p className="text-[11px] md:text-xs text-mid-gray/80 font-light">Exceptional strength &amp; scratch resistance</p>
+              <p className="text-[11px] md:text-xs text-mid-gray font-light">Exceptional strength &amp; scratch resistance</p>
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* ─── CURATED COLLECTIONS — ASYMMETRIC DESIGNER GRID ─── */}
       <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-8 md:space-y-12">
@@ -625,12 +628,12 @@ export const Home: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent" />
             
             <div className="absolute bottom-0 left-0 right-0 p-8 space-y-3 z-10">
-              <span className="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-amber-500/35">
-                <i className="fa-solid fa-arrow-trend-up text-[9px]" /> Trending Favorites
+              <span className="inline-flex items-center gap-1.5 bg-[#D69151]/25 text-[#EFE8E2] text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-[#D69151]/55">
+                <i className="fa-solid fa-arrow-trend-up text-[9px] text-[#D69151]" /> Trending Favorites
               </span>
-              <h3 className="font-brand text-3xl md:text-4xl text-white group-hover:text-brass transition-colors">Best Sellers Collection</h3>
-              <p className="text-xs text-white/70 font-light max-w-sm">Crafted for everyday utility and certified by 500+ collectors across the country.</p>
-              <span className="inline-flex items-center gap-1.5 text-brass text-[11px] font-bold uppercase tracking-widest group-hover:translate-x-1.5 transition-all">
+              <h3 className="font-brand text-3xl md:text-4xl text-[#EFE8E2] group-hover:text-brass transition-colors">Best Sellers Collection</h3>
+              <p className="text-xs text-[#EFE8E2]/80 font-light max-w-sm">Crafted for everyday utility and certified by 500+ collectors across the country.</p>
+              <span className="inline-flex items-center gap-1.5 text-brass text-[11px] font-bold uppercase tracking-widest group-hover:translate-x-1.5 transition-transform">
                 Explore Collection <i className="fa-solid fa-arrow-right text-[10px]" />
               </span>
             </div>
@@ -642,42 +645,46 @@ export const Home: React.FC = () => {
             {/* New Arrivals Card */}
             <Link
               to="/shop?section=new-arrivals"
-              className="group relative overflow-hidden rounded-3xl flex-1 min-h-[220px] shadow-md hover:shadow-xl transition-all duration-500 border border-warm-gray/20 block"
+              className="group relative overflow-hidden rounded-3xl flex-1 min-h-[220px] shadow-md hover:shadow-xl transition-[transform,box-shadow] duration-500 border border-warm-gray block"
             >
               <img
                 src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
                 alt="New Arrivals"
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-103 transition-transform duration-[1200ms]"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
               />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A1A15] via-[#0A1A15]/60 to-[#0A1A15]/20" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2D2D2D] via-[#2D2D2D]/65 to-[#2D2D2D]/20" />
               
               <div className="absolute bottom-0 left-0 right-0 p-6 space-y-2 z-10">
-                <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-emerald-500/30">
-                  <i className="fa-solid fa-sparkles text-[9px]" /> Just Fired
+                <span className="inline-flex items-center gap-1.5 bg-[#A8BC8F]/25 text-[#EFE8E2] text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-[#A8BC8F]/55">
+                  <i className="fa-solid fa-sparkles text-[9px] text-[#A8BC8F]" /> Just Fired
                 </span>
-                <h3 className="font-brand text-2xl text-warm-white group-hover:text-emerald-300 transition-colors drop-shadow-lg">New Arrivals</h3>
-                <p className="text-[11px] text-warm-white/75 font-light drop-shadow">Fresh porcelain designs straight from the kiln.</p>
+                <h3 className="font-brand text-2xl text-warm-white group-hover:text-[#A8BC8F] transition-colors drop-shadow-lg">New Arrivals</h3>
+                <p className="text-[11px] text-warm-white/80 font-light drop-shadow">Fresh porcelain designs straight from the kiln.</p>
               </div>
             </Link>
 
             {/* Exclusive Card */}
             <Link
               to="/shop?section=exclusive"
-              className="group relative overflow-hidden rounded-3xl flex-1 min-h-[220px] shadow-md hover:shadow-xl transition-all duration-500 border border-warm-gray/20 block"
+              className="group relative overflow-hidden rounded-3xl flex-1 min-h-[220px] shadow-md hover:shadow-xl transition-[transform,box-shadow] duration-500 border border-warm-gray block"
             >
               <img
                 src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=800&q=80"
                 alt="Exclusive Store"
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-103 transition-transform duration-[1200ms]"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1210] via-[#1A1210]/65 to-[#1A1210]/25" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2D2D2D] via-[#2D2D2D]/70 to-[#2D2D2D]/25" />
               
               <div className="absolute bottom-0 left-0 right-0 p-6 space-y-2 z-10">
-                <span className="inline-flex items-center gap-1.5 bg-brass/25 text-[#FAF8F5] text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-brass/35">
-                  <i className="fa-solid fa-crown text-[9px]" /> Limited Batches
+                <span className="inline-flex items-center gap-1.5 bg-[#CEAA9D]/25 text-[#EFE8E2] text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-[#CEAA9D]/55">
+                  <i className="fa-solid fa-crown text-[9px] text-brass" /> Limited Batches
                 </span>
-                <h3 className="font-brand text-2xl text-warm-white group-hover:text-[#D4B892] transition-colors drop-shadow-lg">Exclusive Edition</h3>
-                <p className="text-[11px] text-warm-white/75 font-light drop-shadow">Numbered art pieces with signed certificates.</p>
+                <h3 className="font-brand text-2xl text-warm-white group-hover:text-[#CEAA9D] transition-colors drop-shadow-lg">Exclusive Edition</h3>
+                <p className="text-[11px] text-warm-white/80 font-light drop-shadow">Numbered art pieces with signed certificates.</p>
               </div>
             </Link>
 
@@ -704,12 +711,13 @@ export const Home: React.FC = () => {
               <StaggerItem key={cat.id}>
                 <Link
                   to={`/shop?category=${cat.slug}`}
-                  className="group block bg-white border border-warm-gray/40 hover:border-brass/60 rounded-2xl p-3 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-center space-y-2.5"
+                  className="group block card-luxury rounded-2xl p-3 text-center space-y-2.5"
                 >
-                  <div className="aspect-square rounded-xl overflow-hidden bg-porcelain border border-warm-gray/20">
+                  <div className="aspect-square rounded-xl overflow-hidden bg-charcoal/5 border border-warm-gray">
                     <img
-                      src={cat.image_url || 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=500&q=80'}
+                      src={safeImageUrl(cat.image_url)}
                       alt={cat.name}
+                      onError={handleImageError}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -731,7 +739,7 @@ export const Home: React.FC = () => {
       )}
 
       {/* ─── KUDUCHEE STUDIO MANIFESTO (CINEMATIC PARALLAX SECTION) ─── */}
-      <section className="bg-[#FAF8F4] border-y border-warm-gray/25 py-20 lg:py-28">
+      <Reveal className="bg-[#CEAA9D]/14 border-y border-warm-gray py-20 lg:py-28">
         <div className="max-w-screen-xl mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Editorial Text Column */}
@@ -740,35 +748,37 @@ export const Home: React.FC = () => {
             <h2 className="font-brand text-3xl md:text-5xl text-charcoal leading-tight font-medium">
               We design memories, not just products.
             </h2>
-            <p className="text-xs md:text-sm text-mid-gray/90 leading-relaxed font-light font-sans">
+            <p className="text-xs md:text-sm text-mid-gray leading-relaxed font-light font-sans">
               At Kuduchee, we bridge ancient porcelain firing practices with contemporary lifestyles. Each ceramic item is carefully shaped from natural raw clays, coated in custom-formulated studio glazes, and vitrified at intense kiln temperatures for unmatched lifetime resilience.
             </p>
 
-            <div className="border-l-2 border-brass pl-4 py-1 italic font-brand text-charcoal/80 text-sm md:text-base">
+            <div className="border-l-2 border-brass pl-4 py-1 italic font-brand text-charcoal/85 text-sm md:text-base">
               "Indian dining is a ritual of sharing. Our plates and bowls are sized, contoured, and weighted to honor that sharing."
             </div>
 
             <div className="grid grid-cols-2 gap-4 pt-2">
-              <div className="bg-white p-4.5 rounded-2xl border border-warm-gray/30 shadow-2xs">
+              <div className="card-luxury p-4.5 rounded-2xl">
                 <span className="font-brand text-[15px] font-semibold text-charcoal">The Deer</span>
-                <p className="text-[10px] text-mid-gray/80 mt-1 leading-normal font-light">Elegance and organic calmness of form.</p>
+                <p className="text-[10px] text-mid-gray mt-1 leading-normal font-light">Elegance and organic calmness of form.</p>
               </div>
-              <div className="bg-white p-4.5 rounded-2xl border border-warm-gray/30 shadow-2xs">
+              <div className="card-luxury p-4.5 rounded-2xl">
                 <span className="font-brand text-[15px] font-semibold text-charcoal">The Squirrel</span>
-                <p className="text-[10px] text-mid-gray/80 mt-1 leading-normal font-light">Playful detailing &amp; absolute utility.</p>
+                <p className="text-[10px] text-mid-gray mt-1 leading-normal font-light">Playful detailing &amp; absolute utility.</p>
               </div>
             </div>
           </div>
 
           {/* Cinematic Side Image panel */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-warm-gray/30 group">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-warm-gray group">
               <img
                 src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80"
                 alt="Studio wheel clay working"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-[#12100E]/70 flex flex-col justify-center items-center p-8 text-center text-warm-white">
+              <div className="absolute inset-0 bg-[#2D2D2D]/72 flex flex-col justify-center items-center p-8 text-center text-warm-white">
                 <span className="text-[9px] font-bold tracking-[0.3em] text-brass uppercase block mb-2">Our Manifesto</span>
                 <h3 className="font-brand text-2xl md:text-3xl text-warm-white font-light italic leading-snug max-w-sm">
                   "We cannot change the food you eat. We can change the way you experience it."
@@ -784,15 +794,15 @@ export const Home: React.FC = () => {
           </div>
 
         </div>
-      </section>
+      </Reveal>
 
       {/* ─── DYNAMIC CONVERSATIONAL DISCOVERY ASSISTANT ─── */}
       <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12">
-        <div className="bg-gradient-to-br from-[#F6F3EC] via-white to-[#F6F3EC] border border-warm-gray/30 rounded-3xl p-6 md:p-10 lg:p-12 shadow-sm">
+        <div className="bg-[#C2B280]/12 border border-brass/30 rounded-3xl p-6 md:p-10 lg:p-12 shadow-sm">
           
-          <div className="flex items-center gap-4 border-b border-warm-gray/20 pb-6 mb-6">
-            <div className="w-12 h-12 rounded-full bg-brass/10 text-brass flex items-center justify-center shrink-0 shadow-inner">
-              <i className="fa-solid fa-sparkles text-lg" />
+          <div className="flex items-center gap-4 border-b border-warm-gray pb-6 mb-6">
+            <div className="w-12 h-12 rounded-full bg-brass/20 text-charcoal flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-sparkles text-lg text-brass" />
             </div>
             <div>
               <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-brass block">Artisan Guide</span>
@@ -807,7 +817,7 @@ export const Home: React.FC = () => {
               
               {/* Option block 1 */}
               <div className="space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray/80 block">1. What is the main occasion?</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray block">1. What is the main occasion?</span>
                 <div className="grid grid-cols-3 gap-3">
                   {[
                     { id: 'daily', label: 'Everyday Family', icon: 'fa-house-chimney' },
@@ -818,10 +828,10 @@ export const Home: React.FC = () => {
                       key={occ.id}
                       type="button"
                       onClick={() => setQuizOccasion(occ.id)}
-                      className={`p-3.5 rounded-2xl border text-center transition-all duration-300 flex flex-col items-center gap-2 ${
+                      className={`p-3.5 rounded-2xl border text-center transition-colors duration-200 flex flex-col items-center gap-2 cursor-pointer ${
                         quizOccasion === occ.id
-                          ? 'bg-charcoal text-warm-white border-charcoal shadow-md scale-102'
-                          : 'bg-white text-charcoal border-warm-gray/40 hover:border-brass/40'
+                          ? 'bg-charcoal text-warm-white border-charcoal shadow-md'
+                          : 'bg-warm-white text-charcoal border-warm-gray hover:border-brass'
                       }`}
                     >
                       <i className={`fa-solid ${occ.icon} text-sm`} />
@@ -833,21 +843,21 @@ export const Home: React.FC = () => {
 
               {/* Option block 2 */}
               <div className="space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray/80 block">2. Select Your Color Palette</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-mid-gray block">2. Select Your Color Palette</span>
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { id: 'charcoal', label: 'Charcoal & Gold', color: 'bg-[#282624] border-[#B19F53]' },
-                    { id: 'porcelain', label: 'Ivory & Cream', color: 'bg-[#FAF8F5] border-warm-gray/40' },
-                    { id: 'sage', label: 'Sage Porcelain', color: 'bg-[#768478] border-[#768478]/40' },
+                    { id: 'charcoal', label: 'Charcoal & Brass', color: 'bg-[#2D2D2D] border-[#C2B280]' },
+                    { id: 'porcelain', label: 'Porcelain & Rose', color: 'bg-[#EFE8E2] border-[#CEAA9D]' },
+                    { id: 'sage', label: 'Celadon Sage', color: 'bg-[#A8BC8F] border-[#2D2D2D]/30' },
                   ].map((pal) => (
                     <button
                       key={pal.id}
                       type="button"
                       onClick={() => setQuizPalette(pal.id)}
-                      className={`p-3.5 rounded-2xl border text-center transition-all duration-300 flex flex-col items-center gap-2 ${
+                      className={`p-3.5 rounded-2xl border text-center transition-colors duration-200 flex flex-col items-center gap-2 cursor-pointer ${
                         quizPalette === pal.id
-                          ? 'bg-charcoal text-warm-white border-charcoal shadow-md scale-102'
-                          : 'bg-white text-charcoal border-warm-gray/40 hover:border-brass/40'
+                          ? 'bg-charcoal text-warm-white border-charcoal shadow-md'
+                          : 'bg-warm-white text-charcoal border-warm-gray hover:border-brass'
                       }`}
                     >
                       <span className={`w-4 h-4 rounded-full ${pal.color} border shadow-inner`} />
@@ -860,7 +870,7 @@ export const Home: React.FC = () => {
             </form>
 
             {/* Live Recommendation Output Card */}
-            <div className="lg:col-span-5 bg-white p-5 rounded-3xl border border-brass/25 shadow-xl flex flex-col justify-between min-h-[290px] relative overflow-hidden animate-fadeIn">
+            <div className="lg:col-span-5 card-luxury p-5 rounded-3xl border border-brass/40 shadow-xl flex flex-col justify-between min-h-[290px] relative overflow-hidden">
               <div className="absolute top-2 right-4 text-[9px] font-extrabold uppercase tracking-widest text-brass">
                 Live Studio Match
               </div>
@@ -868,10 +878,11 @@ export const Home: React.FC = () => {
               {quizResult ? (
                 <>
                   <div className="space-y-4">
-                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-porcelain border border-warm-gray/20">
+                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-charcoal/5 border border-warm-gray">
                       <img
-                        src={quizResult.primary_image_url || 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80'}
+                        src={safeImageUrl(quizResult.primary_image_url)}
                         alt={quizResult.name}
+                        onError={handleImageError}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -884,7 +895,7 @@ export const Home: React.FC = () => {
 
                   <Link
                     to={`/product/${quizResult.slug}`}
-                    className="w-full mt-4 py-2.5 bg-charcoal hover:bg-brass text-white hover:text-charcoal text-center text-[10px] font-bold uppercase tracking-widest rounded-xl transition-colors block"
+                    className="w-full mt-4 py-2.5 bg-charcoal hover:bg-brass text-warm-white hover:text-charcoal text-center text-[10px] font-bold uppercase tracking-widest rounded-xl transition-colors block"
                   >
                     View Details &amp; Order
                   </Link>
@@ -917,7 +928,7 @@ export const Home: React.FC = () => {
         {loading ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 lg:gap-8">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="bg-[#FDFBF8] border border-warm-gray/45 rounded-2xl p-4">
+              <div key={n} className="bg-warm-white border border-warm-gray rounded-2xl p-4">
                 <div className="aspect-[4/5] w-full rounded-xl skeleton-shimmer mb-4" />
                 <div className="h-4 w-3/4 rounded skeleton-shimmer mb-2.5" />
                 <div className="h-3.5 w-1/3 rounded skeleton-shimmer" />
@@ -975,8 +986,9 @@ export const Home: React.FC = () => {
 
                       <Link to={`/product/${prod.slug}`}>
                         <img
-                          src={prod.primary_image_url || 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80'}
+                          src={safeImageUrl(prod.primary_image_url)}
                           alt={prod.name}
+                          onError={handleImageError}
                           loading="lazy"
                           decoding="async"
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
@@ -995,7 +1007,7 @@ export const Home: React.FC = () => {
                         {[...Array(5)].map((_, i) => (
                           <Star key={i} className={`w-2.5 h-2.5 ${i < Math.round(prod.avg_rating || 5) ? 'fill-brass text-brass' : 'text-warm-gray'}`} />
                         ))}
-                        <span className="text-[9px] text-mid-gray/70 font-semibold ml-1">
+                        <span className="text-[9px] text-mid-gray font-semibold ml-1">
                           {prod.reviews_count ? `(${prod.reviews_count})` : 'Studio Craft'}
                         </span>
                       </div>
@@ -1004,8 +1016,8 @@ export const Home: React.FC = () => {
                         <span className="text-sm md:text-base font-extrabold text-charcoal">₹{prod.offer_price}</span>
                         {Number(prod.mrp) > Number(prod.offer_price) && (
                           <>
-                            <span className="text-[10px] md:text-xs text-mid-gray/60 line-through">₹{prod.mrp}</span>
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-500/10 px-1.5 py-0.5 rounded ml-auto">
+                            <span className="text-[10px] md:text-xs text-mid-gray line-through">₹{prod.mrp}</span>
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-charcoal bg-[#A8BC8F]/35 border border-[#A8BC8F]/60 px-1.5 py-0.5 rounded ml-auto">
                               {Math.round(((Number(prod.mrp) - Number(prod.offer_price)) / Number(prod.mrp)) * 100)}% Off
                             </span>
                           </>
@@ -1022,24 +1034,24 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ─── EDITORIAL CUSTOMER STORIES & REVIEWS ─── */}
-      <section className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-8 md:space-y-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-warm-gray/30 pb-4">
+      <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-8 md:space-y-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-warm-gray pb-4">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-brass block font-sans">Noritake Inspired Social Proof</span>
             <h2 className="font-brand text-3xl md:text-5xl text-charcoal font-medium">Customer Stories &amp; Reviews</h2>
           </div>
           <button
             onClick={() => setIsReviewModalOpen(true)}
-            className="px-5 py-2.5 border border-charcoal/20 hover:border-brass/60 rounded-xl text-xs font-bold uppercase tracking-widest text-charcoal hover:text-brass bg-white transition-all shadow-2xs mt-2 sm:mt-0 flex items-center gap-2"
+            className="px-5 py-2.5 border border-warm-gray hover:border-brass rounded-xl text-xs font-bold uppercase tracking-widest text-charcoal hover:text-brass bg-warm-white transition-colors shadow-2xs mt-2 sm:mt-0 flex items-center gap-2 cursor-pointer"
           >
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Share Your Experience</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {customerReviews.map((rev) => (
-            <div key={rev.id} className="bg-white border border-warm-gray/40 rounded-2xl p-6 shadow-2xs space-y-4 flex flex-col justify-between hover:border-brass/30 transition-colors">
+            <StaggerItem key={rev.id} className="card-luxury rounded-2xl p-6 space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-0.5 text-brass">
@@ -1047,35 +1059,35 @@ export const Home: React.FC = () => {
                       <Star key={i} className="w-3.5 h-3.5 fill-brass" />
                     ))}
                   </div>
-                  <span className="text-[10px] text-mid-gray/70 font-semibold">{rev.date}</span>
+                  <span className="text-[10px] text-mid-gray font-semibold">{rev.date}</span>
                 </div>
                 <p className="text-xs md:text-sm text-charcoal leading-relaxed font-light italic">"{rev.comment}"</p>
               </div>
 
-              <div className="pt-3 border-t border-warm-gray/25 flex items-center justify-between text-xs">
+              <div className="pt-3 border-t border-warm-gray flex items-center justify-between text-xs">
                 <div>
                   <span className="font-bold text-charcoal block">{rev.name}</span>
-                  <span className="text-[10px] text-mid-gray/80">{rev.city}</span>
+                  <span className="text-[10px] text-mid-gray">{rev.city}</span>
                 </div>
-                <span className="text-[9px] font-bold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Verified Buyer
+                <span className="text-[9px] font-bold text-charcoal bg-[#A8BC8F]/30 px-2 py-0.5 rounded-full border border-[#A8BC8F]/60 flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3 text-charcoal" /> Verified Buyer
                 </span>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
-      </section>
+        </StaggerGrid>
+      </Reveal>
 
       {/* ─── JOIN THE STUDIO CIRCLE (PREMIUM NEWSLETTER) ─── */}
       <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 pb-6">
-        <div className="bg-gradient-to-br from-[#1E1C18] to-[#12100E] text-warm-white border border-brass/20 rounded-3xl p-8 md:p-12 lg:p-16 text-center space-y-6 relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 left-0 w-32 h-32 bg-brass/5 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 right-0 w-32 h-32 bg-brass/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-[#2D2D2D] text-warm-white border border-brass/35 rounded-3xl p-8 md:p-12 lg:p-16 text-center space-y-6 relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 left-0 w-32 h-32 bg-brass/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-32 h-32 bg-[#CEAA9D]/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="max-w-md mx-auto space-y-3">
             <span className="text-[9px] font-bold tracking-[0.3em] text-brass uppercase block">Studio Circle</span>
-            <h2 className="font-brand text-3xl md:text-5xl text-white font-medium">Join the Batch Releases</h2>
-            <p className="text-xs md:text-sm text-warm-white/70 font-light font-sans">
+            <h2 className="font-brand text-3xl md:text-5xl text-warm-white font-medium">Join the Batch Releases</h2>
+            <p className="text-xs md:text-sm text-warm-white/75 font-light font-sans">
               Subscribe to receive exclusive access to new kiln batch releases, limited-edition designs, and 10% off your first porcelain order.
             </p>
           </div>
@@ -1086,13 +1098,13 @@ export const Home: React.FC = () => {
               placeholder="Enter your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 px-5 py-3.5 bg-white/10 border border-white/20 focus:border-brass rounded-xl text-warm-white text-xs placeholder:text-warm-white/40 focus:outline-none transition-colors"
+              className="flex-1 px-5 py-3.5 bg-[#EFE8E2]/10 border border-[#EFE8E2]/25 focus:border-brass rounded-xl text-warm-white text-xs placeholder:text-warm-white/45 focus:outline-none transition-colors"
               required
               disabled={subscribed}
             />
             <button
               type="submit"
-              className="px-6 py-3.5 bg-brass hover:bg-warm-white text-charcoal font-bold text-xs uppercase tracking-widest rounded-xl transition-all duration-300 whitespace-nowrap shadow-lg shadow-brass/5"
+              className="px-6 py-3.5 bg-brass hover:bg-warm-white text-charcoal font-bold text-xs uppercase tracking-widest rounded-xl transition-colors duration-200 whitespace-nowrap shadow-lg shadow-brass/10 cursor-pointer"
               disabled={subscribed}
             >
               {subscribed ? 'Subscribed' : 'Join Circle'}
@@ -1100,7 +1112,7 @@ export const Home: React.FC = () => {
           </form>
 
           {subscribed && (
-            <p className="text-[11px] text-brass font-bold animate-pulse">
+            <p className="text-[11px] text-brass font-bold">
               Welcome! Use code <span className="font-mono underline">STUDIO10</span> on checkout for 10% off your order.
             </p>
           )}
@@ -1108,11 +1120,11 @@ export const Home: React.FC = () => {
       </Reveal>
 
       {/* ─── SHOP @KUDUCHEE INSTAGRAM FEED ─── */}
-      <section className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-6 pb-12 animate-fadeIn">
+      <Reveal className="max-w-screen-xl mx-auto px-6 md:px-12 space-y-6 pb-12">
         <div className="text-center space-y-1.5">
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-brass block">Social Media</span>
           <h2 className="font-brand text-2xl md:text-3xl text-charcoal">Shop @kuduchee.official</h2>
-          <p className="text-xs text-mid-gray/70 font-light">Tag #KuducheeHome on Instagram to share your dinnerware styling.</p>
+          <p className="text-xs text-mid-gray font-light">Tag #KuducheeHome on Instagram to share your dinnerware styling.</p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -1127,16 +1139,16 @@ export const Home: React.FC = () => {
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative aspect-square rounded-2xl overflow-hidden bg-porcelain border border-warm-gray/20 block shadow-2xs hover:shadow-md transition-shadow"
+              className="group relative aspect-square rounded-2xl overflow-hidden bg-charcoal/5 border border-warm-gray block shadow-2xs hover:shadow-md transition-shadow"
             >
-              <img src={img} alt="Instagram Post" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[800ms]" />
+              <img src={img} alt="Instagram Post" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-charcoal/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-warm-white">
                 <Camera className="w-7 h-7" />
               </div>
             </a>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* ─── USER FEEDBACK MODAL ─── */}
       <AnimatedModal

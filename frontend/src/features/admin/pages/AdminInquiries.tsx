@@ -110,25 +110,25 @@ export const AdminInquiries: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
-          <Clock className="w-5 h-5 text-amber-600 mx-auto mb-1" />
-          <p className="font-brand text-2xl text-amber-700">{pendingCount}</p>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600">Open</p>
+        <div className="bg-[#D69151]/18 border border-[#D69151]/55 rounded-2xl p-4 text-center">
+          <Clock className="w-5 h-5 text-[#D69151] mx-auto mb-1" />
+          <p className="font-brand text-2xl text-charcoal">{pendingCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal/75">Open</p>
         </div>
-        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 mx-auto mb-1" />
-          <p className="font-brand text-2xl text-emerald-700">{resolvedCount}</p>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Resolved</p>
+        <div className="bg-[#A8BC8F]/25 border border-[#A8BC8F]/60 rounded-2xl p-4 text-center">
+          <CheckCircle2 className="w-5 h-5 text-charcoal mx-auto mb-1" />
+          <p className="font-brand text-2xl text-charcoal">{resolvedCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal/75">Resolved</p>
         </div>
-        <div className="bg-white border border-warm-gray/50 rounded-2xl p-4 text-center">
-          <MessageSquare className="w-5 h-5 text-mid-gray mx-auto mb-1" />
+        <div className="card-luxury rounded-2xl p-4 text-center">
+          <MessageSquare className="w-5 h-5 text-brass mx-auto mb-1" />
           <p className="font-brand text-2xl text-charcoal">{inquiries.length}</p>
           <p className="text-[10px] font-bold uppercase tracking-wider text-mid-gray">Total</p>
         </div>
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-warm-gray/50 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 card-luxury p-4 rounded-2xl">
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
           {[
             { key: 'pending', label: 'Open', count: pendingCount },
@@ -182,8 +182,8 @@ export const AdminInquiries: React.FC = () => {
           {filtered.map((inq) => (
             <StaggerItem
               key={inq.id}
-              className={`bg-white border rounded-2xl p-6 shadow-xs transition-all space-y-4 ${
-                inq.is_resolved ? 'border-emerald-200/80' : 'border-amber-200'
+              className={`card-luxury rounded-2xl p-6 space-y-4 ${
+                inq.is_resolved ? 'border-[#A8BC8F]/60' : 'border-[#D69151]/55'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-warm-gray/30 pb-3">
@@ -193,8 +193,8 @@ export const AdminInquiries: React.FC = () => {
                     <span
                       className={`text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
                         inq.is_resolved
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                          : 'bg-amber-50 text-amber-700 border-amber-200'
+                          ? 'bg-[#A8BC8F]/30 text-charcoal border-[#A8BC8F]/65'
+                          : 'bg-[#D69151]/20 text-charcoal border-[#D69151]/55'
                       }`}
                     >
                       {inq.is_resolved ? 'Resolved' : 'Open'}
@@ -238,10 +238,10 @@ export const AdminInquiries: React.FC = () => {
                   <button
                     onClick={() => handleToggleResolved(inq)}
                     disabled={actionId === inq.id}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
+                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
                       inq.is_resolved
-                        ? 'bg-porcelain text-charcoal border border-warm-gray/60 hover:bg-warm-gray/30'
-                        : 'bg-emerald-700 text-white hover:bg-emerald-800 shadow-xs'
+                        ? 'bg-charcoal/8 text-charcoal border border-warm-gray hover:bg-charcoal/15'
+                        : 'bg-[#A8BC8F] text-charcoal hover:bg-brass shadow-xs'
                     }`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export const AdminInquiries: React.FC = () => {
                   <button
                     onClick={() => handleDelete(inq.id)}
                     disabled={actionId === inq.id}
-                    className="p-2 rounded-xl bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 transition-colors cursor-pointer disabled:opacity-50"
+                    className="p-2 rounded-xl bg-[#CEAA9D]/35 text-charcoal border border-[#CEAA9D] hover:bg-[#D69151] hover:text-warm-white transition-colors cursor-pointer disabled:opacity-50"
                     title="Delete Inquiry"
                   >
                     <Trash2 className="w-4 h-4" />

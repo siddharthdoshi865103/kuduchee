@@ -17,7 +17,7 @@ export const AdminLayout: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center bg-[#FAF6F1]">
+      <div className="h-screen flex items-center justify-center bg-[#EFE8E2]">
         <div className="w-8 h-8 border-2 border-brass border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -135,7 +135,7 @@ export const AdminLayout: React.FC = () => {
       </nav>
 
       {/* Footer Admin Profile */}
-      <div className="p-4 border-t border-warm-gray/30 bg-porcelain/40">
+      <div className="p-4 border-t border-warm-gray bg-[#CEAA9D]/12">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full bg-charcoal text-warm-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
             {user?.username?.[0]?.toUpperCase() || 'A'}
@@ -146,7 +146,7 @@ export const AdminLayout: React.FC = () => {
           </div>
           <button
             onClick={() => { logout(); navigate('/admin/login'); }}
-            className="p-2 text-charcoal/40 hover:text-red-500 transition-colors rounded-lg hover:bg-charcoal/5 shrink-0 cursor-pointer"
+            className="p-2 text-charcoal/50 hover:text-[#D69151] transition-colors rounded-lg hover:bg-charcoal/5 shrink-0 cursor-pointer"
             title="Sign Out"
           >
             <i className="fa-solid fa-right-from-bracket" />
@@ -157,10 +157,10 @@ export const AdminLayout: React.FC = () => {
   );
 
   return (
-    <div className="h-screen overflow-hidden bg-[#FAF6F1] flex font-sans text-charcoal">
+    <div className="h-screen overflow-hidden bg-[#EFE8E2] flex font-sans text-charcoal">
 
       {/* ─── DESKTOP SIDEBAR ─── */}
-      <aside className="hidden lg:flex w-64 bg-[#FDFBF8] text-charcoal flex-col shrink-0 border-r border-warm-gray/55 shadow-sm h-full">
+      <aside className="hidden lg:flex w-64 bg-[#EFE8E2] text-charcoal flex-col shrink-0 border-r border-warm-gray shadow-sm h-full">
         {renderSidebarContent()}
       </aside>
 
@@ -173,7 +173,7 @@ export const AdminLayout: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
+              className="fixed inset-0 z-40 bg-charcoal/55 backdrop-blur-[2px] lg:hidden"
               onClick={() => setSidebarOpen(false)}
             />
             <motion.aside
@@ -181,7 +181,7 @@ export const AdminLayout: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.28, ease: LUXURY_EASE }}
-              className="fixed top-0 left-0 z-50 h-full w-72 bg-[#FDFBF8] flex flex-col shadow-2xl lg:hidden"
+              className="fixed top-0 left-0 z-50 h-full w-72 bg-[#EFE8E2] border-r border-brass/30 flex flex-col shadow-2xl lg:hidden"
             >
               <button
                 onClick={() => setSidebarOpen(false)}
@@ -196,10 +196,10 @@ export const AdminLayout: React.FC = () => {
       </AnimatePresence>
 
       {/* ─── MAIN CONTENT AREA ─── */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#FAF6F1] h-full overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 bg-[#EFE8E2] h-full overflow-hidden">
 
         {/* Top Header */}
-        <header className="h-14 bg-[#FDFBF8]/92 backdrop-blur-md border-b border-warm-gray/45 px-4 md:px-8 flex items-center justify-between shadow-2xs shrink-0">
+        <header className="h-14 bg-[#EFE8E2]/95 backdrop-blur-md border-b border-warm-gray px-4 md:px-8 flex items-center justify-between shadow-2xs shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -220,20 +220,20 @@ export const AdminLayout: React.FC = () => {
               href={DJANGO_ADMIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-brass/10 border border-brass/30 text-charcoal rounded-xl text-[11px] font-bold hover:bg-brass transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-brass/15 border border-brass/40 text-charcoal rounded-xl text-[11px] font-bold hover:bg-brass transition-colors"
             >
               <i className="fa-solid fa-database text-brass" />
               <span>Django Admin</span>
             </a>
 
-            <div className="flex items-center gap-2 bg-[#EFE8E2]/60 px-3 py-1.5 rounded-full border border-warm-gray/50">
-              <div className="w-2 h-2 rounded-full bg-success" />
+            <div className="flex items-center gap-2 bg-charcoal/[0.04] px-3 py-1.5 rounded-full border border-warm-gray">
+              <div className="w-2 h-2 rounded-full bg-[#A8BC8F]" />
               <span className="text-[11px] font-bold text-charcoal hidden xs:block">{user?.username}</span>
             </div>
 
             <button
               onClick={() => { logout(); navigate('/admin/login'); }}
-              className="lg:hidden p-2 text-charcoal/40 hover:text-red-500 transition-colors rounded-lg hover:bg-charcoal/5 cursor-pointer"
+              className="lg:hidden p-2 text-charcoal/45 hover:text-[#D69151] transition-colors rounded-lg hover:bg-charcoal/5 cursor-pointer"
               title="Sign Out"
             >
               <i className="fa-solid fa-right-from-bracket" />
@@ -254,7 +254,7 @@ export const AdminLayout: React.FC = () => {
         </main>
 
         {/* ─── MOBILE BOTTOM TAB BAR ─── */}
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FDFBF8]/96 backdrop-blur-md border-t border-warm-gray/45 flex items-stretch shadow-[0_-4px_20px_rgba(26,24,20,0.06)]">
+        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#EFE8E2]/96 backdrop-blur-md border-t border-warm-gray flex items-stretch shadow-[0_-4px_20px_rgba(45,45,45,0.08)]">
           {mobileTabItems.map((item) => {
             const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
             return (

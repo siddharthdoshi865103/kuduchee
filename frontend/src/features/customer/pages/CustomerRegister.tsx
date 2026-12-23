@@ -39,25 +39,22 @@ export const CustomerRegister: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 md:py-24 px-4 sm:px-6 md:px-8 bg-[#FAF8F5] relative overflow-hidden font-sans">
+    <div className="min-h-screen flex items-center justify-center py-12 md:py-24 px-4 sm:px-6 md:px-8 bg-[#EFE8E2] relative overflow-hidden font-sans">
       
       {/* Editorial Luxury Ambient Background Glows */}
-      <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,_rgba(212,184,146,0.15)_0%,_transparent_70%)] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,_rgba(196,168,130,0.12)_0%,_transparent_70%)] pointer-events-none" />
+      <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,_rgba(194,178,128,0.22)_0%,_transparent_70%)] pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,_rgba(206,170,157,0.22)_0%,_transparent_70%)] pointer-events-none" />
 
-      {/* Grid Pattern overlay for texture */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.012)_1px,_transparent_1px),_linear-gradient(90deg,_rgba(0,0,0,0.012)_1px,_transparent_1px)] bg-[size:32px_32px] opacity-100 pointer-events-none" />
-
-      <PageTransition className="w-full max-w-4xl grid lg:grid-cols-12 gap-0 rounded-[32px] overflow-hidden border border-warm-gray/60 shadow-[0_30px_70px_-15px_rgba(27,24,20,0.15)] bg-warm-white relative z-10">
+      <PageTransition className="w-full max-w-4xl grid lg:grid-cols-12 gap-0 rounded-[32px] overflow-hidden border border-brass/35 shadow-[0_30px_70px_-15px_rgba(45,45,45,0.2)] bg-warm-white relative z-10">
         
         {/* Left Column: Stunning Editorial Porcelain Studio Banner */}
-        <div className="hidden lg:flex lg:col-span-5 relative bg-[#1C1A17] text-warm-white p-12 flex-col justify-between overflow-hidden">
+        <div className="hidden lg:flex lg:col-span-5 relative bg-[#2D2D2D] text-warm-white p-12 flex-col justify-between overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
             alt="Kuduchee Porcelain Glazing"
             className="absolute inset-0 w-full h-full object-cover filter brightness-[0.4] contrast-[1.05] z-0 scale-102 transition-transform duration-[10000ms] hover:scale-108"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A17] via-[#1C1A17]/35 to-transparent z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#2D2D2D] via-[#2D2D2D]/45 to-transparent z-10" />
 
           {/* Top Branding Block */}
           <div className="relative z-20 space-y-2">
@@ -94,21 +91,21 @@ export const CustomerRegister: React.FC = () => {
         </div>
 
         {/* Right Column: Clean Register Form */}
-        <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-[#FCFAF7] relative">
+        <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-[#EFE8E2] relative">
           
           {/* Top gold accent line for registry column */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C2B267]/25 to-transparent lg:hidden" />
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-brass/40 to-transparent lg:hidden" />
 
           <div className="space-y-6 max-w-md mx-auto w-full">
             
             {/* Header */}
             <div className="text-center lg:text-left space-y-1.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass/10 border border-brass/20 text-brass text-[9px] font-bold uppercase tracking-wider mb-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass/20 border border-brass/35 text-charcoal text-[9px] font-bold uppercase tracking-wider mb-1">
                 <UserPlus className="w-3 h-3 text-brass" />
                 <span>Customer Registry</span>
               </div>
               <h1 className="font-brand text-2xl md:text-3xl text-charcoal tracking-tight font-normal">Join Kuduchee</h1>
-              <p className="text-xs text-mid-gray/80 font-light">
+              <p className="text-xs text-mid-gray font-light">
                 Register below to create your customer profile and access the studio shop.
               </p>
             </div>
@@ -117,38 +114,38 @@ export const CustomerRegister: React.FC = () => {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-3 pt-1">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label htmlFor="reg-first-name" className="block text-[9px] font-bold uppercase tracking-widest text-[#9E7A4B]">First Name</label>
+                  <label htmlFor="reg-first-name" className="block text-[9px] font-bold uppercase tracking-widest text-brass">First Name</label>
                   <input
                     {...register('first_name')}
                     id="reg-first-name"
                     name="first_name"
                     type="text"
                     placeholder="Enter first name"
-                    className="w-full rounded-xl px-4 py-3 text-xs bg-warm-white/40 border border-warm-gray/60 focus:bg-white focus:outline-none focus:border-brass transition-all font-light text-charcoal"
+                    className="w-full rounded-xl px-4 py-3 text-xs bg-charcoal/[0.04] border border-warm-gray/60 focus:outline-none focus:border-brass transition-colors font-light text-charcoal"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="reg-last-name" className="block text-[9px] font-bold uppercase tracking-widest text-[#9E7A4B]">Last Name</label>
+                  <label htmlFor="reg-last-name" className="block text-[9px] font-bold uppercase tracking-widest text-brass">Last Name</label>
                   <input
                     {...register('last_name')}
                     id="reg-last-name"
                     name="last_name"
                     type="text"
                     placeholder="Enter last name"
-                    className="w-full rounded-xl px-4 py-3 text-xs bg-warm-white/40 border border-warm-gray/60 focus:bg-white focus:outline-none focus:border-brass transition-all font-light text-charcoal"
+                    className="w-full rounded-xl px-4 py-3 text-xs bg-charcoal/[0.04] border border-warm-gray/60 focus:outline-none focus:border-brass transition-colors font-light text-charcoal"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="reg-username" className="block text-[9px] font-bold uppercase tracking-widest text-[#9E7A4B]">Username *</label>
+                <label htmlFor="reg-username" className="block text-[9px] font-bold uppercase tracking-widest text-brass">Username *</label>
                 <input
                   {...register('username')}
                   id="reg-username"
                   name="username"
                   type="text"
                   placeholder="Choose unique username"
-                  className={`w-full rounded-xl px-4 py-3 text-xs bg-warm-white/40 border focus:bg-white focus:outline-none focus:border-brass transition-all font-light text-charcoal ${
+                  className={`w-full rounded-xl px-4 py-3 text-xs bg-charcoal/[0.04] border focus:outline-none focus:border-brass transition-colors font-light text-charcoal ${
                     errors.username ? 'border-error/60' : 'border-warm-gray/60'
                   }`}
                 />
@@ -158,14 +155,14 @@ export const CustomerRegister: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="reg-email" className="block text-[9px] font-bold uppercase tracking-widest text-[#9E7A4B]">Email Address *</label>
+                <label htmlFor="reg-email" className="block text-[9px] font-bold uppercase tracking-widest text-brass">Email Address *</label>
                 <input
                   {...register('email')}
                   id="reg-email"
                   name="email"
                   type="email"
                   placeholder="name@example.com"
-                  className={`w-full rounded-xl px-4 py-3 text-xs bg-warm-white/40 border focus:bg-white focus:outline-none focus:border-brass transition-all font-light text-charcoal ${
+                  className={`w-full rounded-xl px-4 py-3 text-xs bg-charcoal/[0.04] border focus:outline-none focus:border-brass transition-colors font-light text-charcoal ${
                     errors.email ? 'border-error/60' : 'border-warm-gray/60'
                   }`}
                 />
@@ -175,7 +172,7 @@ export const CustomerRegister: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="reg-password" className="block text-[9px] font-bold uppercase tracking-widest text-[#9E7A4B]">Password *</label>
+                <label htmlFor="reg-password" className="block text-[9px] font-bold uppercase tracking-widest text-brass">Password *</label>
                 <div className="relative">
                   <input
                     {...register('password')}
@@ -183,7 +180,7 @@ export const CustomerRegister: React.FC = () => {
                     name="password"
                     type={showPassword ? 'text' : 'password'}
                     placeholder="Min 6 characters"
-                    className={`w-full rounded-xl px-4 py-3 text-xs bg-warm-white/40 border focus:bg-white focus:outline-none focus:border-brass transition-all pr-11 font-light text-charcoal ${
+                    className={`w-full rounded-xl px-4 py-3 text-xs bg-charcoal/[0.04] border focus:outline-none focus:border-brass transition-colors pr-11 font-light text-charcoal ${
                       errors.password ? 'border-error/60' : 'border-warm-gray/60'
                     }`}
                   />

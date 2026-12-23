@@ -13,18 +13,19 @@ import {
   Copy,
 } from 'lucide-react';
 import { AnimatedModal, StaggerGrid, StaggerItem } from '../../../components/ui/Motion';
+import { motion } from 'framer-motion';
 
 const ORDER_STATUS_BADGE: Record<string, string> = {
-  PENDING_VERIFICATION: 'bg-amber-50 text-amber-800 border-amber-200',
-  APPROVED: 'bg-blue-50 text-blue-800 border-blue-200',
-  PROCESSING: 'bg-purple-50 text-purple-800 border-purple-200',
-  SHIPPED: 'bg-indigo-50 text-indigo-800 border-indigo-200',
-  OUT_FOR_DELIVERY: 'bg-cyan-50 text-cyan-800 border-cyan-200',
-  DELIVERED: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  CANCEL_REQUESTED: 'bg-amber-100 text-amber-900 border-amber-300',
-  CANCELLED: 'bg-zinc-100 text-zinc-700 border-zinc-300',
-  REFUND_PROCESSED: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-  REJECTED: 'bg-rose-50 text-rose-700 border-rose-200',
+  PENDING_VERIFICATION: 'bg-[#D69151]/20 text-charcoal border-[#D69151]/55',
+  APPROVED: 'bg-[#A8BC8F]/25 text-charcoal border-[#A8BC8F]/60',
+  PROCESSING: 'bg-[#C2B280]/25 text-charcoal border-[#C2B280]/60',
+  SHIPPED: 'bg-[#C2B280] text-charcoal border-[#C2B280]',
+  OUT_FOR_DELIVERY: 'bg-[#D69151] text-warm-white border-[#D69151]',
+  DELIVERED: 'bg-[#A8BC8F] text-charcoal border-[#A8BC8F]',
+  CANCEL_REQUESTED: 'bg-[#CEAA9D]/35 text-charcoal border-[#CEAA9D]',
+  CANCELLED: 'bg-charcoal/10 text-charcoal border-charcoal/25',
+  REFUND_PROCESSED: 'bg-[#A8BC8F]/35 text-charcoal border-[#A8BC8F]',
+  REJECTED: 'bg-[#CEAA9D]/45 text-charcoal border-[#CEAA9D]',
 };
 
 export const AdminOrders: React.FC = () => {
@@ -174,20 +175,30 @@ export const AdminOrders: React.FC = () => {
           { key: 'PROCESSING', label: 'Processing' },
           { key: 'SHIPPED', label: 'Shipped' },
           { key: 'DELIVERED', label: 'Delivered' },
-        ].map((pill) => (
-          <button
-            key={pill.key || 'all'}
-            type="button"
-            onClick={() => setStatusFilter(pill.key)}
-            className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
-              statusFilter === pill.key
-                ? 'bg-brass text-charcoal border-brass shadow-xs'
-                : 'bg-[#FDFBF8] text-mid-gray border-warm-gray/55 hover:border-brass hover:text-charcoal'
-            }`}
-          >
-            {pill.label}
-          </button>
-        ))}
+        ].map((pill) => {
+          const isActive = statusFilter === pill.key;
+          return (
+            <button
+              key={pill.key || 'all'}
+              type="button"
+              onClick={() => setStatusFilter(pill.key)}
+              className={`relative px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer overflow-hidden ${
+                isActive
+                  ? 'text-charcoal border-brass shadow-xs'
+                  : 'bg-warm-white text-mid-gray border-warm-gray hover:border-brass hover:text-charcoal'
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="admin-orders-filter-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 bg-brass z-0"
+                />
+              )}
+              <span className="relative z-10">{pill.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Toolbar / Filters */}
@@ -318,11 +329,11 @@ export const AdminOrders: React.FC = () => {
 
               {/* Tracking Information Display if Shipped/Out for Delivery */}
               {ord.tracking_number && (
-                <div className="bg-purple-50 border border-purple-200 p-4 rounded-xl text-xs text-purple-900 flex items-start justify-between gap-4">
+                <div className="bg-brass/15 border border-brass/45 p-4 rounded-xl text-xs text-charcoal flex items-start justify-between gap-4">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 block">Courier &amp; Tracking</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-brass block">Courier &amp; Tracking</span>
                     <span className="font-bold block">{ord.courier_partner || 'Standard Courier'} — #{ord.tracking_number}</span>
-                    {ord.tracking_notes && <p className="text-[11px] text-purple-800 font-light mt-0.5">{ord.tracking_notes}</p>}
+                    {ord.tracking_notes && <p className="text-[11px] text-mid-gray font-light mt-0.5">{ord.tracking_notes}</p>}
                   </div>
                 </div>
               )}
@@ -350,13 +361,13 @@ export const AdminOrders: React.FC = () => {
                       <button
                         onClick={() => handleApprove(ord.id)}
                         disabled={approvingId === ord.id}
-                        className="bg-emerald-700 text-white px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-emerald-800 transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        className="bg-[#A8BC8F] text-charcoal px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-brass transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" /> {approvingId === ord.id ? 'Approving…' : 'Approve Payment'}
                       </button>
                       <button
                         onClick={() => openRejectModal(ord)}
-                        className="bg-error text-white px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-error/90 transition-all flex items-center gap-1 cursor-pointer"
+                        className="bg-[#CEAA9D]/55 text-charcoal border border-[#CEAA9D] px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider hover:bg-[#D69151] hover:text-warm-white transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <XCircle className="w-3.5 h-3.5" /> Reject Payment
                       </button>

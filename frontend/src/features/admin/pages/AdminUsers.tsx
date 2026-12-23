@@ -66,9 +66,9 @@ export const AdminUsers: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6 md:space-y-8 animate-fadeIn font-sans pb-12">
+    <div className="space-y-6 md:space-y-8 font-sans pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-warm-gray/40 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-warm-gray pb-5">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-widest text-brass block mb-1">
             Studio Intelligence Console
@@ -76,7 +76,7 @@ export const AdminUsers: React.FC = () => {
           <h1 className="font-brand text-2xl md:text-3xl text-charcoal">Registered User Accounts</h1>
         </div>
         <div className="flex items-center gap-2">
-          <div className="bg-[#17150F] text-brass text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full border border-brass/20 flex items-center gap-1.5 shadow-sm">
+          <div className="bg-charcoal text-brass text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full border border-brass/30 flex items-center gap-1.5 shadow-sm">
             <Users className="w-3.5 h-3.5" />
             <span>Total Accounts: {users.length}</span>
           </div>
@@ -131,18 +131,18 @@ export const AdminUsers: React.FC = () => {
           {filteredUsers.map((u) => (
             <StaggerItem
               key={u.id}
-              className={`bg-warm-white border rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between ${
-                u.is_staff ? 'border-brass/50 bg-gradient-to-br from-warm-white to-[#F9F6EE]' : 'border-warm-gray/50'
+              className={`card-luxury rounded-2xl p-6 flex flex-col justify-between ${
+                u.is_staff ? 'border-brass/65 bg-[#C2B280]/10' : ''
               }`}
             >
               <div className="space-y-4">
                 {/* Username & Avatar Row */}
-                <div className="flex items-center justify-between border-b border-warm-gray/30 pb-3">
+                <div className="flex items-center justify-between border-b border-warm-gray pb-3">
                   <div className="flex items-center gap-3">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border shadow-inner ${
                       u.is_staff
-                        ? 'bg-brass/25 border-brass/50 text-[#17150F]'
-                        : 'bg-porcelain border-warm-gray/50 text-charcoal'
+                        ? 'bg-brass/30 border-brass/60 text-charcoal'
+                        : 'bg-charcoal/8 border-warm-gray text-charcoal'
                     }`}>
                       {u.username?.[0]?.toUpperCase() || 'U'}
                     </div>
@@ -150,11 +150,11 @@ export const AdminUsers: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-charcoal text-sm">{u.username}</span>
                         {u.is_staff ? (
-                          <span className="inline-flex items-center gap-0.5 bg-brass/20 text-[#17150F] text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border border-brass/35">
+                          <span className="inline-flex items-center gap-0.5 bg-brass/25 text-charcoal text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border border-brass/45">
                             <ShieldCheck className="w-2.5 h-2.5" /> Staff
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-0.5 bg-indigo-50 text-indigo-700 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border border-indigo-200/50">
+                          <span className="inline-flex items-center gap-0.5 bg-[#A8BC8F]/25 text-charcoal text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border border-[#A8BC8F]/55">
                             Customer
                           </span>
                         )}
@@ -193,7 +193,7 @@ export const AdminUsers: React.FC = () => {
               </div>
 
               {/* Order Performance and Metrics */}
-              <div className="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-warm-gray/30 bg-[#FAF8F5]/60 -mx-6 -mb-6 p-6 rounded-b-2xl">
+              <div className="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-warm-gray bg-charcoal/[0.03] -mx-6 -mb-6 p-6 rounded-b-2xl">
                 <div className="space-y-1">
                   <span className="text-[9px] font-bold uppercase tracking-widest text-mid-gray block">
                     Orders Placed
@@ -208,7 +208,7 @@ export const AdminUsers: React.FC = () => {
                     Total Spent
                   </span>
                   <div className="flex items-center gap-1">
-                    <DollarSign className="w-4 h-4 text-emerald-600" />
+                    <DollarSign className="w-4 h-4 text-[#A8BC8F]" />
                     <span className="font-bold text-charcoal text-sm">₹{u.total_spent.toLocaleString('en-IN')}</span>
                   </div>
                 </div>

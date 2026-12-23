@@ -6,7 +6,7 @@ import { Reveal, StaggerGrid, StaggerItem } from '../../../components/ui/Motion'
 
 export const AboutUs: React.FC = () => {
   return (
-    <div className="animate-fadeIn font-sans text-charcoal space-y-16 pb-20">
+    <div className="font-sans text-charcoal space-y-16 pb-20">
       <SEO
         title="About Kuduchee (Kudu Chee) — Brand Story & Anil Panda"
         description="Learn the origin story of Kuduchee (Kudu Chee) by Anil Panda & Kaviz Creations Private Limited. Crafting 1280°C high-fired porcelain dinnerware inspired by nature."
@@ -14,8 +14,8 @@ export const AboutUs: React.FC = () => {
       />
       
       {/* ─── HERO SECTION ─── */}
-      <section className="relative bg-[#171511] text-warm-white py-16 md:py-24 px-6 md:px-12 border-b border-brass/20 shadow-2xl overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#171511] via-[#171511]/80 to-transparent z-10" />
+      <section className="relative bg-[#2D2D2D] text-warm-white py-16 md:py-24 px-6 md:px-12 border-b border-brass/25 shadow-2xl overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2D2D2D] via-[#2D2D2D]/82 to-transparent z-10" />
         <img
           src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=1600&q=85"
           alt="Kuduchee Porcelain Studio Craft"
@@ -184,7 +184,7 @@ export const AboutUs: React.FC = () => {
       </section>
 
       {/* ─── COLLECTION STORIES & STRATEGY ─── */}
-      <section className="bg-[#1C1A17] text-warm-white py-20 px-6 md:px-12">
+      <section className="bg-[#2D2D2D] text-warm-white py-20 px-6 md:px-12">
         <div className="max-w-screen-xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-[10px] font-bold uppercase tracking-widest text-brass block">Story-Driven Collections</span>

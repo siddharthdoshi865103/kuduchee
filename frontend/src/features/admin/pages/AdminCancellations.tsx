@@ -117,7 +117,7 @@ export const AdminCancellations: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6 animate-fadeIn font-sans pb-12">
+    <div className="space-y-6 font-sans pb-12">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-warm-gray/40 pb-5">
         <div>
@@ -206,10 +206,10 @@ export const AdminCancellations: React.FC = () => {
                     <span
                       className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
                         isPending
-                          ? 'bg-amber-500/15 text-amber-900 border-amber-500/30'
+                          ? 'bg-[#D69151]/25 text-charcoal border-[#D69151]/60'
                           : isProcessed
-                          ? 'bg-emerald-500/15 text-emerald-900 border-emerald-500/30'
-                          : 'bg-zinc-100 text-zinc-700 border-zinc-300'
+                          ? 'bg-[#A8BC8F]/30 text-charcoal border-[#A8BC8F]/60'
+                          : 'bg-charcoal/10 text-charcoal border-charcoal/25'
                       }`}
                     >
                       {ord.status.replace(/_/g, ' ')}
@@ -219,8 +219,8 @@ export const AdminCancellations: React.FC = () => {
 
                 {/* Reason */}
                 {ord.cancellation_reason && (
-                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900">
-                    <span className="font-bold uppercase tracking-wider text-[10px] text-amber-800 block mb-0.5">
+                  <div className="bg-[#CEAA9D]/22 border border-[#CEAA9D]/60 rounded-xl p-3.5 text-xs text-charcoal">
+                    <span className="font-bold uppercase tracking-wider text-[10px] text-brass block mb-0.5">
                       Reason for Cancellation:
                     </span>
                     <p className="font-light leading-relaxed">"{ord.cancellation_reason}"</p>
@@ -298,12 +298,12 @@ export const AdminCancellations: React.FC = () => {
 
                 {/* Refund Reference if already processed */}
                 {ord.refund_transaction_ref && (
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-900 space-y-1">
-                    <span className="font-bold uppercase tracking-wider text-[10px] text-emerald-700 block">
+                  <div className="bg-[#A8BC8F]/25 border border-[#A8BC8F]/60 rounded-xl p-3.5 text-xs text-charcoal space-y-1">
+                    <span className="font-bold uppercase tracking-wider text-[10px] text-brass block">
                       Refund Processed UTR / Transaction Ref:
                     </span>
-                    <span className="font-mono font-bold text-sm text-emerald-800">{ord.refund_transaction_ref}</span>
-                    {ord.refund_notes && <p className="text-emerald-700 font-light mt-1">{ord.refund_notes}</p>}
+                    <span className="font-mono font-bold text-sm text-charcoal">{ord.refund_transaction_ref}</span>
+                    {ord.refund_notes && <p className="text-charcoal/80 font-light mt-1">{ord.refund_notes}</p>}
                   </div>
                 )}
 
@@ -318,7 +318,7 @@ export const AdminCancellations: React.FC = () => {
                           setRefundNotes('');
                           setRefundStatusChoice('REFUND_PROCESSED');
                         }}
-                        className="px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold hover:bg-emerald-800 transition-all flex items-center gap-1.5 shadow-xs"
+                        className="px-4 py-2 bg-[#A8BC8F] text-charcoal rounded-xl text-xs font-bold hover:bg-brass transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                       >
                         <CheckCircle2 className="w-4 h-4" />
                         <span>Approve &amp; Process Refund</span>
@@ -329,7 +329,7 @@ export const AdminCancellations: React.FC = () => {
                           setDeclineOrder(ord);
                           setDeclineReason('');
                         }}
-                        className="px-4 py-2 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold hover:bg-rose-100 transition-all flex items-center gap-1.5"
+                        className="px-4 py-2 bg-[#CEAA9D]/40 text-charcoal border border-[#CEAA9D] rounded-xl text-xs font-bold hover:bg-[#D69151] hover:text-warm-white transition-colors flex items-center gap-1.5 cursor-pointer"
                       >
                         <XCircle className="w-4 h-4" />
                         <span>Decline Cancellation</span>
@@ -422,7 +422,7 @@ export const AdminCancellations: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submittingRefund}
-                  className="flex-1 bg-emerald-700 text-white rounded-xl py-3 text-xs font-bold uppercase tracking-wider hover:bg-emerald-800 transition-all shadow-md disabled:opacity-50"
+                  className="flex-1 bg-[#A8BC8F] text-charcoal rounded-xl py-3 text-xs font-bold uppercase tracking-wider hover:bg-brass transition-colors shadow-md disabled:opacity-50 cursor-pointer"
                 >
                   {submittingRefund ? 'Processing…' : 'Confirm & Process Refund'}
                 </button>
@@ -441,7 +441,7 @@ export const AdminCancellations: React.FC = () => {
 
       {/* ─── DECLINE CANCELLATION MODAL ─── */}
       {declineOrder && (
-        <div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
+        <div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-warm-white border border-warm-gray/60 rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl space-y-5">
             <div className="flex justify-between items-center border-b border-warm-gray/40 pb-4">
               <div>
@@ -472,7 +472,7 @@ export const AdminCancellations: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submittingDecline}
-                  className="flex-1 bg-rose-700 text-white rounded-xl py-3 text-xs font-bold uppercase tracking-wider hover:bg-rose-800 transition-all shadow-md disabled:opacity-50"
+                  className="flex-1 bg-[#D69151] text-warm-white rounded-xl py-3 text-xs font-bold uppercase tracking-wider hover:bg-charcoal transition-colors shadow-md disabled:opacity-50 cursor-pointer"
                 >
                   {submittingDecline ? 'Declining…' : 'Decline Request'}
                 </button>

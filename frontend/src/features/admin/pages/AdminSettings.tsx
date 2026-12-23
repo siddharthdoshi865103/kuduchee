@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { orderService, type PaymentSettingsData } from '../../../services/orderService';
 import { siteService, type HeroBannerData, type SiteSettingsData } from '../../../services/siteService';
 import toast from 'react-hot-toast';
@@ -145,61 +146,42 @@ export const AdminSettings: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn max-w-5xl font-sans">
+    <div className="space-y-8 max-w-5xl font-sans">
       <div>
         <h1 className="font-brand text-3xl text-charcoal mb-1">Storefront &amp; Home Page Manager</h1>
         <p className="text-[13px] text-mid-gray font-light">Manage Hero carousel slides, top announcement ticker, brand quotes &amp; payment gateways live</p>
       </div>
 
       {/* Tab Navigation Header */}
-      <div className="flex border-b border-warm-gray/40 gap-4 md:gap-6 overflow-x-auto scrollbar-hide">
-        <button
-          onClick={() => setActiveTab('PAYMENTS')}
-          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer ${
-            activeTab === 'PAYMENTS'
-              ? 'border-brass text-brass'
-              : 'border-transparent text-mid-gray hover:text-charcoal'
-          }`}
-        >
-          <CreditCard className="w-4 h-4" />
-          <span>Payment Gateways &amp; UPI</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('HERO')}
-          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer ${
-            activeTab === 'HERO'
-              ? 'border-brass text-brass'
-              : 'border-transparent text-mid-gray hover:text-charcoal'
-          }`}
-        >
-          <ImageIcon className="w-4 h-4" />
-          <span>Hero Carousel Slides ({heroBanners.length})</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('TICKER')}
-          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer ${
-            activeTab === 'TICKER'
-              ? 'border-brass text-brass'
-              : 'border-transparent text-mid-gray hover:text-charcoal'
-          }`}
-        >
-          <Type className="w-4 h-4" />
-          <span>Ticker &amp; Store Identity</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('INTEGRATIONS')}
-          className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer ${
-            activeTab === 'INTEGRATIONS'
-              ? 'border-brass text-brass'
-              : 'border-transparent text-mid-gray hover:text-charcoal'
-          }`}
-        >
-          <ShieldCheck className="w-4 h-4" />
-          <span>Google Login OAuth</span>
-        </button>
+      <div className="flex border-b border-warm-gray gap-4 md:gap-6 overflow-x-auto scrollbar-hide">
+        {[
+          { key: 'PAYMENTS' as const, label: 'Payment Gateways & UPI', icon: CreditCard },
+          { key: 'HERO' as const, label: `Hero Carousel Slides (${heroBanners.length})`, icon: ImageIcon },
+          { key: 'TICKER' as const, label: 'Ticker & Store Identity', icon: Type },
+          { key: 'INTEGRATIONS' as const, label: 'Google Login OAuth', icon: ShieldCheck },
+        ].map((tab) => {
+          const TabIcon = tab.icon;
+          const isActive = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`relative pb-3 text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+                isActive ? 'text-brass' : 'text-mid-gray hover:text-charcoal'
+              }`}
+            >
+              <TabIcon className="w-4 h-4" />
+              <span>{tab.label}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="admin-settings-tab-indicator"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-brass rounded-full"
+                />
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {loading ? (
@@ -620,8 +602,8 @@ export const AdminSettings: React.FC = () => {
                 <span
                   className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
                     siteSettings.google_client_id && siteSettings.google_client_id.endsWith('.apps.googleusercontent.com')
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : 'bg-amber-50 text-amber-700 border-amber-200'
+                      ? 'bg-[#A8BC8F]/30 text-charcoal border-[#A8BC8F]/60'
+                      : 'bg-[#D69151]/25 text-charcoal border-[#D69151]/55'
                   }`}
                 >
                   {siteSettings.google_client_id && siteSettings.google_client_id.endsWith('.apps.googleusercontent.com')

@@ -70,8 +70,8 @@ export const AdminDashboard: React.FC = () => {
       value: `₹${analytics?.total_revenue ? analytics.total_revenue.toLocaleString('en-IN') : '0'}`,
       icon: TrendingUp,
       badge: 'Approved',
-      badgeColor: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
-      accentBar: 'bg-emerald-500',
+      badgeColor: 'bg-[#A8BC8F]/25 text-charcoal border-[#A8BC8F]/60',
+      accentBar: 'bg-[#A8BC8F]',
       subtitle: 'Verified customer sales',
       to: '/admin/orders',
     },
@@ -80,8 +80,8 @@ export const AdminDashboard: React.FC = () => {
       value: analytics?.total_orders || 0,
       icon: ClipboardList,
       badge: 'Lifetime',
-      badgeColor: 'bg-indigo-500/10 text-indigo-700 border-indigo-500/20',
-      accentBar: 'bg-indigo-500',
+      badgeColor: 'bg-[#C2B280]/25 text-charcoal border-[#C2B280]/60',
+      accentBar: 'bg-[#C2B280]',
       subtitle: 'Customer checkouts',
       to: '/admin/orders',
     },
@@ -91,9 +91,9 @@ export const AdminDashboard: React.FC = () => {
       icon: Clock,
       badge: analytics?.pending_verification ? 'Action Req.' : 'Clear',
       badgeColor: analytics?.pending_verification
-        ? 'bg-amber-500/15 text-amber-800 border-amber-500/30'
-        : 'bg-zinc-100 text-zinc-600 border-zinc-200',
-      accentBar: 'bg-amber-500',
+        ? 'bg-[#D69151]/25 text-charcoal border-[#D69151]/60'
+        : 'bg-charcoal/8 text-mid-gray border-warm-gray',
+      accentBar: 'bg-[#D69151]',
       subtitle: 'Awaiting UTR check',
       to: '/admin/orders',
     },
@@ -103,9 +103,9 @@ export const AdminDashboard: React.FC = () => {
       icon: Package,
       badge: lowStockProducts.length > 0 ? `${lowStockProducts.length} Low` : 'Stock OK',
       badgeColor: lowStockProducts.length > 0
-        ? 'bg-rose-500/10 text-rose-700 border-rose-500/20'
-        : 'bg-emerald-500/10 text-emerald-700 border-emerald-500/20',
-      accentBar: 'bg-brass',
+        ? 'bg-[#CEAA9D]/35 text-charcoal border-[#CEAA9D]'
+        : 'bg-[#A8BC8F]/25 text-charcoal border-[#A8BC8F]/60',
+      accentBar: 'bg-[#CEAA9D]',
       subtitle: `${analytics?.rejected || 0} rejected orders`,
       to: '/admin/products',
     },
@@ -168,8 +168,8 @@ export const AdminDashboard: React.FC = () => {
   return (
     <div className="space-y-6 md:space-y-8 font-sans pb-12 text-charcoal">
       {/* Executive Hero Banner */}
-      <div className="bg-gradient-to-br from-[#1C1A17] via-[#26221C] to-[#14120F] text-warm-white rounded-3xl p-6 md:p-8 shadow-xl border border-brass/25 relative overflow-hidden">
-        <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brass/10 blur-3xl pointer-events-none" />
+      <div className="bg-[#2D2D2D] text-warm-white rounded-3xl p-6 md:p-8 shadow-xl border border-brass/35 relative overflow-hidden">
+        <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-brass/15 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-brass">
@@ -179,21 +179,21 @@ export const AdminDashboard: React.FC = () => {
             <h1 className="font-brand text-2xl md:text-4xl text-warm-white font-normal">
               Executive Studio Dashboard
             </h1>
-            <p className="text-xs text-warm-white/65 font-light max-w-xl">
+            <p className="text-xs text-warm-white/75 font-light max-w-xl">
               Monitor live storefront orders, kiln batch stock health, customer inquiries, and category performance in real time.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/admin/products"
-              className="px-4 py-2.5 bg-white/10 border border-white/15 text-warm-white rounded-xl text-xs font-semibold hover:bg-white hover:text-charcoal transition-all flex items-center gap-2 backdrop-blur-sm"
+              className="px-4 py-2.5 bg-[#EFE8E2]/12 border border-[#EFE8E2]/25 text-warm-white rounded-xl text-xs font-semibold hover:bg-warm-white hover:text-charcoal transition-colors flex items-center gap-2 backdrop-blur-sm"
             >
               <Package className="w-3.5 h-3.5 text-brass" />
               <span>Manage Products</span>
             </Link>
             <Link
               to="/admin/orders"
-              className="px-4 py-2.5 bg-brass text-charcoal rounded-xl text-xs font-bold hover:bg-brass-hover transition-all flex items-center gap-2 shadow-lg shadow-brass/20"
+              className="px-4 py-2.5 bg-brass text-charcoal rounded-xl text-xs font-bold hover:bg-[#D69151] hover:text-warm-white transition-colors flex items-center gap-2 shadow-lg shadow-brass/20"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>Order Queue</span>
@@ -246,7 +246,7 @@ export const AdminDashboard: React.FC = () => {
       {/* Dynamic Graph & Low Stock Grid */}
       <div className="grid lg:grid-cols-12 gap-6 lg:gap-8">
         {/* Weekly Revenue trend */}
-        <div className="lg:col-span-8 bg-[#FDFBF8] border border-warm-gray/55 rounded-2xl p-6 shadow-xs flex flex-col justify-between min-h-[300px]">
+        <div className="lg:col-span-8 card-luxury rounded-2xl p-6 flex flex-col justify-between min-h-[300px]">
           <div>
             <div className="flex items-center justify-between border-b border-warm-gray/25 pb-3">
               <div>
@@ -266,15 +266,15 @@ export const AdminDashboard: React.FC = () => {
                 <svg viewBox={`0 0 ${chartWidth} ${chartHeight + 18}`} className="w-full h-auto overflow-visible">
                   <defs>
                     <linearGradient id="chart-glow" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#B19F53" stopOpacity="0.22" />
-                      <stop offset="100%" stopColor="#B19F53" stopOpacity="0.0" />
+                      <stop offset="0%" stopColor="#C2B280" stopOpacity="0.28" />
+                      <stop offset="100%" stopColor="#C2B280" stopOpacity="0.0" />
                     </linearGradient>
                   </defs>
 
                   {/* Grid Lines */}
-                  <line x1={paddingX} y1={paddingY} x2={chartWidth - paddingX} y2={paddingY} stroke="#EBE7DF" strokeDasharray="3,3" />
-                  <line x1={paddingX} y1={chartHeight / 2} x2={chartWidth - paddingX} y2={chartHeight / 2} stroke="#EBE7DF" strokeDasharray="3,3" />
-                  <line x1={paddingX} y1={chartHeight - paddingY} x2={chartWidth - paddingX} y2={chartHeight - paddingY} stroke="#EBE7DF" />
+                  <line x1={paddingX} y1={paddingY} x2={chartWidth - paddingX} y2={paddingY} stroke="#2D2D2D" strokeOpacity="0.12" strokeDasharray="3,3" />
+                  <line x1={paddingX} y1={chartHeight / 2} x2={chartWidth - paddingX} y2={chartHeight / 2} stroke="#2D2D2D" strokeOpacity="0.12" strokeDasharray="3,3" />
+                  <line x1={paddingX} y1={chartHeight - paddingY} x2={chartWidth - paddingX} y2={chartHeight - paddingY} stroke="#2D2D2D" strokeOpacity="0.18" />
 
                   {/* Hover Guide Line */}
                   {hoveredIndex !== null && points[hoveredIndex] && (
@@ -283,9 +283,9 @@ export const AdminDashboard: React.FC = () => {
                       y1={paddingY}
                       x2={points[hoveredIndex].x}
                       y2={chartHeight - paddingY}
-                      stroke="#C2B280"
+                      stroke="#D69151"
                       strokeDasharray="3,3"
-                      strokeOpacity="0.6"
+                      strokeOpacity="0.65"
                     />
                   )}
 
@@ -308,7 +308,7 @@ export const AdminDashboard: React.FC = () => {
                       transition={{ duration: 0.9, ease: LUXURY_EASE }}
                       d={pathD}
                       fill="none"
-                      stroke="#B19F53"
+                      stroke="#C2B280"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                     />
@@ -327,16 +327,16 @@ export const AdminDashboard: React.FC = () => {
                         cx={p.x}
                         cy={p.y}
                         r={hoveredIndex === idx ? 6.5 : 4}
-                        fill={hoveredIndex === idx ? '#B19F53' : '#FFFFFF'}
-                        stroke="#B19F53"
+                        fill={hoveredIndex === idx ? '#D69151' : '#EFE8E2'}
+                        stroke="#C2B280"
                         strokeWidth="2.2"
-                        className="transition-all duration-150"
+                        className="transition-[r,fill] duration-150"
                       />
                       <text
                         x={p.x}
                         y={chartHeight - 2}
                         textAnchor="middle"
-                        className="text-[9px] fill-[#767067] font-medium select-none"
+                        className="text-[9px] fill-[#2D2D2D] opacity-70 font-medium select-none"
                       >
                         {p.displayDate}
                       </text>
@@ -361,37 +361,37 @@ export const AdminDashboard: React.FC = () => {
         </div>
 
         {/* Low Stock Alerts */}
-        <div className="lg:col-span-4 bg-white border border-warm-gray/50 rounded-2xl p-6 shadow-xs flex flex-col justify-between min-h-[300px]">
+        <div className="lg:col-span-4 card-luxury rounded-2xl p-6 flex flex-col justify-between min-h-[300px]">
           <div>
-            <div className="flex items-center justify-between border-b border-warm-gray/25 pb-3">
+            <div className="flex items-center justify-between border-b border-warm-gray pb-3">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-rose-500 block">Inventory</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#D69151] block">Inventory</span>
                 <h3 className="text-base font-bold text-charcoal">Low Stock Alerts</h3>
               </div>
-              <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-600 text-[10px] font-bold flex items-center justify-center">
+              <span className="w-5 h-5 rounded-full bg-[#D69151]/20 text-charcoal text-[10px] font-bold flex items-center justify-center">
                 {lowStockProducts.length}
               </span>
             </div>
 
             {loading ? (
-              <div className="py-12 text-center text-xs text-mid-gray/50">Auditing product stock logs…</div>
+              <div className="py-12 text-center text-xs text-mid-gray">Auditing product stock logs…</div>
             ) : lowStockProducts.length === 0 ? (
-              <div className="py-12 text-center text-xs text-mid-gray/50 flex flex-col items-center gap-2">
-                <i className="fa-solid fa-circle-check text-emerald-500 text-xl" />
+              <div className="py-12 text-center text-xs text-mid-gray flex flex-col items-center gap-2">
+                <i className="fa-solid fa-circle-check text-[#A8BC8F] text-xl" />
                 <span>All active product stocks are stable!</span>
               </div>
             ) : (
               <div className="space-y-3 mt-4 overflow-y-auto max-h-[170px] pr-1">
                 {lowStockProducts.map((p) => (
-                  <div key={p.id} className="p-2.5 rounded-xl bg-rose-500/5 border border-rose-500/10 flex items-center justify-between text-xs">
+                  <div key={p.id} className="p-2.5 rounded-xl bg-[#CEAA9D]/18 border border-[#CEAA9D]/45 flex items-center justify-between text-xs">
                     <div className="min-w-0 pr-2">
                       <span className="font-bold text-charcoal block truncate">{p.name}</span>
                       <span className="text-[10px] text-mid-gray">MRP: ₹{p.mrp}</span>
                     </div>
                     <span className={`px-2 py-0.5 rounded-full font-extrabold text-[10px] border ${
                       Number(p.stock_quantity) === 0
-                        ? 'bg-rose-500/20 text-rose-700 border-rose-500/30 animate-pulse'
-                        : 'bg-amber-500/20 text-amber-700 border-amber-500/30'
+                        ? 'bg-[#CEAA9D]/45 text-charcoal border-[#CEAA9D]'
+                        : 'bg-[#D69151]/25 text-charcoal border-[#D69151]/60'
                     }`}>
                       {Number(p.stock_quantity) === 0 ? 'Out of Stock' : `${p.stock_quantity} left`}
                     </span>
@@ -404,7 +404,7 @@ export const AdminDashboard: React.FC = () => {
           {lowStockProducts.length > 0 && (
             <Link
               to="/admin/products"
-              className="w-full mt-3 py-2 bg-charcoal text-white hover:bg-brass hover:text-charcoal transition-all text-center rounded-xl text-xs font-bold block"
+              className="w-full mt-3 py-2 bg-charcoal text-warm-white hover:bg-brass hover:text-charcoal transition-colors text-center rounded-xl text-xs font-bold block"
             >
               Update Stock Inventory
             </Link>
@@ -414,11 +414,11 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Action Banner for Pending Verifications */}
       {analytics && analytics.pending_verification > 0 && (
-        <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+        <div className="bg-[#D69151]/18 border border-[#D69151]/50 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-start gap-3">
-            <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <Clock className="w-5 h-5 text-[#D69151] shrink-0 mt-0.5" />
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal">
                 Action Required: {analytics.pending_verification} Pending Order Verification(s)
               </h4>
               <p className="text-xs text-charcoal/80 mt-0.5 font-light">
@@ -428,7 +428,7 @@ export const AdminDashboard: React.FC = () => {
           </div>
           <Link
             to="/admin/orders"
-            className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl whitespace-nowrap transition-all shadow-sm shrink-0 flex items-center gap-1"
+            className="bg-[#D69151] hover:bg-charcoal text-warm-white text-xs font-bold px-4 py-2 rounded-xl whitespace-nowrap transition-colors shadow-sm shrink-0 flex items-center gap-1"
           >
             <span>Review Queue</span>
             <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -439,7 +439,7 @@ export const AdminDashboard: React.FC = () => {
       {/* Top Products & Recent Orders Grid */}
       <div className="grid lg:grid-cols-12 gap-6 lg:gap-8">
         {/* Top Selling Products */}
-        <div className="lg:col-span-6 bg-white border border-warm-gray/50 rounded-2xl p-6 shadow-xs space-y-4">
+        <div className="lg:col-span-6 card-luxury rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-warm-gray/30 pb-4">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-widest text-brass block">Performance</span>
@@ -473,8 +473,8 @@ export const AdminDashboard: React.FC = () => {
         </div>
 
         {/* Recent Orders Overview */}
-        <div className="lg:col-span-6 bg-white border border-warm-gray/50 rounded-2xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-warm-gray/30 pb-4">
+        <div className="lg:col-span-6 card-luxury rounded-2xl p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-warm-gray pb-4">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-widest text-brass block">Recent Activity</span>
               <h3 className="text-base font-bold text-charcoal">Latest Customer Orders</h3>
@@ -489,26 +489,26 @@ export const AdminDashboard: React.FC = () => {
           </div>
 
           {loading ? (
-            <div className="py-8 text-center text-xs text-mid-gray/50">Loading recent orders…</div>
+            <div className="py-8 text-center text-xs text-mid-gray">Loading recent orders…</div>
           ) : recentOrders.length === 0 ? (
-            <div className="py-8 text-center text-xs text-mid-gray/50">No customer orders placed yet.</div>
+            <div className="py-8 text-center text-xs text-mid-gray">No customer orders placed yet.</div>
           ) : (
-            <div className="divide-y divide-warm-gray/20 text-xs">
+            <div className="divide-y divide-warm-gray text-xs">
               {recentOrders.map((ord) => (
-                <div key={ord.id} className="py-3.5 flex items-center justify-between hover:bg-porcelain/50 px-2 rounded-lg transition-colors">
+                <div key={ord.id} className="py-3.5 flex items-center justify-between hover:bg-charcoal/[0.04] px-2 rounded-lg transition-colors">
                   <div>
                     <span className="font-mono font-bold text-charcoal block">#{ord.order_number}</span>
-                    <span className="text-[10px] text-mid-gray/60">
+                    <span className="text-[10px] text-mid-gray">
                       {ord.customer_username || 'Guest'} · ₹{ord.total_amount}
                     </span>
                   </div>
                   <span
                     className={`text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
                       ord.status === 'APPROVED' || ord.status === 'DELIVERED'
-                        ? 'bg-emerald-500/10 text-emerald-800 border-emerald-500/20'
+                        ? 'bg-[#A8BC8F]/30 text-charcoal border-[#A8BC8F]/60'
                         : ord.status === 'PENDING_VERIFICATION'
-                        ? 'bg-amber-500/15 text-amber-800 border-amber-500/30'
-                        : 'bg-rose-500/10 text-rose-800 border-rose-500/20'
+                        ? 'bg-[#D69151]/25 text-charcoal border-[#D69151]/60'
+                        : 'bg-[#CEAA9D]/35 text-charcoal border-[#CEAA9D]'
                     }`}
                   >
                     {ord.status.replace(/_/g, ' ')}
@@ -522,7 +522,7 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Category Catalog Distribution */}
       {analytics?.categories && analytics.categories.length > 0 && (
-        <div className="bg-white border border-warm-gray/50 rounded-2xl p-6 shadow-xs space-y-4">
+        <div className="card-luxury rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-warm-gray/30 pb-3">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-widest text-brass block">Assortment Mix</span>

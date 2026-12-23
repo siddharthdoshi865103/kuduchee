@@ -7,6 +7,7 @@ import { SEO } from '../../../components/SEO';
 import { api } from '../../../utils/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AnimatedModal, LUXURY_EASE } from '../../../components/ui/Motion';
+import { safeImageUrl, handleImageError } from '../../../utils/imageFallback';
 import toast from 'react-hot-toast';
 import {
   Star,
@@ -113,8 +114,10 @@ export const ProductDetail: React.FC = () => {
   };
 
   const handleBuyNow = async () => {
-    await addToCart(product.id, selectedVariant?.id || null, quantity);
-    navigate('/checkout');
+    const added = await addToCart(product.id, selectedVariant?.id || null, quantity);
+    if (added) {
+      navigate('/checkout');
+    }
   };
 
   const handleAddReview = async (e: React.FormEvent) => {
@@ -149,7 +152,7 @@ export const ProductDetail: React.FC = () => {
   ])).filter(Boolean) as string[];
 
   return (
-    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-8 md:py-12 animate-fadeIn font-sans">
+    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-8 md:py-12 font-sans text-charcoal">
       <SEO
         title={`${product.name} — Kuduchee (Kudu Chee) Porcelain`}
         description={`${product.name} handcrafted porcelain by Kuduchee (Kudu Chee) & Anil Panda (Kaviz Creations). 1280°C kiln-fired porcelain, lead-free and food-safe.`}
@@ -225,13 +228,14 @@ export const ProductDetail: React.FC = () => {
             )}
             <AnimatePresence mode="wait">
               <motion.img
-                key={selectedImage || productImages[0] || product.primary_image_url}
-                src={selectedImage || productImages[0] || product.primary_image_url}
+                key={safeImageUrl(selectedImage || productImages[0] || product.primary_image_url)}
+                src={safeImageUrl(selectedImage || productImages[0] || product.primary_image_url)}
                 alt={product.name}
+                onError={handleImageError}
                 initial={{ opacity: 0.4, scale: 1.02 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0.4 }}
-                transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                transition={{ duration: 0.32, ease: LUXURY_EASE }}
                 className="w-full h-full object-cover"
               />
             </AnimatePresence>
@@ -244,10 +248,10 @@ export const ProductDetail: React.FC = () => {
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(src)}
-                  className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${(selectedImage || productImages[0]) === src ? 'border-brass ring-2 ring-brass/20' : 'border-warm-gray/50 opacity-70 hover:opacity-100'
+                  className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-[border-color,opacity] shrink-0 cursor-pointer ${(selectedImage || productImages[0]) === src ? 'border-brass ring-2 ring-brass/25' : 'border-warm-gray opacity-70 hover:opacity-100'
                     }`}
                 >
-                  <img src={src} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                  <img src={safeImageUrl(src)} onError={handleImageError} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
@@ -297,10 +301,15 @@ export const ProductDetail: React.FC = () => {
                 {product.variants.map((v) => (
                   <button
                     key={v.id}
-                    onClick={() => setSelectedVariant(v)}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${selectedVariant?.id === v.id
+                    onClick={() => {
+                      setSelectedVariant(v);
+                      if (v.stock_quantity > 0 && quantity > v.stock_quantity) {
+                        setQuantity(v.stock_quantity);
+                      }
+                    }}
+                    className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${selectedVariant?.id === v.id
                         ? 'bg-brass text-charcoal shadow-sm'
-                        : 'bg-warm-white border border-warm-gray/50 text-mid-gray hover:text-charcoal'
+                        : 'bg-warm-white border border-warm-gray text-mid-gray hover:text-charcoal hover:border-brass'
                       }`}
                   >
                     {v.name}
@@ -313,17 +322,17 @@ export const ProductDetail: React.FC = () => {
           {/* Stock Level Pill */}
           <div>
             {currentStock === 0 ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-error bg-error/10 border border-error/20 px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-charcoal bg-[#CEAA9D]/30 border border-[#CEAA9D] px-3 py-1 rounded-full uppercase tracking-wider">
                 Out of Stock
               </span>
             ) : currentStock <= 5 ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full uppercase tracking-wider">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-charcoal bg-[#D69151]/20 border border-[#D69151]/60 px-3 py-1 rounded-full uppercase tracking-wider">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#D69151] shrink-0" />
                 <span>Only {currentStock} units left in studio batch</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-success bg-success/10 border border-success/20 px-3 py-1 rounded-full uppercase tracking-wider">
-                <Check className="w-3.5 h-3.5" /> In Stock &amp; Ready to Ship
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-charcoal bg-[#A8BC8F]/25 border border-[#A8BC8F]/60 px-3 py-1 rounded-full uppercase tracking-wider">
+                <Check className="w-3.5 h-3.5 text-charcoal" /> In Stock &amp; Ready to Ship
               </span>
             )}
           </div>

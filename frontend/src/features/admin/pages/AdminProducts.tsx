@@ -364,7 +364,7 @@ export const AdminProducts: React.FC = () => {
             className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
               stockFilter === pill.key
                 ? 'bg-charcoal text-warm-white border-charcoal shadow-xs'
-                : 'bg-[#FDFBF8] text-mid-gray border-warm-gray/55 hover:border-brass hover:text-charcoal'
+                : 'bg-warm-white text-mid-gray border-warm-gray hover:border-brass hover:text-charcoal'
             }`}
           >
             {pill.label}
@@ -492,7 +492,7 @@ export const AdminProducts: React.FC = () => {
                       {Number(p.mrp) > Number(p.offer_price) && (
                         <div className="flex items-center gap-1.5">
                           <span className="text-[10px] text-mid-gray line-through">₹{Number(p.mrp).toLocaleString('en-IN')}</span>
-                          <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1 rounded">
+                          <span className="text-[9px] font-bold text-charcoal bg-[#A8BC8F]/35 px-1.5 py-0.5 rounded">
                             -{Math.round(((Number(p.mrp) - Number(p.offer_price)) / Number(p.mrp)) * 100)}%
                           </span>
                         </div>
@@ -500,14 +500,14 @@ export const AdminProducts: React.FC = () => {
                     </td>
                     <td className="py-3 px-4">
                       <span className={`px-2 py-1 rounded text-[10px] font-bold ${
-                        p.stock_quantity === 0 ? 'bg-error/10 text-error' : p.stock_quantity <= 5 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                        p.stock_quantity === 0 ? 'bg-[#CEAA9D]/40 text-charcoal' : p.stock_quantity <= 5 ? 'bg-[#D69151]/25 text-charcoal' : 'bg-[#A8BC8F]/30 text-charcoal'
                       }`}>
                         {p.stock_quantity === 0 ? 'Out of Stock' : `${p.stock_quantity} left`}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-center">
-                      <button onClick={() => toggleActive(p)} className="p-1 text-mid-gray hover:text-charcoal transition-colors">
-                        {p.is_active ? <Eye className="w-4 h-4 text-emerald-600" /> : <EyeOff className="w-4 h-4 text-mid-gray" />}
+                      <button onClick={() => toggleActive(p)} className="p-1 text-mid-gray hover:text-charcoal transition-colors cursor-pointer">
+                        {p.is_active ? <Eye className="w-4 h-4 text-[#A8BC8F]" /> : <EyeOff className="w-4 h-4 text-mid-gray" />}
                       </button>
                     </td>
                     <td className="py-3 px-4 text-center">
@@ -706,7 +706,7 @@ export const AdminProducts: React.FC = () => {
                       />
                     </label>
                   ) : (
-                    <span className="text-[10px] text-amber-700 bg-amber-50 px-2.5 py-1 rounded border border-amber-200">
+                    <span className="text-[10px] text-charcoal bg-[#D69151]/20 px-2.5 py-1 rounded border border-[#D69151]/50 font-semibold">
                       Save product first to enable image upload
                     </span>
                   )}
